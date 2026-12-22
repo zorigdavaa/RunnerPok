@@ -128,11 +128,20 @@ public class PlayerMovement : MovementForgeRun
                     TargetLocalPos.x = Mathf.Clamp(TargetLocalPos.x, minXLimit, maxXLimit);
                     TargetLocalPos.z = Mathf.Clamp(TargetLocalPos.z, -1, 10);
                 }
-                transform.localPosition = Vector3.Lerp(transform.localPosition, TargetLocalPos, 5 * Time.fixedDeltaTime);
+                float grip = Time.time < slowedUntil ? slowedTo : 1f;
+                transform.localPosition = Vector3.Lerp(transform.localPosition, TargetLocalPos, 5 * grip * Time.fixedDeltaTime);
                 // befFrameMous = cam.ScreenToViewportPoint(Input.mousePosition);
             }
         }
     }
+    float slowedUntil, slowedTo = 1f;
+    /// <summary>Sticky ground in a fight: 0.3 means the player follows the finger at 30% speed.</summary>
+    public void SlowDown(float to, float seconds)
+    {
+        slowedTo = to;
+        slowedUntil = Time.time + seconds;
+    }
+
     float restingTime;
     /// <summary>
     /// Obstacles are not on the Road layer, so standing on top of one gives no forward push and no jump.

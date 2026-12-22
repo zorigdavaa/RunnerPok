@@ -65,11 +65,23 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: moveSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: moveStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: 'Patterns.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3b1ac2c55b03b4bf2bf825f2e590cc8f, type: 2}
+    - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: ProjectilePfs.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
-      propertyPath: ProjectilePfs.Array.data[0]
+      propertyPath: 'ProjectilePfs.Array.data[0]'
       value: 
       objectReference: {fileID: 90646647779934685, guid: 76e8d1620367e3d479b31f2b1b00d28d, type: 3}
     m_RemovedComponents: []

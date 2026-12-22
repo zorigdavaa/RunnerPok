@@ -183,15 +183,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mp: {x: 0, y: 0, z: 0}
-  data:
-    name: 
-    score: 0
-    score2: 0
-    isPlayer: 0
-    isLive: 0
-    col: {r: 0, g: 0, b: 0, a: 0}
+  _Element: 0
+  Stats: {fileID: 0}
   inventory: {fileID: 0}
-  maxHealth: 30
   healthBar: {fileID: 4405603529719168246}
   ProjectilePfs:
   - {fileID: 3500501074311751367, guid: 37d07a798a6d7c24c9f5ef301af9ac85, type: 3}
@@ -200,7 +194,12 @@ MonoBehaviour:
   movement: {fileID: 888454670224166837}
   idleSpeed: -1
   Patterns:
-  - {fileID: 11400000, guid: 4ec9e17aea4fe4e1bb5afd8117799eb6, type: 2}
+  - {fileID: 11400000, guid: 57b140c33285e4e32ac79bd546883b91, type: 2}
+  Rewards: {fileID: 0}
+  moveStyle: 4
+  moveSpeed: 4
+  isBoss: 0
+  attackCoolDownRange: {x: 2.6, y: 4.2}
 --- !u!4 &313721155970851997 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6206288944597300389, guid: 52525fa3141136f4480fff6735ff618b, type: 3}

@@ -19,6 +19,7 @@ public class StatAdder : BaseSkill
         if (AddHealth != 0)
         {
             Z.Player.Stats.Health.AddToMax(AddHealth);
+            Z.Player.healthBar.FillHealthBar(Z.Player.Stats.Health.GetPercent());
         }
         if (AddSpeed != 0)
         {

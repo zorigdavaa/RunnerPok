@@ -25,6 +25,11 @@ public class Shuriken : BaseEquipedItem, IPoolItem<Shuriken>
     {
         gameObject.SetActive(true);
         isReleased = false;
+        struck.Clear();
+        PlayerCombat combat = PlayerCombat.For(Z.Player);
+        pierceLeft = combat.Pierce;
+        if (normalSize == Vector3.zero) normalSize = transform.localScale;
+        transform.localScale = normalSize * combat.BladeSize;
         transform.rotation = Quaternion.identity;
         // transform.position = Vector3.zero;
         AutoGotoPoolCor = StartCoroutine(LocalCoroutine());
@@ -51,7 +56,12 @@ public class Shuriken : BaseEquipedItem, IPoolItem<Shuriken>
         // Z.Player.OnStateChanged += OnPlayerStateChange;
     }
 
-    protected float speed = 15;
+    protected float speed = 26; // in a fight
+    protected const float RunSpeed = 1.75f; // shots must outrun the player on the road
+
+    protected readonly List<Enemy> struck = new List<Enemy>();
+    protected int pierceLeft;
+    Vector3 normalSize;
     // Update is called once per frame
     void Update()
     {
@@ -68,7 +78,7 @@ public class Shuriken : BaseEquipedItem, IPoolItem<Shuriken>
         }
         else
         {
-            transform.localPosition += transform.forward * speed * 3 * Time.deltaTime;
+            transform.localPosition += transform.forward * speed * RunSpeed * Time.deltaTime;
         }
     }
 
@@ -80,11 +90,16 @@ public class Shuriken : BaseEquipedItem, IPoolItem<Shuriken>
 
     public virtual void Impact(Enemy enemy)
     {
-        if (enemy && enemy.IsAlive && !isReleased)
+        if (enemy && enemy.IsAlive && !isReleased && !struck.Contains(enemy))
         {
-            // enemy.TakeDamage(data.damageData);
-            enemy.TakeDamage(DamageData);
-
+            struck.Add(enemy);
+            PlayerCombat.For(Z.Player).Hit(enemy, DamageData, transform.position);
+            if (pierceLeft > 0)
+            {
+                pierceLeft--;
+                OnPierced();
+                return;
+            }
             Pool.Release(this);
             if (AutoGotoPoolCor != null)
             {
@@ -93,7 +108,10 @@ public class Shuriken : BaseEquipedItem, IPoolItem<Shuriken>
             }
         }
     }
+    protected virtual void OnPierced()
+    {
 
+    }
     public virtual void OnShoot(Player player)
     {
 

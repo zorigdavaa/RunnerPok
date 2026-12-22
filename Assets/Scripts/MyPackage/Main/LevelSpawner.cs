@@ -16,10 +16,12 @@ namespace ZPackage
         public List<Level> Levels;
         public Level LastInstLvl;
         public LevelTheme DefaultTheme;
+        [Tooltip("What generated levels are made of, once the hand-made ones are finished.")]
+        public LevelBook Book;
         Vector3 pos = Vector3.zero;
         public List<Tile> AllTiles;
         public bool IsLevelReady = false;
-        async Task Start()
+        void Start()
         {
             GameManager.Instance.OnGamePlay += OnGamePlay;
             Destroy(transform.GetChild(0).gameObject, 10);
@@ -41,10 +43,7 @@ namespace ZPackage
             else
             {
                 // Level level = GenerateLevel();
-                Task<Level> task = GenerateLevel();
-
-                await task;
-                LastInstLvl = task.Result;
+                LastInstLvl = LevelGenerator.Create(Book, GameManager.Instance.Level, Levels.Count, transform);
             }
             IsLevelReady = true;
         }
@@ -70,32 +69,6 @@ namespace ZPackage
             // }
             return Instantiate(level, pos, Quaternion.identity, transform);
         }
-        public async Task<Level> GenerateLevel()
-        {
-            Random.InitState(GameManager.Instance.Level);
-            GameObject LevelGo = new GameObject();
-            LevelGo.name = GameManager.Instance.Level + " Level Generated";
-            Level lvl = LevelGo.AddComponent<Level>();
-            await lvl.LoadAssets();
-            int SectionCount = 10;
-            await lvl.GenerateSections(SectionCount);
-            lvl.transform.SetParent(transform);
-            Debug.Log("Done Level generate");
-            return lvl;
-        }
-
-        public List<SecPattern> SectionsPatternData = new List<SecPattern>()
-        {
-            // new SecPattern()
-            // {
-            //     sectionTypes = new List<SectionType>()
-            //     {
-            //          SectionType.Choose,SectionType.Normal,SectionType.Fight, SectionType.Choose,SectionType.Normal,SectionType.Fight
-            //     },
-
-            // },
-        };
-
     }
 }
 public enum SpawnTileType

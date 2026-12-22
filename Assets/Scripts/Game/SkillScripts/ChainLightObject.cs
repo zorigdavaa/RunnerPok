@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityUtilities;
+using ZPackage;
 using Random = UnityEngine.Random;
 
 public class ChainLightObject : BaseSkill
@@ -110,15 +111,10 @@ public class ChainLightObject : BaseSkill
         if (lineRenderer != null)
         {
             Lightnings.Add(new LightningPositionTrackData(lineRenderer, start, end));
-            IHealth StartHealth = start.GetComponent<IHealth>();
             IHealth enHealth = end.GetComponent<IHealth>();
-            if (StartHealth != null)
-            {
-                StartHealth.TakeDamage(-5);
-            }
             if (enHealth != null)
             {
-                enHealth.TakeDamage(-5);
+                enHealth.TakeDamage(-PlayerCombat.For(Z.Player).SkillDamage(6));
             }
 
         }

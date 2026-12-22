@@ -15,16 +15,13 @@ public class ShurSeeker : Shuriken
     public override void ShurikenBehavior()
     {
         Graphics.Rotate(0, 360 * Time.deltaTime, 0);
+        if (Target && !Target.GetComponent<Enemy>().IsAlive) Target = null;
         if (Target)
         {
             transform.position = Vector3.MoveTowards(transform.position, Target.position, speed * Time.deltaTime);
             if (Vector3.Distance(transform.position, Target.position) < 0.2f)
             {
-                Enemy enemyScript = Target.GetComponent<Enemy>();
-                if (enemyScript)
-                {
-                    enemyScript.TakeDamage(DamageData);
-                }
+                Impact(Target.GetComponent<Enemy>());
             }
         }
         else
@@ -36,7 +33,7 @@ public class ShurSeeker : Shuriken
         }
         else
         {
-            transform.localPosition += transform.forward * speed * 3 * Time.deltaTime;
+            transform.localPosition += transform.forward * speed * RunSpeed * Time.deltaTime;
             // Pool.Release(this);
         }
         // if (RightAcc < Mathf.Abs(SideMovement * 2))
@@ -58,7 +55,7 @@ public class ShurSeeker : Shuriken
                 if (itemDistance < nearDistance)
                 {
                     Enemy enemyScript = item.GetComponent<Enemy>();
-                    if (enemyScript && enemyScript.IsAlive)
+                    if (enemyScript && enemyScript.IsAlive && !struck.Contains(enemyScript))
                     {
 
                         Target = item.transform;
@@ -69,6 +66,8 @@ public class ShurSeeker : Shuriken
 
         }
     }
+    protected override void OnPierced() => Target = null;
+
     public override void GotoPool()
     {
         base.GotoPool();

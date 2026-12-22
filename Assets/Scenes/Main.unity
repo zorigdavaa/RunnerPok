@@ -21270,14 +21270,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mp: {x: 0, y: 0, z: 0}
   AllSkills:
+  - {fileID: 11400000, guid: b5ebf915a017cb4429e48a658e280a44, type: 2}
+  - {fileID: 11400000, guid: f601131073ef049e9be29bcce7043975, type: 2}
   - {fileID: 11400000, guid: cc1003ae49bfa224b90bee70e70427cc, type: 2}
   - {fileID: 11400000, guid: 26c60fee1b732634aac07592fbbc58a5, type: 2}
   - {fileID: 11400000, guid: a8ddc47602cb7c241b7e0349cc68bf34, type: 2}
-  - {fileID: 11400000, guid: b5ebf915a017cb4429e48a658e280a44, type: 2}
-  - {fileID: 11400000, guid: b5ebf915a017cb4429e48a658e280a44, type: 2}
-  - {fileID: 11400000, guid: f601131073ef049e9be29bcce7043975, type: 2}
-  - {fileID: 11400000, guid: 2f150a6e867a34c70b94f47e9ed0351e, type: 2}
-  - {fileID: 11400000, guid: dac57c7812d724b5dbc55e009726bc75, type: 2}
+  - {fileID: 11400000, guid: ded726a3389094e06975ef3213d32f3d, type: 2}
+  - {fileID: 11400000, guid: 7d03653e75219448ca0772b5830c50c8, type: 2}
+  - {fileID: 11400000, guid: 8e7f2836c60e840d7aa833e46db323d1, type: 2}
+  - {fileID: 11400000, guid: 725109c9708944ecc9d09bc28b8af611, type: 2}
+  - {fileID: 11400000, guid: 9052728aa57cb4f84bba74d141ebe468, type: 2}
+  - {fileID: 11400000, guid: 68bfa26e2f42443c7a1db4704ffc5877, type: 2}
+  - {fileID: 11400000, guid: 3e797c41bec31478fb38c9b00573515d, type: 2}
+  - {fileID: 11400000, guid: 5a0979e2efe804e90ad10747b113c8a9, type: 2}
+  - {fileID: 11400000, guid: 6f6947052cdeb4505a3666ec652a5d49, type: 2}
+  - {fileID: 11400000, guid: 84c5484170e9e4b46a3d80e645ba0ad2, type: 2}
+  - {fileID: 11400000, guid: d75bf394ae45144d2bca55b8aaa25a74, type: 2}
   ChooseSkills:
   - {fileID: 7894007618483179572}
   - {fileID: 4661455329753504971}
@@ -23126,6 +23134,7 @@ MonoBehaviour:
   - {fileID: 6696773410468925566, guid: 86e3adacc801342b7a3587beeaa529ab, type: 3}
   LastInstLvl: {fileID: 0}
   DefaultTheme: {fileID: 11400000, guid: 05c24f4d8f614424390bfe90e4c829ea, type: 2}
+  Book: {fileID: 11400000, guid: 34438a3ac38e044c185c39933c9f0989, type: 2}
   AllTiles:
   - {fileID: 5819066695919233969, guid: 0e7bc24e620875149adf2e7f54d10c58, type: 3}
   - {fileID: 5044468542435672352, guid: 0315c3bd8b4a9a44b80c46e26eff99cd, type: 3}
@@ -23153,9 +23162,6 @@ MonoBehaviour:
   - {fileID: 1152342366785983181, guid: b9afba61048174747bdebd74329f507a, type: 3}
   - {fileID: 1152342366785983181, guid: 6ea402bcf7bc8aa46a8bf0f9864c9522, type: 3}
   IsLevelReady: 0
-  SectionsPatternData:
-  - {fileID: 11400000, guid: e62b9be48ac294148b593138abee0f61, type: 2}
-  - {fileID: 11400000, guid: 4cba8c0fc4c0e47aaba46b2faf2a61d5, type: 2}
 --- !u!1 &1832381454
 GameObject:
   m_ObjectHideFlags: 0
@@ -28042,6 +28048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SkillImage: {fileID: 7674490952914804104}
   TextDescription: {fileID: 7904043684729263267}
+  Frame: {fileID: 494549764}
   skill: {fileID: 0}
 --- !u!114 &4661455329753504971
 MonoBehaviour:
@@ -28057,6 +28064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SkillImage: {fileID: 7674490952958323243}
   TextDescription: {fileID: 7904043684740276992}
+  Frame: {fileID: 904453}
   skill: {fileID: 0}
 --- !u!222 &5006372041759439670
 CanvasRenderer:
@@ -28951,6 +28959,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SkillImage: {fileID: 5169202367125677780}
   TextDescription: {fileID: 4651439052685897727}
+  Frame: {fileID: 465069565}
   skill: {fileID: 0}
 --- !u!114 &7904043684729263267
 MonoBehaviour:

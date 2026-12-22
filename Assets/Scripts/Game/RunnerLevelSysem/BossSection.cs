@@ -13,6 +13,8 @@ using Random = UnityEngine.Random;
 public class BossSection : FightSection
 {
     [SerializeReference] public EnemyWave Boss;
+    [Tooltip("Part of its usual health each boss has. Less than 1 when two fight together.")]
+    public float HealthShare = 1f;
     public override void StartSection(Level level)
     {
         Reset();
@@ -111,6 +113,8 @@ public class BossSection : FightSection
             {
                 Vector3 RandomPosXZ = new Vector3(Random.Range(-4, 4), 0, 0);
                 Enemy insEnemy = GameObject.Instantiate(Boss.EnemyPF[i], playerParent.position + Vector3.forward * 20 + RandomPosXZ, Quaternion.Euler(0, 180, 0), playerParent);
+                StatMax health = insEnemy.GetComponent<CharacterStats>().Health; // Stats is not linked before its Start
+                health.AddToMax(health.GetMax() * (HealthShare - 1f));
                 insEnemy.Ondeath += OnEnemyDeath;
                 AllEnemyCount++;
             }
@@ -136,8 +140,11 @@ public class BossSection : FightSection
     //When boss death killing ins enemies
     public override void OnEnemyDeath(object sender, EventArgs e)
     {
+        AllEnemyCount--;
+        if (AllEnemyCount > 0) return; // another boss is still standing
         foreach (var item in InsEnemies)
         {
+            if (!item || !item.IsAlive) continue;
             float needDamdage = item.Stats.Health.GetValue();
             item.TakeDamage(-needDamdage);
         }

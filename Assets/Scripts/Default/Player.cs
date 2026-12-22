@@ -299,6 +299,7 @@ public class Player : Character, IItemEquipper
     }
     public override void Die()
     {
+        if (PlayerCombat.For(this).TryRevive()) return;
         rb.isKinematic = true;
         GameManager.Instance.GameOver(this, EventArgs.Empty);
         Movement.SetSpeed(0);
@@ -428,6 +429,7 @@ public class Player : Character, IItemEquipper
     {
         OffHandItem?.Tick();
     }
+    const float ThrowRate = 1.35f;
     public void StartThrow(bool val = true)
     {
         // if (HandItem == null)
@@ -445,7 +447,7 @@ public class Player : Character, IItemEquipper
         {
             data = DefaultShuriken;
         }
-        animationController.SetHandSpeed(data.BaseSpeed + Stats.AttackSpeed.GetValue());
+        animationController.SetHandSpeed(data.BaseSpeed * ThrowRate + Stats.AttackSpeed.GetValue());
     }
 
     private void OnGameOver(object sender, EventArgs e)
@@ -492,6 +494,10 @@ public class Player : Character, IItemEquipper
         InsObj.OnEquipped();
         skills.Add(InsObj);
         // skill.Equip();
+    }
+    public int SkillCount(SkillSO skillSO)
+    {
+        return skills.Count(s => s.SO == skillSO);
     }
     public bool HasSkill(SkillSO skillSO)
     {

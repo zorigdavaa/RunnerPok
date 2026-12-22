@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b9f43a660b616446bef2fb0d01bb00e, type: 3}
   m_Name: SOWave
   m_EditorClassIdentifier: 
-  Sprite: {fileID: 21300000, guid: b637ea93c5c988e45b7ab2021e082670, type: 3}
-  Text: Wave
+  Sprite: {fileID: 21300000, guid: a571d5448b2d34b5c9f0f5b051cfc2ee, type: 3}
+  Title: Shockwave
+  Text: Sends a wave down the road
   nextLevel: {fileID: 0}
+  skillLevel: 1
   Prefab: {fileID: 4112091808030897054, guid: 031be19f49c731e40a2282660389b90f, type: 3}
+  CanEquipOverlap: 0
+  rarity: 1
+  maxLevel: 1
+  fromLevel: 1

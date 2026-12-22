@@ -9,8 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 313721155970851993, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: m_Height
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: m_Radius
-      value: 0.8
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: m_Center.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 313721155970851996, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: m_Name
@@ -81,6 +89,10 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: isBoss
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: Rewards
       value: 
       objectReference: {fileID: 3389684709335494055, guid: 0897214032947164e9e77145d08ad76f, type: 3}
@@ -89,31 +101,35 @@ PrefabInstance:
       value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+      propertyPath: moveSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: Patterns.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: attackCoolDownRange.x
-      value: 1
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
       propertyPath: attackCoolDownRange.y
-      value: 1
+      value: 2.6
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
-      propertyPath: Patterns.Array.data[0]
+      propertyPath: 'Patterns.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 88636fa068c8ae14194a25e9e0955279, type: 2}
+      objectReference: {fileID: 11400000, guid: 8e9532661192340f29d94e4b5296baae, type: 2}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
-      propertyPath: Patterns.Array.data[1]
+      propertyPath: 'Patterns.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 6cd49c5004cf44b4cb94fc8bdde0d87b, type: 2}
+      objectReference: {fileID: 11400000, guid: 853204294b41047ab88d095d09e26a80, type: 2}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
-      propertyPath: Patterns.Array.data[2]
+      propertyPath: 'Patterns.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 33730d035e8a6fa4e855b04e46c497fc, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b1ac2c55b03b4bf2bf825f2e590cc8f, type: 2}
     - target: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
-      propertyPath: Patterns.Array.data[3]
+      propertyPath: 'Patterns.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 55cbfec70e8dd441f88c3de73a4ab2ef, type: 2}
     m_RemovedComponents: []

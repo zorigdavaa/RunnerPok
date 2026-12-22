@@ -34,7 +34,7 @@ public class ShurikenBounce : Shuriken
                 {
                     // enemyScript.TakeDamage(data.damageData);
                     damageDataCopy.damage *= 0.5f;
-                    enemyScript.TakeDamage(damageDataCopy);
+                    PlayerCombat.For(Z.Player).Hit(enemyScript, damageDataCopy, transform.position);
                     impactedEnemy.Add(enemyScript);
                 }
                 FindTarget();
@@ -48,7 +48,7 @@ public class ShurikenBounce : Shuriken
         }
         else
         {
-            transform.localPosition += Vector3.forward * speed * 3 * Time.deltaTime;
+            transform.localPosition += Vector3.forward * speed * RunSpeed * Time.deltaTime;
             // Pool.Release(this);
         }
         // if (RightAcc < Mathf.Abs(SideMovement * 2))
@@ -93,7 +93,7 @@ public class ShurikenBounce : Shuriken
     public override void GotoPool()
     {
         base.GotoPool();
-        BounceAmount = 3;
+        BounceAmount = 3 + PlayerCombat.For(Z.Player).Pierce;
         // damageDataCopy = data.damageData;
         damageDataCopy = DamageData;
         GetComponent<Collider>().enabled = true;
@@ -120,7 +120,7 @@ public class ShurikenBounce : Shuriken
             BounceAmount--;
             impactedEnemy.Add(enemy);
             // enemy.TakeDamage(data.damageData);
-            enemy.TakeDamage(damageDataCopy);
+            PlayerCombat.For(Z.Player).Hit(enemy, damageDataCopy, transform.position);
             // RightAcc = 0;
             if (BounceAmount < 1)
             {

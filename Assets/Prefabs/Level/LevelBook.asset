@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a4b9b4f562454910889d795e3c03a5e, type: 3}
+  m_Name: LevelBook
+  m_EditorClassIdentifier: 
+  baseTile: {fileID: 5819066695919233969, guid: 0e7bc24e620875149adf2e7f54d10c58, type: 3}
+  speedUp: {fileID: 1846571084168223024, guid: 0736c67bd4164044fbe8f25c7711ef16, type: 3}
+  skillChoice: {fileID: 11400000, guid: 7a176ed61f4d087439179f05a53b69bf, type: 2}
+  runTiles:
+  - tile: {fileID: 8214874615623808414, guid: bc3f6ee240ed44a748553c45b72b4694, type: 3}
+    difficulty: 1
+    theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    jump: 0
+  - tile: {fileID: 1933458820456962261, guid: af22e180c08434ccdbccc3f47e1ca316, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    jump: 0
+  - tile: {fileID: 4561855324813557033, guid: 9a7c9d21debd14fa7bd49083eed4916e, type: 3}
+    difficulty: 1
+    theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    jump: 1
+  - tile: {fileID: 5363018380643932527, guid: 1ac2ffbb2572b41ccbedf44d5814507d, type: 3}
+    difficulty: 1
+    theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    jump: 0
+  - tile: {fileID: 2202884854038384588, guid: 2a154402ef621419a90707a10d70694a, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    jump: 0
+  - tile: {fileID: 1278937633986794152, guid: a5e2e42e629b049aaa8dd34da85a605f, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    jump: 0
+  - tile: {fileID: 4865409576343472637, guid: 096535c7a54564e3e8b36072da55b066, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    jump: 0
+  - tile: {fileID: 7202975945875370070, guid: 5afadf4b46a1946e985cbdff46eb3758, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    jump: 1
+  - tile: {fileID: 8446751681652700145, guid: f2a723a063df84bc6b34c5aee844b542, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    jump: 0
+  - tile: {fileID: 5892358365513334752, guid: f8c4c1f0de7c04b9fb7880c755bcbf04, type: 3}
+    difficulty: 4
+    theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    jump: 0
+  - tile: {fileID: 2456956133711545020, guid: 11c1c119dcc2945e4b9f6b347066bf1b, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    jump: 0
+  - tile: {fileID: 6588977213911968615, guid: 51a2dcb48b48b435cb8ad7c8463011a3, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    jump: 0
+  - tile: {fileID: 6104524096622905832, guid: 6089d341da41243e794fde5f0e35d601, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    jump: 1
+  - tile: {fileID: 2823081114812680740, guid: 245ec283dfa304a37a8586d04ecb96df, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    jump: 0
+  - tile: {fileID: 5094068988418182027, guid: ec828e91ba75e48638fe27aa9ec47ac8, type: 3}
+    difficulty: 5
+    theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    jump: 0
+  - tile: {fileID: 2507132401368213616, guid: d42381fa7730840d7a7a2384a46747b2, type: 3}
+    difficulty: 2
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 0
+  - tile: {fileID: 8509011880422855281, guid: f33dd8b64438d4fc28b50b5c0704974d, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 0
+  - tile: {fileID: 1231718496117457201, guid: 3cadbf0ff2e094e5ab0c89863fa939fe, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 0
+  - tile: {fileID: 5388420561550152024, guid: f2ca7c0963dc145fcb9bc7970266fceb, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 1
+  - tile: {fileID: 3398394752986637260, guid: 346c6cfc9911a49e7a70a41278867988, type: 3}
+    difficulty: 3
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 0
+  - tile: {fileID: 6460243045506218795, guid: d29a09eac8e684dbd90252385674a14d, type: 3}
+    difficulty: 5
+    theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    jump: 0
+  obstacles:
+  - prefab: {fileID: 1280466160451572706, guid: b67534568e7f2cd43bc5a07395ea8745, type: 3}
+    difficulty: 1
+    spansRoad: 0
+  - prefab: {fileID: 692810108806621334, guid: 5961c4a99897a7e48b6bc62274d64c6f, type: 3}
+    difficulty: 1
+    spansRoad: 0
+  - prefab: {fileID: 7695946382806299568, guid: 3821c71094deee641b07c11ac9d0d500, type: 3}
+    difficulty: 2
+    spansRoad: 0
+  - prefab: {fileID: 6794075120924355307, guid: 666244e42c69741bc8aacd9e4b367efd, type: 3}
+    difficulty: 3
+    spansRoad: 0
+  - prefab: {fileID: 5371185639208100708, guid: 96abcb051335d44c2814f9c92872fe0f, type: 3}
+    difficulty: 2
+    spansRoad: 1
+  - prefab: {fileID: 1298537539281605702, guid: f150b3823b2dd481580ac2cd92e95b55, type: 3}
+    difficulty: 2
+    spansRoad: 1
+  - prefab: {fileID: 5637161785922714643, guid: 6c4cd345739c84518af219297b86b886, type: 3}
+    difficulty: 3
+    spansRoad: 1
+  - prefab: {fileID: 1328216056332304272, guid: c8b0c71da65c78049aa7c2f13deccd56, type: 3}
+    difficulty: 4
+    spansRoad: 1
+  coin: {fileID: 5076642301061011366, guid: 787b15b9028cc6745a08b25a6b26da90, type: 3}
+  powerUps:
+  - {fileID: 4711527132021082940, guid: b23e3f3058e744a8094ac20066655050, type: 3}
+  - {fileID: 3065259897300334401, guid: dc83f7c81ec45491ca9e3048896d66f1, type: 3}
+  - {fileID: 1056870177238769302, guid: 2e9a56fa0cb714cc4ab50e2409b7ada2, type: 3}
+  - {fileID: 4711527132021082940, guid: b23e3f3058e744a8094ac20066655050, type: 3}
+  foes:
+  - prefab: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+    fromLevel: 1
+    cost: 1
+  - prefab: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+    fromLevel: 1
+    cost: 1
+  - prefab: {fileID: 8033587087743032895, guid: 4707ec0635c80a84aa68381589a24b2b, type: 3}
+    fromLevel: 2
+    cost: 2
+  - prefab: {fileID: 8161862714446864042, guid: b38fad85ffd557348b0e35ef28d7aa91, type: 3}
+    fromLevel: 2
+    cost: 2
+  - prefab: {fileID: 8161862714446864042, guid: 887bc7c9ee65fa94da252c556948be6a, type: 3}
+    fromLevel: 3
+    cost: 3
+  - prefab: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+    fromLevel: 4
+    cost: 4
+  bosses:
+  - {fileID: 6501512348434464156, guid: 71e10463ef913674cbcc3c061954e3d5, type: 3}
+  - {fileID: 9018762004420704877, guid: 7cf5d2a0021a04acb8bd19524f110584, type: 3}
+  - {fileID: 5200772488170916205, guid: 49187c0339a09d74e9538a3c12315ce8, type: 3}
+  - {fileID: 5659294763394670267, guid: 6e9340d5a9219cc49a195c082255ed74, type: 3}
+  - {fileID: 1262498811642963618, guid: 44e9cb29f77ef4a6e8ea0f822b62bc85, type: 3}
+  places:
+  - theme: {fileID: 11400000, guid: 05c24f4d8f614424390bfe90e4c829ea, type: 2}
+    title: Sky Isles
+  - theme: {fileID: 11400000, guid: 34d7a665bd499499bbca77c37fe1d9da, type: 2}
+    title: Blossom Bay
+  - theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+    title: Palm Lagoon
+  - theme: {fileID: 11400000, guid: 33515c9db44ba428e93401de3116628d, type: 2}
+    title: Moonlight
+  - theme: {fileID: 11400000, guid: 901a4c960678e406789a97a1d5704d2f, type: 2}
+    title: Sunset Ruins

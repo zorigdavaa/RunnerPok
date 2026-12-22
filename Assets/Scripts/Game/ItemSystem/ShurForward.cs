@@ -16,7 +16,7 @@ public class ShurForward : Shuriken
         }
         else
         {
-            transform.localPosition += transform.forward * speed * 3 * Time.deltaTime;
+            transform.localPosition += transform.forward * speed * RunSpeed * Time.deltaTime;
             // Pool.Release(this);
         }
         // // transform.localPosition += Vector3.right * SideMovement * Time.deltaTime;

@@ -206,9 +206,12 @@ MonoBehaviour:
   movement: {fileID: 0}
   idleSpeed: 0
   Patterns:
-  - {fileID: 11400000, guid: 8162f63e9da596349b67ee7df0a5d9a5, type: 2}
+  - {fileID: 11400000, guid: 5bd548c6a64f9497d94a7b093d86e1e6, type: 2}
   Rewards: {fileID: 0}
-  attackCoolDownRange: {x: 3, y: 5}
+  moveStyle: 0
+  moveSpeed: 6
+  isBoss: 0
+  attackCoolDownRange: {x: 2.6, y: 4.2}
 --- !u!4 &313721155970851997 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6206288944597300389, guid: 52525fa3141136f4480fff6735ff618b, type: 3}

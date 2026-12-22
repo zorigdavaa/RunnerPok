@@ -77,9 +77,11 @@ public class MainMenu : MonoBehaviour
         int level = GameManager.Instance.Level;
         levelNumber.text = "LEVEL " + level;
         var levels = LevelSpawner.Instance.Levels;
-        // "Level 2 Palm Lagoon" is shown as "Palm Lagoon"; a level without a name shows nothing.
-        string assetName = level <= levels.Count && levels[level - 1] ? levels[level - 1].name : "";
-        levelName.text = System.Text.RegularExpressions.Regex.Replace(assetName, @"^Level\s*\d+\s*", "").ToUpper();
+        // "Level 2 Palm Lagoon" is shown as "Palm Lagoon"
+        string title = level <= levels.Count
+            ? System.Text.RegularExpressions.Regex.Replace(levels[level - 1].name, @"^Level\s*\d+\s*", "")
+            : LevelGenerator.TitleOf(LevelSpawner.Instance.Book, level, levels.Count);
+        levelName.text = title.ToUpper();
 
         var catalog = GameCatalog.Instance;
         SetBadge(Page.Upgrades, catalog.upgrades.Exists(x => PlayerProfile.CanUpgrade(x) && PlayerProfile.Coins >= x.CostAt(PlayerProfile.LevelOf(x))));

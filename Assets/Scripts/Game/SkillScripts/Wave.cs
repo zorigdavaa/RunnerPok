@@ -85,7 +85,7 @@ public class Wave : BaseSkill
         if (enemy && enemy.IsAlive)
         {
             // enemy.TakeDamage(data.damageData);
-            enemy.TakeDamage(-10);
+            enemy.TakeDamage(-PlayerCombat.For(Z.Player).SkillDamage(10));
         }
     }
 

@@ -49,11 +49,11 @@ public class Level : MonoBehaviour
         }
         if (HealthMultiplier == 1)
         {
-            HealthMultiplier = 1 + 0.05f * GameManager.Instance.Level;
+            HealthMultiplier = Difficulty.Health(GameManager.Instance.Level);
         }
         if (DamageMultiplier == 1)
         {
-            DamageMultiplier = 1 + 0.05f * GameManager.Instance.Level;
+            DamageMultiplier = Difficulty.Damage(GameManager.Instance.Level);
         }
         CoinManager.Instance.RandomInsCoin(this);
     }
@@ -237,117 +237,6 @@ public class Level : MonoBehaviour
         }
 
     }
-
-    public async Task LoadAssets()
-    {
-        // BaseTilePf = Addressables.LoadAssetAsync<GameObject>("Assets/Prefabs/Tiles/0 BaseTile.prefab").WaitForCompletion().GetComponent<Tile>();
-        // speedUpPF = Addressables.LoadAssetAsync<GameObject>("Assets/Prefabs/Obs/SpeedUpBig.prefab").WaitForCompletion().GetComponent<SpeedUp>();
-        var operation = Addressables.LoadAssetAsync<GameObject>("Assets/Prefabs/Tiles/0 BaseTile.prefab");
-        var operation2 = Addressables.LoadAssetAsync<GameObject>("Assets/Prefabs/Obs/SpeedUpBig.prefab");
-        await operation.Task;
-        await operation2.Task;
-        BaseTilePf = operation.Task.Result.GetComponent<Tile>();
-        speedUpPF = operation2.Task.Result.GetComponent<SpeedUp>();
-    }
-
-    internal async Task GenerateSections(int sectionCount)
-    {
-        Sections.Clear();
-
-        Sections = GetRandomSectionInstances();
-        foreach (var item in Sections)
-        {
-            await item.LoadNGenerateSelf();
-
-        }
-        // BaseSection beforeSectoin = null;
-        // for (int i = 0; i < sectionCount; i++)
-        // {
-        //     BaseSection section = GetRandomSectionInstance(beforeSectoin);
-        //     beforeSectoin = section;
-        //     // BaseSection section = GetRandomSectionInstance();
-        //     Debug.Log(i + " wait " + section);
-        //     await section.LoadNGenerateSelf();
-        //     // int SectionTileCount = 5;
-        //     // for (int j = 0; j < SectionTileCount; j++)
-        //     // {
-        //     //     Tile Tile = AllTiles[Random.Range(0, AllTiles.Count)];
-        //     //     section.levelTiles.Add(Tile);
-        //     // }
-        //     Sections.Add(section);
-        //     // lvl.Sections.Add(section);
-        // }
-        // Debug.Log("Finish");
-    }
-    public List<LevelSection> GetRandomSectionInstances()
-    {
-        List<SectionType> WholeSectionType = Z.LS.SectionsPatternData[Random.Range(0, Z.LS.SectionsPatternData.Count)].sectionTypes;
-        List<LevelSection> Sections = new List<LevelSection>();
-        CreateSectionParent();
-        for (int i = 0; i < WholeSectionType.Count; i++)
-        {
-            LevelSection section = GetNewSectionFromType(WholeSectionType[i]);
-            Sections.Add(section);
-            section.transform.SetParent(SectionsParent.transform);
-        }
-        return Sections;
-    }
-
-    private LevelSection GetNewSectionFromType(SectionType sectionType)
-    {
-        GameObject Section = new GameObject("Section");
-        switch (sectionType)
-        {
-            case SectionType.Fight: return Section.AddComponent<FightSection>();
-            case SectionType.Collect: return Section.AddComponent<CollectSection>();
-            case SectionType.Obstacle: return Section.AddComponent<ObsSection>();
-            case SectionType.Choose: return Section.AddComponent<ChooseSection>();
-            case SectionType.BossFight: return Section.AddComponent<BossSection>();
-            default: return Section.AddComponent<LevelSection>();
-        }
-    }
-
-    public BaseSection GetRandomSectionInstance(BaseSection before)
-    {
-        GameObject Section = new GameObject("RandomLvl");
-        float value = Random.value;
-        if (value < 0.2f)
-        {
-            if (before is FightSection)
-            {
-                value = Random.value;
-                if (value < 0.5f)
-                {
-                    return Section.AddComponent<CollectSection>();
-                    // return new CollectSection();
-                }
-                else
-                {
-                    return Section.AddComponent<LevelSection>();
-                    // return new LevelSection();
-                }
-            }
-            return Section.AddComponent<FightSection>();
-            // return new FightSection();
-        }
-        else if (value < 0.5f)
-        {
-            return Section.AddComponent<CollectSection>();
-            // return new CollectSection();
-        }
-        else if (value < 0.8f)
-        {
-            return Section.AddComponent<ObsSection>();
-            // return new ObsSection();
-        }
-        else
-        {
-            return Section.AddComponent<LevelSection>();
-            // return new LevelSection();
-        }
-    }
-
-
 
     internal void NextNearPlayer()
     {

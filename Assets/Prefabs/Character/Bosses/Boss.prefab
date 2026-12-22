@@ -9,8 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 313721155970851993, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: m_Height
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
       propertyPath: m_Radius
-      value: 1
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: m_Center.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 313721155970851996, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
       propertyPath: m_Name
@@ -74,34 +82,50 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7694703387814725584, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
       propertyPath: Health.MaxValue
-      value: 100
+      value: 145
       objectReference: {fileID: 0}
     - target: {fileID: 7694703387814725584, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
       propertyPath: Health.BaseValue
-      value: 100
+      value: 145
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: isBoss
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
       propertyPath: maxHealth
       value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
-      propertyPath: Patterns.Array.size
-      value: 4
+      propertyPath: moveSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
-      propertyPath: Patterns.Array.data[0]
-      value: 
-      objectReference: {fileID: 11400000, guid: 6cd49c5004cf44b4cb94fc8bdde0d87b, type: 2}
+      propertyPath: Patterns.Array.size
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
-      propertyPath: Patterns.Array.data[1]
-      value: 
-      objectReference: {fileID: 11400000, guid: 55cbfec70e8dd441f88c3de73a4ab2ef, type: 2}
+      propertyPath: attackCoolDownRange.x
+      value: 1.6
+      objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
-      propertyPath: Patterns.Array.data[2]
-      value: 
-      objectReference: {fileID: 11400000, guid: f948a22a8db6bc64fbf80d7574bd773c, type: 2}
+      propertyPath: attackCoolDownRange.y
+      value: 2.6
+      objectReference: {fileID: 0}
     - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
-      propertyPath: Patterns.Array.data[3]
+      propertyPath: 'Patterns.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 745f5d3164e5c4536bc1aac9867376f6, type: 2}
+    - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: 'Patterns.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: eb8bbc6e6352247b89dd8a51b9f8b87c, type: 2}
+    - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: 'Patterns.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b029285203a9f4ba795b7b345d816d83, type: 2}
+    - target: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+      propertyPath: 'Patterns.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 33730d035e8a6fa4e855b04e46c497fc, type: 2}
     m_RemovedComponents: []

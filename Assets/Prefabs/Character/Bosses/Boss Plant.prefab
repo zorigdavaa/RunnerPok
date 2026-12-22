@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 313721155970851993, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: m_Height
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: m_Radius
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 313721155970851993, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: m_Center.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 313721155970851996, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
       propertyPath: m_Name
       value: Boss Plant
@@ -70,12 +82,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7694703387814725584, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
       propertyPath: Health.MaxValue
-      value: 100
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 7694703387814725584, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
       propertyPath: Health.BaseValue
-      value: 100
+      value: 120
       objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: isBoss
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: moveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: Patterns.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: attackCoolDownRange.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: attackCoolDownRange.y
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: 'Patterns.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e6676571e712a4a77b22c0d5296f41f1, type: 2}
+    - target: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+      propertyPath: 'Patterns.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9db0f1a02633d4ae6aba08f1e92a5fd4, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

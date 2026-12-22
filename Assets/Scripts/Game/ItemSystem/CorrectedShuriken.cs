@@ -25,7 +25,7 @@ public class CorrectedShuriken : Shuriken
         }
         else
         {
-            transform.localPosition += Vector3.forward * speed * 3 * Time.deltaTime;
+            transform.localPosition += Vector3.forward * speed * RunSpeed * Time.deltaTime;
             // Pool.Release(this);
         }
         // transform.localPosition += Vector3.right * SideMovement * Time.deltaTime;

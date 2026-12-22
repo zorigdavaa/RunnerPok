@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b9f43a660b616446bef2fb0d01bb00e, type: 3}
+  m_Name: SO Frost Touch
+  m_EditorClassIdentifier: 
+  Sprite: {fileID: 21300000, guid: dcb3a4105377140f4959b543325a3bbc, type: 3}
+  Title: Frost Touch
+  Text: 10% chance to freeze. Slows bosses
+  nextLevel: {fileID: 0}
+  skillLevel: 1
+  Prefab: {fileID: 671129817223377833, guid: 29907e06a97cd418c95f516934e8e9cb, type: 3}
+  CanEquipOverlap: 1
+  rarity: 1
+  maxLevel: 2
+  fromLevel: 2

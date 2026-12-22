@@ -1,9 +1,7 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using ZPackage;
-using System;
 using Random = UnityEngine.Random;
 
 public class Skills : GenericSingleton<Skills>
@@ -12,36 +10,57 @@ public class Skills : GenericSingleton<Skills>
     public List<ChooseSkill> ChooseSkills;
     public List<SkillSO> ShowingSkills;
     public EventHandler OnChoose;
-    // Start is called before the first frame update
-    void Start()
+
+    // chance to be offered, by rarity; epic skills turn up more often in later levels
+    static float Weight(SkillSO skill) => skill.rarity switch
     {
-        // Show3Skills();
+        Rarity.Common => 6f,
+        Rarity.Rare => 3.5f,
+        _ => Mathf.Min(2.5f, 1f + 0.1f * GameManager.Instance.Level)
+    };
+
+    static bool CanOffer(SkillSO skill)
+    {
+        return GameManager.Instance.Level >= skill.fromLevel && Z.Player.SkillCount(skill) < skill.maxLevel;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
     public void Show3Skills()
     {
-        List<SkillSO> copyAllSkill = new List<SkillSO>(AllSkills);
+        List<SkillSO> open = AllSkills.FindAll(CanOffer);
         ShowingSkills = new List<SkillSO>();
-        foreach (var choose in ChooseSkills)
+        foreach (ChooseSkill card in ChooseSkills)
         {
-            SkillSO tobeShown = copyAllSkill[Random.Range(0, copyAllSkill.Count)];
-            copyAllSkill.Remove(tobeShown);
-            ShowingSkills.Add(tobeShown);
-            choose.SetSkill(tobeShown);
+            card.gameObject.SetActive(open.Count > 0);
+            if (open.Count == 0) continue;
+            SkillSO picked = Pick(open);
+            open.Remove(picked);
+            ShowingSkills.Add(picked);
+            card.SetSkill(picked);
         }
         gameObject.SetActive(true);
-        // Time.timeScale = 0;
     }
+
+    static SkillSO Pick(List<SkillSO> from)
+    {
+        float total = 0;
+        foreach (SkillSO skill in from) total += Weight(skill);
+        float roll = Random.value * total;
+        foreach (SkillSO skill in from)
+        {
+            roll -= Weight(skill);
+            if (roll <= 0) return skill;
+        }
+        return from[from.Count - 1];
+    }
+
+    const float RestShare = 0.15f; // picking a skill is also a short rest
 
     internal void PlayerChosen(ChooseSkill chooseSkill)
     {
+        StatMax health = Z.Player.Stats.Health;
+        health.AddValue(health.GetMax() * RestShare);
+        Z.Player.healthBar.FillHealthBar(health.GetPercent());
         OnChoose?.Invoke(chooseSkill, EventArgs.Empty);
         gameObject.SetActive(false);
-        // Time.timeScale = 1;
     }
 }

@@ -23,6 +23,7 @@ public class Shield : BaseSkill
 
     private void OnBeforeDamdageTaken(ref float damage)
     {
+        if (damage == 0) return; // something else already stopped it
         damage = 0;
         DecreaseCount();
     }
@@ -30,8 +31,7 @@ public class Shield : BaseSkill
     public void DecreaseCount()
     {
         Count--;
-        Debug.Log("Decreased");
-        if (Count < 0)
+        if (Count <= 0)
         {
             Z.Player.OnBeforeDamdageTaken -= OnBeforeDamdageTaken;
             OnDestroyEvent?.Invoke(gameObject, null);
