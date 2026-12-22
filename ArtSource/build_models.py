@@ -339,6 +339,34 @@ def cloud():
     m.finish()
 cloud()
 
+# ---------- power-ups: icon about 1.2 m tall, centred on the origin, facing the runner (-Y here)
+def halo(m,c): 
+    n=28; k=6; R=.92; r=.06; rings=[]
+    for i in range(n):
+        a=2*math.pi*i/n; rings.append([m.bm.verts.new((math.cos(a)*(R+r*math.cos(2*math.pi*j/k)),r*math.sin(2*math.pi*j/k),math.sin(a)*(R+r*math.cos(2*math.pi*j/k)))) for j in range(k)])
+    fs=[m.bm.faces.new((rings[i][j],rings[i][(j+1)%k],rings[(i+1)%n][(j+1)%k],rings[(i+1)%n][j])) for i in range(n) for j in range(k)]
+    bmesh.ops.recalc_face_normals(m.bm,faces=fs); m._tag(fs,c,True)
+def power_magnet():
+    m=M("PowerMagnet"); n=12; o,i=.56,.26
+    pts=[(math.cos(math.pi+math.pi*k/n)*o,math.sin(math.pi+math.pi*k/n)*o-.08) for k in range(n+1)]+[(math.cos(2*math.pi-math.pi*k/n)*i,math.sin(2*math.pi-math.pi*k/n)*i-.08) for k in range(n+1)]
+    m.poly("purple",pts,.3,bevel=.03)
+    for x in(-.41,.41):
+        m.box("purple",(.3,.3,.26),(x,0,.04),bevel=.02); m.box("cream",(.32,.32,.24),(x,0,.29),bevel=.03)
+    halo(m,"white"); m.finish()
+power_magnet()
+def power_dash():
+    m=M("PowerDash"); m.poly("sky",[(.10,.66),(-.38,-.06),(-.04,-.06),(-.14,-.66),(.40,.12),(.06,.12),(.30,.66)],.28,bevel=.03); halo(m,"white"); m.finish()
+power_dash()
+def power_heart():
+    m=M("PowerHeart"); pts=[]
+    for k in range(28):
+        t=2*math.pi*k/28; pts.append((16*math.sin(t)**3*.036,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))*.036+.06))
+    m.poly("pink",pts,.3,bevel=.05); halo(m,"white"); m.finish()
+power_heart()
+def debris():
+    m=M("DebrisChunk"); m.box("wood",(.5,.22,.26),bevel=.03,jit=.05); m.finish()
+debris()
+
 for o in BUILT:
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT,o.name+".fbx"),use_selection=True,axis_forward='-Z',axis_up='Y',bake_space_transform=True,apply_scale_options='FBX_SCALE_ALL',mesh_smooth_type='FACE',use_mesh_modifiers=True,add_leaf_bones=False,bake_anim=False,path_mode='STRIP')

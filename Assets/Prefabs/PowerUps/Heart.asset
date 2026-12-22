@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2adf90c48d68b40119e59ea718c0dcee, type: 3}
+  m_Name: Heart
+  m_EditorClassIdentifier: 
+  kind: 2
+  duration: 0
+  color: {r: 1, g: 0.56078434, b: 0.6392157, a: 1}
+  icon: {fileID: 21300000, guid: 39446cf2187b747fbafcdbaaec1e4422, type: 3}
+  amount: 25
+  pickupEffect: {fileID: 1143322407077260, guid: 3810e1b6639c90b4c806b337bf9b123f, type: 3}
+  smashEffect: {fileID: 0}
+  trailMaterial: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 78c1c4dd7e76e0944aa2ce64e5aca494, type: 3}
+  smashSound: {fileID: 0}
+  ring: {fileID: 5809379229901871728, guid: 3dcffdfa77b9e41479d318b756fd07c6, type: 3}

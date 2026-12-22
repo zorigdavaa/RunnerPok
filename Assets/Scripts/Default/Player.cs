@@ -247,6 +247,7 @@ public class Player : Character, IItemEquipper
             // return new GameObject();
         }, (s) =>
         {
+            FollowPlayerFrame(s);
             s.transform.position = transform.position + new Vector3(0, 1, 0);
             s.GetFrompool();
         }, (s) =>
@@ -254,6 +255,17 @@ public class Player : Character, IItemEquipper
             // release
             s.GotoPool();
         });
+    }
+    /// <summary>
+    /// Fights ride along on a moving parent. A pooled projectile first made while running has no parent,
+    /// so without this it falls behind the enemies when a fight reuses it, and never hits.
+    /// </summary>
+    private void FollowPlayerFrame(Shuriken shuriken)
+    {
+        if (shuriken.transform.parent != transform.parent)
+        {
+            shuriken.transform.SetParent(transform.parent, true);
+        }
     }
     ObjectPool<Shuriken> OffHandPool;
     private void InitOffHandPool()
@@ -278,6 +290,7 @@ public class Player : Character, IItemEquipper
             // return new GameObject();
         }, (s) =>
         {
+            FollowPlayerFrame(s);
             s.transform.position = transform.position + new Vector3(0, 1, 0);
             s.GetFrompool();
         }, (s) =>
@@ -320,15 +333,22 @@ public class Player : Character, IItemEquipper
         OffHandPool.Get();
     }
 
+    bool skipLeftSlot;
     private void AttackProjectile(object sender, EventArgs e)
     {
         int projCount = Stats.AddProjCount.GetValue();
         projCount = Mathf.Clamp(projCount, 1, 10);
         List<Shuriken> shurikens = new List<Shuriken>();
-        float maxAngle = 5f * projCount;
+        // Lay the fan out for an odd number, so one projectile always flies straight ahead.
+        // An even count leaves one outer slot empty, on alternating sides from throw to throw.
+        bool isEven = projCount % 2 == 0;
+        int slots = isEven ? projCount + 1 : projCount;
+        int firstSlot = isEven && skipLeftSlot ? 1 : 0;
+        skipLeftSlot = !skipLeftSlot;
+        float maxAngle = 5f * slots;
         for (int i = 0; i < projCount; i++)
         {
-            float angle = Mathf.Lerp(-maxAngle, maxAngle, projCount == 1 ? 0.5f : (float)i / (projCount - 1));
+            float angle = Mathf.Lerp(-maxAngle, maxAngle, slots == 1 ? 0.5f : (float)(i + firstSlot) / (slots - 1));
             Quaternion rotation = Quaternion.Euler(0, angle, 0);
             Shuriken shuriken = Pool.Get();
             shuriken.transform.rotation = rotation;
