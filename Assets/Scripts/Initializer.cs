@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using CandyKitSDK;
+using ZKitSDK;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,13 +9,18 @@ public class Initializer : MonoBehaviour
 
     void Start()
     {
-        CandyKit.Initialize(OnReady);
+        Preload();
     }
 
+    /// <summary>Starts ads, purchases and analytics; the game opens once ZKit says they are ready.</summary>
+    void Preload()
+    {
+        ZKit.Initialize(OnReady);
+    }
 
     void OnReady()
     {
-        CandyKit.ShowBanner();
+        ZKit.ShowBanner();
         SceneManager.LoadScene("Main");
         Debug.Log("On ready");
     }

@@ -6,11 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using CandyKitSDK;
-
-#if ANALYTICS_SDKS
-using GameAnalyticsSDK;
-#endif
+using ZKitSDK;
 
 namespace ZPackage
 {
@@ -184,7 +180,7 @@ namespace ZPackage
         private void StartGame()
         {
             SaveManager.Load();
-            GAStartEvent();
+            ZKit.NotifyLevelZero();
             State = GameState.Starting;
             OnGameStart?.Invoke(this, EventArgs.Empty);
         }
@@ -195,7 +191,7 @@ namespace ZPackage
         }
         public void PlayGame()
         {
-            GAPlayEvent();
+            ZKit.NotifyLevelStarted(Level);
             OnGamePlay?.Invoke(this, EventArgs.Empty);
             State = GameState.Playing;
         }
@@ -212,15 +208,15 @@ namespace ZPackage
                 LevelCompleted?.Invoke(sender, eventArgs);
                 State = GameState.LevelCompleted;
                 NextLevel();
-                GALevelCompleteEvent();
-                CandyKit.ShowInterstitial("level_complete", null);
+                ZKit.NotifyLevelCompleted(eventArgs.level); // Level already points at the next one
+                ZKit.ShowInterstitial("level_complete");
             }
         }
         public void GameOver(object sender, EventArgs e)
         {
             GameOverEvent?.Invoke(sender, e);
             State = GameState.GameOver;
-            GAGameOverEvent();
+            ZKit.NotifyLevelFailed(Level);
         }
         public void Setting(object sender, EventArgs e)
         {
@@ -238,35 +234,6 @@ namespace ZPackage
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-        void GAStartEvent()
-        {
-#if ANALYTICS_SDKS
-            if (PlayerPrefs.GetInt("LevelZero", 0) == 0)
-            {
-                PlayerPrefs.SetInt("LevelZero", 1);
-                GameAnalytics.NewProgressionEvent(GAProgressionStatus.Start, "level_00000");
-                GameAnalytics.NewProgressionEvent(GAProgressionStatus.Complete, "level_00000");
-            }
-#endif
-        }
-        void GAPlayEvent()
-        {
-#if ANALYTICS_SDKS
-            GameAnalytics.NewProgressionEvent(GAProgressionStatus.Start, "level_" + Level.ToString("00000"));
-#endif
-        }
-        void GAGameOverEvent()
-        {
-#if ANALYTICS_SDKS
-            GameAnalytics.NewProgressionEvent(GAProgressionStatus.Fail, "level_" + Level.ToString("00000"), Score);
-#endif
-        }
-        void GALevelCompleteEvent()
-        {
-#if ANALYTICS_SDKS
-            GameAnalytics.NewProgressionEvent(GAProgressionStatus.Complete, "level_" + Level.ToString("00000"), Score);
-#endif
-        }
         #endregion
 
     }

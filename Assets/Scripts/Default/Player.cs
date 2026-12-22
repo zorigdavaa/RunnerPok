@@ -121,7 +121,7 @@ public class Player : Character, IItemEquipper
         //     }
         // }
         UpdateAction?.Invoke();
-        if (IsUp && State == PlayerState.Fight)
+        if (IsUp && !Movement.TouchOnUI && State == PlayerState.Fight)
         {
             OnOffhandItemInvoke(this, EventArgs.Empty);
             // if (GetEquippedItem(WhereSlot.OtherHand))
@@ -163,9 +163,10 @@ public class Player : Character, IItemEquipper
         }
         IEnumerator LocalCoroutine()
         {
+            Movement.StopMoving(); // sink here instead of flying on over the next tiles
             yield return new WaitForSeconds(1);
             transform.position = Z.LS.LastInstLvl.PlayerBeingTile.start.position + Vector3.up * 3;
-            rb.linearVelocity = Vector3.zero;
+            Movement.StopMoving();
             respawnCor = null;
             FallPenalty();
         }
@@ -376,6 +377,7 @@ public class Player : Character, IItemEquipper
     {
         if (State != _state)
         {
+            Movement.StopMoving();
             if (_state == PlayerState.Wait)
             {
                 StartThrow(false);

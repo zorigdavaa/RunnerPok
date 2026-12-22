@@ -61,9 +61,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 98a32ac5b3f80b041b3b6e527bb0a8c4, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_SortingOrder
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 98a32ac5b3f80b041b3b6e527bb0a8c4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 22e8fa3a9d0bc67479f45898b1a9de18, type: 2}
+      objectReference: {fileID: 2100000, guid: 3f7564d924a544edea7f01b4cf0b4c9d, type: 2}
     - target: {fileID: 919132149155446097, guid: 98a32ac5b3f80b041b3b6e527bb0a8c4, type: 3}
       propertyPath: m_Name
       value: StarShur

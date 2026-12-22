@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ownLengh: 30
+  obsData: 0
 --- !u!1001 &965662145103487777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71,7 +72,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.75
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -211,7 +212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -281,7 +282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.75
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 3722232231409200337, guid: 89a7205ddedaf4153ba173c0623a4ff2, type: 3}
       propertyPath: m_LocalRotation.w

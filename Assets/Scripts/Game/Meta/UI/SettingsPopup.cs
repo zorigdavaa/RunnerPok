@@ -25,17 +25,10 @@ public class SettingsPopup : MonoBehaviour
         closeButton.onClick.AddListener(Close);
         homeButton.onClick.AddListener(() => { Time.timeScale = 1; GameManager.Instance.RestartGame(); });
         cheats.SetActive(Debug.isDebugBuild);
-        cheatLevelDown.onClick.AddListener(() => ChangeLevel(-1));
-        cheatLevelUp.onClick.AddListener(() => ChangeLevel(1));
+        cheatLevelDown.onClick.AddListener(() => CheatMenu.ChangeLevel(-1));
+        cheatLevelUp.onClick.AddListener(() => CheatMenu.ChangeLevel(1));
         cheatCoins.onClick.AddListener(() => PlayerProfile.AddCoins(1000));
         window.SetActive(false);
-    }
-
-    static void ChangeLevel(int step)
-    {
-        GameManager.Instance.Level = Mathf.Max(1, GameManager.Instance.Level + step);
-        Time.timeScale = 1;
-        GameManager.Instance.RestartGame();
     }
 
     public void Open()

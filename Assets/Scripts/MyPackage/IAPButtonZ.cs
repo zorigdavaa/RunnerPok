@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using CandyKitSDK;
+using ZKitSDK;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class IAPButtonZ : MonoBehaviour
 {
-    public CkProduct product;
+    public ZkProduct product;
     public Button Button;
     // Start is called before the first frame update
     void Start()
@@ -21,11 +21,12 @@ public class IAPButtonZ : MonoBehaviour
     // Update is called once per frame
     void BuyProduct()
     {
-        CandyKit.BuyProduct(product.ID, OnComplete);
+        ZKit.BuyProduct(product.ID, OnComplete);
     }
 
     private void OnComplete(bool success)
     {
-        if (success) product.Logic?.Invoke();
+        // StoreService has already handed out the content.
+        if (!success) Debug.Log("Purchase was not completed: " + product.ID);
     }
 }

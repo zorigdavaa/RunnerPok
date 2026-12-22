@@ -61,6 +61,16 @@ public class PlayerMovement : MovementForgeRun
             ResetTargetX();
         }
     }
+    /// <summary>Drops all speed left from a boost strip, jump pad, jump or slide, and goes back to plain running.</summary>
+    public void StopMoving()
+    {
+        SetMovementState(runningState);
+        shouldDoMovement = ShouldDoMovement.None;
+        launchTime = -1;
+        if (rb.isKinematic) return;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
     public void SetMovementState(BaseMovementState state)
     {
         if (movementState != state)
@@ -70,8 +80,36 @@ public class PlayerMovement : MovementForgeRun
             movementState?.BeginState(this);
         }
     }
+    bool steering;
+    /// <summary>The latest touch began on a button, so it belongs to the UI until the finger lifts.</summary>
+    public bool TouchOnUI { get; private set; }
+    static readonly List<RaycastResult> underFinger = new List<RaycastResult>();
+
+    /// <summary>Runs every frame: a physics step can miss the frame in which a touch begins or ends.</summary>
+    private void TrackTouch()
+    {
+        if (IsDown || (IsClick && !steering && !TouchOnUI))
+        {
+            TouchOnUI = OnButton(Pointer.current.position.ReadValue());
+            steering = !TouchOnUI;
+            JustClicked = true;
+            SwipeAndPinch.StartTouch(); // a swipe is measured within one touch, not from where the last one was
+        }
+        if (!IsClick) steering = false;
+    }
+
+    /// <summary>Only things that can be clicked count. Health bars and dimmed backgrounds don't.</summary>
+    static bool OnButton(Vector2 screenPosition)
+    {
+        if (!EventSystem.current) return false;
+        underFinger.Clear();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = screenPosition }, underFinger);
+        return underFinger.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(underFinger[0].gameObject);
+    }
+
     private void Update()
     {
+        TrackTouch();
         isGrounded = IsGrounded() || OnObstacleTop;
         if (movementState == null)
         {
@@ -113,7 +151,7 @@ public class PlayerMovement : MovementForgeRun
         }
         else if (ControlType == ZControlType.FourSide)
         {
-            if (IsClick)
+            if (steering)
             {
                 Vector3 TargetLocalPos = Vector3.zero;
                 Ray ray = cam.ScreenPointToRay(Pointer.current.position.ReadValue());
@@ -218,6 +256,7 @@ public class PlayerMovement : MovementForgeRun
     Vector3 befFrameMous;
     float targetX;
     bool JustClicked = false;
+    const float MaxSlamSpeed = 25f;
     public ShouldDoMovement shouldDoMovement = ShouldDoMovement.None;
     float shouldDoTime = 0;
     bool shouldDoTimeRecent => Time.time - shouldDoTime < 0.2f;
@@ -225,14 +264,7 @@ public class PlayerMovement : MovementForgeRun
     {
         SwipeAndPinch.TrackPos();
         Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, Vector3.up); // Default forward rotation
-        if (IsDown || IsUp)
-        {
-            JustClicked = true;
-            // SwipeAndPinch.ResetHighestY();
-        }
-
-        else
-        if (IsClick)
+        if (steering)
         {
             if (JustClicked)
             {
@@ -274,15 +306,16 @@ public class PlayerMovement : MovementForgeRun
             // }
         }
         // if (IsUp && GetUIObjectUnderPointer() == null)
-        if (IsClick && SwipeAndPinch.UpDrag())
+        if (steering && SwipeAndPinch.UpDrag())
         {
             // Jump();
             shouldDoMovement = ShouldDoMovement.Jump;
             shouldDoTime = Time.time;
         }
-        if (IsClick && SwipeAndPinch.DownDrag())
+        if (steering && SwipeAndPinch.DownDrag())
         {
-            if (!isGrounded)
+            // The drag lasts many physics steps. Without a limit the push adds up until the player goes through the road.
+            if (!isGrounded && rb.linearVelocity.y > -MaxSlamSpeed)
             {
                 // animController.SetRoll(true);
                 rb.AddForce(Vector3.down * 500);

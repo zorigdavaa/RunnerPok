@@ -75,6 +75,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3637d1d860a493c4fb244693982484cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseAble: 0
+  SO: {fileID: 0}
   Model: {fileID: 4780764606045687426}
   duration: 1
   scaleAnimation:
@@ -4957,6 +4959,9 @@ ParticleSystemRenderer:
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5120,6 +5125,9 @@ TrailRenderer:
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5284,9 +5292,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9a30c522dcadbc94ba5b2ad712596349, type: 2}
+      objectReference: {fileID: 2100000, guid: 8715eb52ffc624532a122fad5dc587e1, type: 2}
     - target: {fileID: 919132149155446097, guid: dab7e9c78222913479cddf030183a75d, type: 3}
       propertyPath: m_Name
       value: CrescentSHape (1)
@@ -5370,9 +5382,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 60234f34070f2f244898f6759e3b3518, type: 2}
+      objectReference: {fileID: 2100000, guid: 73ea687cbf4064b4ca9a1de1c4e5feea, type: 2}
     - target: {fileID: 919132149155446097, guid: dab7e9c78222913479cddf030183a75d, type: 3}
       propertyPath: m_Name
       value: CrescentSHape
@@ -5456,9 +5472,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: dab7e9c78222913479cddf030183a75d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: ddc4e77ad8605ec43b8ae46417f21047, type: 2}
+      objectReference: {fileID: 2100000, guid: be1fcae740e2e4d1ca873a5ccad1d686, type: 2}
     - target: {fileID: 919132149155446097, guid: dab7e9c78222913479cddf030183a75d, type: 3}
       propertyPath: m_Name
       value: CrescentSHape (2)

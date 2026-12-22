@@ -31,7 +31,7 @@ public class CollisionDamdage : MonoBehaviour, ICollisionAction
     IEnumerator LoadFeatherVFX()
     {
         yield return null;
-        Damage *= Z.LS.LastInstLvl.DamageMultiplier;
+        Damage *= Z.LS.LastInstLvl.DamageMultiplier * Difficulty.ObstacleDamage;
         // Begin loading asynchronously
         ResourceRequest request = Resources.LoadAsync<GameObject>("Game/FeatherExplosion");
 

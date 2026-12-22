@@ -6,6 +6,11 @@ using UnityEngine;
 /// </summary>
 public static class Difficulty
 {
+    /// <summary>Overall strength of everything enemies do to the player. Turn this to make all fights softer or harsher.</summary>
+    public const float EnemyDamage = 1.5f;
+    /// <summary>The same for running into obstacles.</summary>
+    public const float ObstacleDamage = 1.6f;
+
     /// <summary>1 on the first level, climbing towards 1 + gain. "pace" is how many levels most of the climb takes.</summary>
     static float Climb(int level, float gain, float pace) => 1f + gain * (1f - Mathf.Exp(-(Mathf.Max(1, level) - 1) / pace));
 

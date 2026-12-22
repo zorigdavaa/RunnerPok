@@ -10,7 +10,7 @@ public class ForwardProj : Projectile
     // Start is called before the first frame update
     void Start()
     {
-        damageData.damage *= Z.LS.LastInstLvl.DamageMultiplier;
+        damageData.damage *= Arena.DamageScale;
         Vector2 Around = Random.insideUnitCircle * PlayerAroundRadius;
         Vector3 lookPos = Z.Player.transform.position + new Vector3(Around.x, 0, Around.y);
         lookPos.y = transform.position.y;

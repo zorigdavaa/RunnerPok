@@ -7,7 +7,6 @@ using ZPackage;
 
 public class NonIAPButtonZ : MonoBehaviour
 {
-    // public CkProduct product;
     public Button Button;
     public InGameProduct Product;
     public CurrencyType currencyType;

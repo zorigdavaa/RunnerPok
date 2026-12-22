@@ -74,8 +74,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64abf94c9f8ae69469b3bf54c5d26622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseAble: 0
   SO: {fileID: 11400000, guid: 26c60fee1b732634aac07592fbbc58a5, type: 2}
   Count: 5
+  bubble: {fileID: 2791047569901979974}
+  breakEffect: {fileID: 109660, guid: 0a09a3a2bbd2966428434f3fade79433, type: 3}
 --- !u!1 &7837515818926479167
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +138,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -244,9 +250,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: aaf79fe5dcea6e842906ce500bfd4d34, type: 2}
+      objectReference: {fileID: 2100000, guid: eb21fb1d8f8e24412bb6fc86df1f30eb, type: 2}
     - target: {fileID: 919132149155446097, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
       propertyPath: m_Name
       value: Sphere 1
@@ -259,6 +273,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5224887810537627661}
   m_SourcePrefab: {fileID: 100100000, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
+--- !u!23 &2791047569901979974 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}
+  m_PrefabInstance: {fileID: 3565266903651521986}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3958917125609255465 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0ae3e7361830ff943b4b31df37279100, type: 3}

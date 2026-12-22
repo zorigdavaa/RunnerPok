@@ -9,7 +9,7 @@ public static class Arena
     public static Transform Root => Z.Player.Movement.playerParent;
     public static bool Fighting => Z.Player && Z.Player.IsAlive && Z.Player.GetState() == PlayerState.Fight;
     public static Vector3 PlayerPosition => Root.InverseTransformPoint(Z.Player.transform.position);
-    public static float DamageScale => Z.LS.LastInstLvl ? Z.LS.LastInstLvl.DamageMultiplier : 1f;
+    public static float DamageScale => Difficulty.EnemyDamage * (Z.LS.LastInstLvl ? Z.LS.LastInstLvl.DamageMultiplier : 1f);
 
     public static Vector3 Clamp(Vector3 local, float edge = 0.5f)
     {

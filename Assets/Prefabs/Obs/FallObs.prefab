@@ -59,6 +59,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -118,6 +121,7 @@ GameObject:
   - component: {fileID: 3722232231409200337}
   - component: {fileID: 4100669439661160220}
   - component: {fileID: 3827020115410611571}
+  - component: {fileID: 4910368283104456512}
   m_Layer: 0
   m_Name: FallObs
   m_TagString: Untagged
@@ -181,23 +185,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 986ed0f13d85aff4a95ef57ab39b983a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerNearDistance: 25
+  PlayerNearDistance: 35
   DestroySelf: 1
   WhenNear:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4100669439661160220}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
+      - m_Target: {fileID: 4910368283104456512}
+        m_TargetAssemblyTypeName: AimedRock, Assembly-CSharp
+        m_MethodName: Drop
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4910368283104456512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3639075683096581620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d92bcbedd3b94923926bd7ed9b595da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  kit: {fileID: 11400000, guid: 952f7dd164e3848639082d1af6aefd29, type: 2}
+  damage: 8
+  sideways: {x: 2.6, y: 4.5}
+  radius: 1.8
+  fallTime: 1.35
+  dodgeTime: 0.8
 --- !u!1 &9182506017101859100
 GameObject:
   m_ObjectHideFlags: 0
@@ -257,6 +279,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:

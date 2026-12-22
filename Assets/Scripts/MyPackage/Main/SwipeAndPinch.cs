@@ -47,6 +47,13 @@ public static class SwipeAndPinch
 
     public static List<Vector3> pointerPos = new List<Vector3>();
 
+    /// <summary>Forgets the last touch, so its position can't make a new tap look like a swipe.</summary>
+    internal static void StartTouch()
+    {
+        pointerPos.Clear();
+        TrackPos();
+    }
+
     internal static void TrackPos()
     {
         if (pointerPos.Count > 10)

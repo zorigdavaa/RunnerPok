@@ -1,172 +1,65 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityUtilities;
 using ZPackage;
-using Random = UnityEngine.Random;
 
+/// <summary>Every few seconds a bolt jumps from the player to the nearest enemy, and on from enemy to enemy.</summary>
 public class ChainLightObject : BaseSkill
 {
-    public bool Casting { get; set; }
-    public List<LightningPositionTrackData> Lightnings;
-    // FunctionUpdater updater;
+    public LightningBolt lightningPrefab;
+    public int maxChains = 5;
+    [Tooltip("How far the first bolt reaches. Enemies keep about 13 to 16 away.")]
+    public float firstRange = 20f;
+    [Tooltip("How far it jumps from one enemy to the next.")]
+    public float range = 10f;
+    public float chainDelay = 0.1f;
+    public LayerMask targetMask;
+
     public override void OnEquipped()
     {
         CoolDown = new Countdown(true, 3);
         base.OnEquipped();
-        Lightnings = new List<LightningPositionTrackData>();
-        // updater = FunctionUpdater.Create(() => { Use(this, null); }, 3, name);
-    }
-    public override void OnUnEquip()
-    {
-        base.OnUnEquip();
-        FunctionUpdater.StopTimer(name);
     }
 
     private void Update()
     {
-        if (CoolDown.Progress())
-        {
-            Use(this, 0);
-        }
-        for (int i = Lightnings.Count - 1; i >= 0; i--)
-        {
-            Lightnings[i].LineRender.SetPosition(0, Lightnings[i].Start.position + Vector3.up);
-            Lightnings[i].LineRender.SetPosition(1, Lightnings[i].End.position + Vector3.up);
-            float Distance = Vector3.Distance(Lightnings[i].Start.position, Lightnings[i].End.position);
-            float xScale = Mathf.Clamp(Distance * 0.1f, 0.01f, 1);
-            Lightnings[i].LineRender.textureScale = new Vector2(xScale, 1);
-            // Lightnings[i].LineRender.textureScale = new Vector2(1, 1);
-            if (Lightnings[i].Tick())
-            {
-                LightningPositionTrackData done = Lightnings[i];
-                Lightnings.Remove(done);
-                Destroy(done.LineRender.gameObject);
-                Destroy(done);
-            }
-        }
+        if (CoolDown.Progress()) Use(this, 0);
     }
 
-    public override void Use(object sender, object e)
-    {
-        Casting = true;
-        StartCoroutine(TriggerChainLightning(transform));
-    }
-    public GameObject lightningPrefab;  // Prefab with LineRenderer or VFX for lightning
-    public int maxChains = 5;           // Maximum number of targets
-    public float range = 10f;           // Chain range
-    public float chainDelay = 0.2f;     // Delay between chains
-    public LayerMask targetMask;        // Layer for valid targets
+    public override void Use(object sender, object e) => StartCoroutine(Chain());
 
-    IEnumerator TriggerChainLightning(Transform start)
+    IEnumerator Chain()
     {
-        Transform currentPosition = start;
-        HashSet<Transform> hitTargets = new HashSet<Transform>();
-
+        Transform from = Z.Player.transform;
+        Vector3 at = from.position;
+        var hit = new HashSet<Enemy>();
         for (int i = 0; i < maxChains; i++)
         {
-            Collider[] targets = Physics.OverlapSphere(currentPosition.position, range, targetMask);
-
-            Transform nextTarget = null;
-            float closestDistance = float.MaxValue;
-
-            foreach (Collider target in targets)
-            {
-                if (hitTargets.Contains(target.transform)) continue;
-
-                float distance = Vector3.Distance(currentPosition.position, target.transform.position);
-                if (distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    nextTarget = target.transform;
-                }
-            }
-
-            if (nextTarget == null) break;
-
-            // Record the target as hit
-            hitTargets.Add(nextTarget);
-
-            // Visual Effect
-            CreateLightningEffect(currentPosition, nextTarget);
-
-            // Apply damage or effect
-            // nextTarget.GetComponent<Health>()?.TakeDamage(damage);
-
-            // Update position for next chain
-            currentPosition = nextTarget;
-
-            // Wait before the next chain
+            if (from) at = from.position;
+            Enemy next = Nearest(at, i == 0 ? firstRange : range, hit);
+            if (!next) yield break;
+            hit.Add(next);
+            Instantiate(lightningPrefab).Strike(from, at, next.transform);
+            from = next.transform;
+            at = from.position;
+            next.TakeDamage(-PlayerCombat.For(Z.Player).SkillDamage(6));
             yield return new WaitForSeconds(chainDelay);
         }
-        Casting = false;
     }
-    void CreateLightningEffect(Transform start, Transform end)
-    {
-        GameObject lightning = Instantiate(lightningPrefab, start.position, Quaternion.identity, transform);
-        LineRenderer lineRenderer = lightning.GetComponent<LineRenderer>();
 
-        if (lineRenderer != null)
+    Enemy Nearest(Vector3 at, float reach, HashSet<Enemy> except)
+    {
+        Enemy nearest = null;
+        float best = float.MaxValue;
+        foreach (Collider body in Physics.OverlapSphere(at, reach, targetMask))
         {
-            Lightnings.Add(new LightningPositionTrackData(lineRenderer, start, end));
-            IHealth enHealth = end.GetComponent<IHealth>();
-            if (enHealth != null)
-            {
-                enHealth.TakeDamage(-PlayerCombat.For(Z.Player).SkillDamage(6));
-            }
-
+            if (!body.TryGetComponent(out Enemy enemy) || !enemy.IsAlive || except.Contains(enemy)) continue;
+            float distance = (enemy.transform.position - at).sqrMagnitude;
+            if (distance >= best) continue;
+            best = distance;
+            nearest = enemy;
         }
-    }
-
-    void CreateLightningEffect(Vector3 start, Vector3 end)
-    {
-        GameObject lightning = Instantiate(lightningPrefab, start, Quaternion.identity);
-        LineRenderer lineRenderer = lightning.GetComponent<LineRenderer>();
-
-        if (lineRenderer != null)
-        {
-            lineRenderer.SetPosition(0, start);
-            lineRenderer.SetPosition(1, end);
-
-            // Add jaggedness (randomness to positions)
-            Vector3[] positions = new Vector3[2];
-            positions[0] = start;
-            positions[1] = end + new Vector3(
-                Random.Range(-0.2f, 0.2f),
-                Random.Range(-0.2f, 0.2f),
-                Random.Range(-0.2f, 0.2f)
-            );
-            lineRenderer.SetPositions(positions);
-        }
-
-        Destroy(lightning, 0.5f);  // Clean up after a short duration
-    }
-}
-public class LightningPositionTrackData : UnityEngine.Object
-{
-    public LineRenderer LineRender;
-    public Transform Start;
-    public Transform End;
-    public float Timer = 0.1f;
-    public EventHandler OnTimerZero;
-    public LightningPositionTrackData(LineRenderer line, Transform _start, Transform _end, float timer = 1)
-    {
-        LineRender = line;
-        Start = _start;
-        End = _end;
-        Timer = timer;
-    }
-
-    public bool Tick()
-    {
-        Timer -= Time.deltaTime;
-        if (Timer < 0)
-        {
-            OnTimerZero?.Invoke(this, EventArgs.Empty);
-            return true;
-        }
-        return false;
+        return nearest;
     }
 }

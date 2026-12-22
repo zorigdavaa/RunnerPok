@@ -1,5 +1,5 @@
 using System;
-using CandyKitSDK;
+using ZKitSDK;
 using UnityEngine;
 
 /// <summary>
@@ -15,40 +15,43 @@ public static class StoreService
     static void Hook()
     {
         Granted = null;
-        CkIAPManager.GrantPurchase = Grant;
+        ZKit.SetPurchaseHandler(Grant);
+        // "No Ads" bought while the game still ran on CandyKit.
+        if (PlayerPrefs.GetInt("CkIsPremium", 0) == 1 && !ZKit.IsNoAds())
+        {
+            PlayerPrefs.SetInt(ZkConstants.PremiumUserPref, 1);
+            PlayerPrefs.Save();
+        }
     }
 
-    public static bool IsReady => CandyKit.m_IAPManager && CandyKit.m_IAPManager.IsInitialized();
+    public static bool IsReady => ZKit.m_IAPManager && ZKit.m_IAPManager.isConnected;
 
     public static string PriceOf(ShopOffer offer)
     {
 #if UNITY_EDITOR
         return offer.editorPrice;
 #else
-        return IsReady ? CandyKit.m_IAPManager.GetProductPrice(offer.productId) : "...";
+        // ZKit answers "N/A" until the store has sent its product list.
+        string price = IsReady ? ZKit.m_IAPManager.GetProductPrice(offer.productId) : "N/A";
+        return price == "N/A" ? "..." : price;
 #endif
     }
 
     public static bool IsOwned(ShopOffer offer) =>
-        offer.oneTime && (PlayerProfile.HasProduct(offer.productId) || (offer.removesAds && CandyKit.IsNoAds()));
+        offer.oneTime && (PlayerProfile.HasProduct(offer.productId) || (offer.removesAds && ZKit.IsNoAds()));
 
     /// <summary>The callback only reports the outcome. The content itself arrives through Granted.</summary>
     public static void Buy(ShopOffer offer, Action<bool> done)
     {
         if (IsOwned(offer)) { done(false); return; }
-#if UNITY_EDITOR
-        // No store in the editor: treat it as a completed purchase.
-        done(Grant(offer.productId, "editor-" + Guid.NewGuid()));
-#else
-        if (!IsReady) { done(false); return; }
-        CandyKit.BuyProduct(offer.productId, success => done(success));
-#endif
+        // In the editor ZKit treats it as a completed purchase and calls Grant itself.
+        ZKit.BuyProduct(offer.productId, success => done(success));
     }
 
     public static bool Restore()
     {
         if (!IsReady) return false;
-        CandyKit.RestorePurchase();
+        ZKit.RestorePurchase();
         return true;
     }
 
@@ -66,9 +69,9 @@ public static class StoreService
         PlayerProfile.GrantOffer(offer, transactionId);
         if (offer.removesAds)
         {
-            PlayerPrefs.SetInt(CkConstants.PremiumUserPref, 1);
+            PlayerPrefs.SetInt(ZkConstants.PremiumUserPref, 1);
             PlayerPrefs.Save();
-            CandyKit.DisableAds();
+            ZKit.DisableAds();
         }
         Granted?.Invoke(offer);
         return true;

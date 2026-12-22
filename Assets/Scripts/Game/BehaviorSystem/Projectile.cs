@@ -13,7 +13,7 @@ public class Projectile : MonoBehaviour
     void Start()
     {
         // Damage *= Z.LS.LastInstLvl.DamageMultiplier;
-        damageData.damage *= Z.LS.LastInstLvl.DamageMultiplier;
+        damageData.damage *= Arena.DamageScale;
     }
 
     // Update is called once per frame

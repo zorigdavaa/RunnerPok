@@ -44,12 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f2669ab36a7c4442bb73125decc5fcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseAble: 0
   SO: {fileID: 11400000, guid: cc1003ae49bfa224b90bee70e70427cc, type: 2}
-  Lightnings: []
-  lightningPrefab: {fileID: 1616793172219175276, guid: 8bcad566b68e68c4ea9f2af8802164ba, type: 3}
+  lightningPrefab: {fileID: 4709022680396176614, guid: 8bcad566b68e68c4ea9f2af8802164ba, type: 3}
   maxChains: 5
+  firstRange: 20
   range: 10
-  chainDelay: 0.2
+  chainDelay: 0.1
   targetMask:
     serializedVersion: 2
     m_Bits: 64
