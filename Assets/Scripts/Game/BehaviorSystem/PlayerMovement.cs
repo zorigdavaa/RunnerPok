@@ -72,7 +72,7 @@ public class PlayerMovement : MovementForgeRun
     }
     private void Update()
     {
-        isGrounded = IsGrounded();
+        isGrounded = IsGrounded() || OnObstacleTop;
         if (movementState == null)
         {
             SetMovementState(runningState);
@@ -313,7 +313,38 @@ public class PlayerMovement : MovementForgeRun
 
     private bool CanJump()
     {
-        return Player.GetState() == PlayerState.Obs && isGrounded && !JustJumped && !JustLaunched;
+        return Player.GetState() == PlayerState.Obs && (isGrounded || StuckOnObstacle) && !JustJumped && !JustLaunched;
+    }
+
+    // Barriers and other obstacles are not on the Road layer, so the ground check can't see them.
+    // Without these, a player standing on top of one, or pinned against its side in mid-air, can't jump away.
+    float obstacleFloorTime = -1;
+    float obstacleWallTime = -1;
+    const float ContactMemory = 0.1f;
+    bool OnObstacleTop => Time.time - obstacleFloorTime < ContactMemory;
+    /// <summary>Touching an obstacle's front face, so pushing forward would only press into it.</summary>
+    public bool BlockedAhead => Time.time - obstacleWallTime < ContactMemory;
+    bool StuckOnObstacle => BlockedAhead && Mathf.Abs(rb.linearVelocity.y) < 1f;
+
+    void OnCollisionStay(Collision collision)
+    {
+        if (((1 << collision.gameObject.layer) & groundLayer) != 0)
+        {
+            return;
+        }
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            Vector3 normal = collision.GetContact(i).normal;
+            if (normal.y > 0.5f)
+            {
+                obstacleFloorTime = Time.time;
+            }
+            else if (normal.y > -0.5f && normal.z < -0.5f)
+            {
+                // the obstacle's front face, blocking the run
+                obstacleWallTime = Time.time;
+            }
+        }
     }
 
     public void ResetTargetX()

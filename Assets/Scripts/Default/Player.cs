@@ -167,7 +167,21 @@ public class Player : Character, IItemEquipper
             transform.position = Z.LS.LastInstLvl.PlayerBeingTile.start.position + Vector3.up * 3;
             rb.linearVelocity = Vector3.zero;
             respawnCor = null;
+            FallPenalty();
         }
+    }
+
+    const float FallHealthLoss = 0.15f;
+    /// <summary>Falling into the ocean costs a flat share of max health; shields and dashes don't block it.</summary>
+    private void FallPenalty()
+    {
+        if (!IsAlive) return;
+        Stats.Health.AddValue(-Stats.Health.GetMax() * FallHealthLoss);
+        if (Stats.Health.GetValue() <= 0)
+        {
+            Die();
+        }
+        healthBar.FillHealthBar(Stats.Health.GetPercent());
     }
 
     void OnCollisionEnter(Collision other)
