@@ -7,6 +7,6 @@ public class Coin : BaseCollectAble
 {
     public override void BenefitPLayer()
     {
-        Z.GM.Coin++;
+        Z.GM.Coin += PlayerProfile.ValueOfPickedCoin();
     }
 }

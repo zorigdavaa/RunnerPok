@@ -70,7 +70,6 @@ public class Player : Character, IItemEquipper
             {
                 Destroy(obj);
             }
-            Destroy(entry);
 
 
             // Debug.Log($"Unequipped {item.data.name} from {slot}");
@@ -102,7 +101,6 @@ public class Player : Character, IItemEquipper
         GameManager.Instance.OnGamePlay += OnGamePlay;
         GameManager.Instance.LevelCompleted += OnGameOver;
 
-        GameManager.Instance.Coin = 10;
         animationController.OnAttackEvent += AttackProjectile;
         ChangeState(PlayerState.Wait);
     }

@@ -14,20 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 4856505954130395814, guid: 198c3531717f64952bfe4669a7ad21bc, type: 3}
   itemName: HeadItem
-  Icon: {fileID: -7458266063204016139, guid: 859204fc96ddd774b9bc0d9d5c2b70f8, type: 3}
+  displayName: Scout Drone
+  rarity: 2
+  ownedFromStart: 0
+  Price: 3000
+  UpgradeCost: 140
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: 3dee431b8daa8400e81b78d70f8725c3, type: 3}
   Where: 2
-  Desc: HeadItem
+  Desc: Flies beside you and shoots at nearby enemies by itself.
   Info: 'damage={damage}
 
     speed={speed}
 
 '
-  BaseDamage: 5
+  Element: 0
+  BaseDamage: 4
   BaseSpeed: 1
   BaseRange: 2
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 0000000001000000020000000300000004000000050000000600000008000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0
@@ -39,6 +49,28 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  damageData:
-    damage: 5
-    Type: 0
+  - 0
+  - 0
+  - 0
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  WearDatas:
+  - Position: {x: 0.62, y: 0.12, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    PF: {fileID: 3061465027816355854, guid: 0b3752369a4a7439a93306501730a55d, type: 3}

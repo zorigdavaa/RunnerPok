@@ -90,7 +90,7 @@ namespace ZPackage
             {
 
                 coin = value;
-                // PlayerPrefs.SetInt("coin", value);
+                PlayerProfile.StoreCoins(value);
                 Z.CanM.HudCoin(value.ToString());
             }
         }
@@ -159,7 +159,7 @@ namespace ZPackage
         public void Load()
         {
             // Debug.Log("Load from GameManager");
-            Coin = PlayerPrefs.GetInt("coin", 5);
+            Coin = PlayerProfile.Coins;
             Level = PlayerPrefs.GetInt("level", 1);
             // Score = 0;
             ThrowCount = 3;

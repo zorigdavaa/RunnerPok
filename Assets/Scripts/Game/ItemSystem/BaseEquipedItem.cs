@@ -18,14 +18,16 @@ public class BaseEquipedItem : MonoBehaviour
     {
 
     }
+    static float DamageBonus => 1f + PlayerProfile.Bonus(StatKind.Damage) / 100f;
+
     internal void SetInstance(ItemInstanceUI handItem)
     {
         ItemInstance = handItem;
-        DamageData = new DamageData(data.Element, handItem.GetDamdage());
+        DamageData = new DamageData(data ? data.Element : handItem.data.Element, handItem.GetDamdage() * DamageBonus);
     }
     //Use it when there is no itemInstance this will use only baseDamage not lvl upgrade
     internal void SetDamage()
     {
-        DamageData = new DamageData(data.Element, data.BaseDamage);
+        DamageData = new DamageData(data.Element, data.BaseDamage * DamageBonus);
     }
 }

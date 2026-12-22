@@ -14,27 +14,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 3727168934407258221, guid: 4cf787b8cc797f8429f5ada25d2a4631, type: 3}
   itemName: BounceShur
-  Icon: {fileID: 21300000, guid: 1ed797d1345a94d57bb5413d77436ba7, type: 3}
+  displayName: Bouncer
+  rarity: 2
+  ownedFromStart: 0
+  Price: 6000
+  UpgradeCost: 180
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: b53958467d91a487b8b73b712472f327, type: 3}
   Where: 1
-  Desc: this item Bounces up to 5 times Near Enemies
+  Desc: Jumps from enemy to enemy, up to five times.
   Info: 'damage={damage}
 
     speed={speed}
 
 '
   Element: 0
-  BaseDamage: 5
+  BaseDamage: 8
   BaseSpeed: 1
   BaseRange: 2
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 0000000001000000020000000300000004000000050000000600000008000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   AddHealth:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0

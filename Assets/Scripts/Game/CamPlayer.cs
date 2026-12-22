@@ -18,44 +18,9 @@ public class CamPlayer : MonoBehaviour, IItemEquipper
     void Start()
     {
         animationController.SetSpeed(1);
-        PlayerBuffItems.OnSlotChanged += WearAndShowItem;
 
     }
 
-    public void WearAndShowItem(UISlot uISlot, ItemInstanceUI item)
-    {
-        Debug.Log("Wear and Show Called");
-        if (uISlot.isUnequipSlot && item)
-        {
-            // item.UnEquipItem(this);
-            UnequipItem(item);
-        }
-        else if (!uISlot.isUnequipSlot && item)
-        {
-            // item.EquipItem(this);
-            EquipItem(item);
-        }
-    }
-
-    // public Transform GetRightFoot()
-    // {
-    //     return rightFoot;
-    // }
-
-    // public Transform GetLeftFoot()
-    // {
-    //     return leftFoot;
-    // }
-
-    // public Transform GetHeadTransform()
-    // {
-    //     return head;
-    // }
-
-    // public Transform GetChest()
-    // {
-    //     return chest;
-    // }
     private Dictionary<WhereSlot, EquipData> equippedItems = new Dictionary<WhereSlot, EquipData>();
 
 
@@ -79,9 +44,9 @@ public class CamPlayer : MonoBehaviour, IItemEquipper
         foreach (var insObj in data.InstantiatedObjects)
         {
             Z.SetLayerRecursively(insObj, gameObject.layer);
+            if (insObj.TryGetComponent(out BaseEquipedItem gear)) gear.enabled = false; // for show only
         }
 
-        Debug.Log($"Equipped {item.data.name} in {slot}");
     }
 
     public void UnequipItem(ItemInstanceUI item)
@@ -101,7 +66,6 @@ public class CamPlayer : MonoBehaviour, IItemEquipper
             }
 
 
-            Debug.Log($"Unequipped {item.data.name} from {slot}");
         }
     }
 

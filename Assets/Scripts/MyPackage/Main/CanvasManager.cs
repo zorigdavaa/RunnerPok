@@ -36,6 +36,7 @@ public class CanvasManager : GenericSingleton<CanvasManager>
 
     private void OnGamePlay(object sender, EventArgs e)
     {
+        ResultScreen.BeginRun();
         beforeStartMenu.SetActive(false);
         Hud.SetActive(true);
     }

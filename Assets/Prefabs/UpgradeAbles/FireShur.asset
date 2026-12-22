@@ -14,20 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 7901734791091592274, guid: 69b12077b2d8f0648866e2715b38ebba, type: 3}
   itemName: FireShur
-  Icon: {fileID: 21300000, guid: 70c93a813ebc5f747b6054afcc43820b, type: 3}
+  displayName: Fire Shuriken
+  rarity: 1
+  ownedFromStart: 0
+  Price: 600
+  UpgradeCost: 80
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: bea6948f1c28740abac64e917f52bb3c, type: 3}
   Where: 1
-  Desc: Fire shuriken is same as shuriken but additional damage
+  Desc: Hits harder, but burns out sooner. Best up close.
   Info: 'damage={damage}
 
     speed={speed}
 
     range={range}'
-  BaseDamage: 5
+  Element: 0
+  BaseDamage: 7
   BaseSpeed: 1
   BaseRange: 1.5
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 0000000001000000020000000300000004000000050000000600000008000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0
@@ -39,6 +49,25 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  damageData:
-    damage: 5
-    Type: 1
+  - 0
+  - 0
+  - 0
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  WearDatas: []

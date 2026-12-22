@@ -52,6 +52,7 @@ public abstract class BaseItemUI : MonoBehaviour, IUpgradeAble, ISaveAble
                 GameObject Item = Instantiate(item.PF, Vector3.zero, Quaternion.identity, itemEquipper.GetNeededTransform(data.Where));
                 Item.transform.localPosition = item.Position;
                 Item.transform.localRotation = item.GetRotation;
+                if (Item.TryGetComponent(out BaseEquipedItem worn)) worn.SetInstance((ItemInstanceUI)this);
                 equipData.Add(Item);
             }
         }
@@ -81,7 +82,7 @@ public abstract class BaseItemUI : MonoBehaviour, IUpgradeAble, ISaveAble
     }
     public void SetIcon(Sprite icon)
     {
-        GetComponent<Image>().sprite = icon;
+        if (TryGetComponent(out Image image)) image.sprite = icon;
     }
     public List<KeyValuePair<string, string>> GetInfo()
     {

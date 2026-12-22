@@ -26,6 +26,6 @@ public class IAPButtonZ : MonoBehaviour
 
     private void OnComplete(bool success)
     {
-        product.Logic?.Invoke();
+        if (success) product.Logic?.Invoke();
     }
 }

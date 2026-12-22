@@ -14,27 +14,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 7901734791091592274, guid: e9b481dc4e3925342a41ab0bedbf2e43, type: 3}
   itemName: Seeker
-  Icon: {fileID: 21300000, guid: e00e1b9a6267e44c9819831a1647fd90, type: 3}
+  displayName: Seeker
+  rarity: 2
+  ownedFromStart: 0
+  Price: 2500
+  UpgradeCost: 140
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: cb772dddd93e6497ba54569d896210e1, type: 3}
   Where: 1
-  Desc: Seeking shuriken that will hit near enemy
+  Desc: Turns in the air and chases the nearest enemy.
   Info: 'damage={damage}
 
     speed={speed}
 
 '
   Element: 0
-  BaseDamage: 5
+  BaseDamage: 7
   BaseSpeed: 1
   BaseRange: 3
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 0000000001000000020000000300000004000000050000000600000008000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   AddHealth:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0

@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21cd43cfc3fb4afdb041202aa97c3eb, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: 
+  items:
+  - {fileID: 11400000, guid: 860ce0b918cc0453b882cc4f386e16b2, type: 2}
+  - {fileID: 11400000, guid: c86178781af2c4243b3dd1e3179912c0, type: 2}
+  - {fileID: 11400000, guid: 7954fe66d6f88ca41b5ce35baa687134, type: 2}
+  - {fileID: 11400000, guid: 16ac036759fdca64b8e733e5e95de45b, type: 2}
+  - {fileID: 11400000, guid: 0a8fb6641aec2e349b8d90a13720b8b0, type: 2}
+  - {fileID: 11400000, guid: 994df5af4d04b9045b8028d4bb1cd4e7, type: 2}
+  - {fileID: 11400000, guid: 8a3e85d0ae5909945beb3723e0228b28, type: 2}
+  - {fileID: 11400000, guid: 18d72b3b1577345b18c40b0d6ced8483, type: 2}
+  - {fileID: 11400000, guid: 51df88c9a81b18541a231732a1ed5e1d, type: 2}
+  - {fileID: 11400000, guid: eff58504b551f46f8979ad518a8658fe, type: 2}
+  - {fileID: 11400000, guid: a8f21fc6f2ad145e38528fe5aa80b95f, type: 2}
+  - {fileID: 11400000, guid: 71f2b7d454cac4548907d3b3dbeb1b01, type: 2}
+  upgrades:
+  - id: health
+    title: Health
+    effect: +{0} HP
+    stat: 0
+    icon: {fileID: 21300000, guid: d5f628520cba74e69899246b0180d013, type: 3}
+    color: {r: 1, g: 0.654902, b: 0.6039216, a: 1}
+    perLevel: 10
+    maxLevel: 10
+    baseCost: 50
+    costGrowth: 1.35
+  - id: damage
+    title: Strength
+    effect: +{0}% damage
+    stat: 1
+    icon: {fileID: 21300000, guid: 3dc79559900cd4a1885fd98d3e668662, type: 3}
+    color: {r: 0.6627451, g: 0.78039217, b: 0.91764706, a: 1}
+    perLevel: 5
+    maxLevel: 10
+    baseCost: 80
+    costGrowth: 1.35
+  - id: speed
+    title: Quick Hands
+    effect: +{0}% throw speed
+    stat: 2
+    icon: {fileID: 21300000, guid: 9dfeebccc006e4d75bf7a8bc300628a3, type: 3}
+    color: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
+    perLevel: 4
+    maxLevel: 10
+    baseCost: 100
+    costGrowth: 1.35
+  - id: armor
+    title: Toughness
+    effect: +{0} armor
+    stat: 3
+    icon: {fileID: 21300000, guid: f0c76bdfe95ec4544ab245879680c45d, type: 3}
+    color: {r: 0.56078434, g: 0.8666667, b: 0.827451, a: 1}
+    perLevel: 1
+    maxLevel: 10
+    baseCost: 80
+    costGrowth: 1.35
+  - id: coins
+    title: Greed
+    effect: +{0}% coins
+    stat: 4
+    icon: {fileID: 21300000, guid: 28d59f1bebcc94c80bf93dc29d9eba33, type: 3}
+    color: {r: 1, g: 0.7882353, b: 0.5411765, a: 1}
+    perLevel: 10
+    maxLevel: 10
+    baseCost: 120
+    costGrowth: 1.35
+  - id: power
+    title: Long Power
+    effect: +{0}% power-up time
+    stat: 5
+    icon: {fileID: 21300000, guid: e1ae7666c9fc84561a09991154f34a14, type: 3}
+    color: {r: 0.7647059, g: 0.69803923, b: 0.9607843, a: 1}
+    perLevel: 8
+    maxLevel: 10
+    baseCost: 70
+    costGrowth: 1.35
+  offers:
+  - productId: runnerpok.bundle1
+    title: Adventure Pack
+    subtitle: 6,000 coins and the Scout Drone
+    icon: {fileID: 21300000, guid: cd533b040a9004e7197ad9f24a859901, type: 3}
+    coins: 6000
+    item: {fileID: 11400000, guid: 994df5af4d04b9045b8028d4bb1cd4e7, type: 2}
+    removesAds: 0
+    oneTime: 1
+    editorPrice: $4.99
+    ribbon: BEST VALUE
+  - productId: runnerpok.noads
+    title: No Ads
+    subtitle: No banners, no breaks between levels
+    icon: {fileID: 21300000, guid: 7cbe537668e47449aa87671824e2284f, type: 3}
+    coins: 0
+    item: {fileID: 0}
+    removesAds: 1
+    oneTime: 1
+    editorPrice: $5.99
+    ribbon: 
+  - productId: runnerpok.bounceshiruken
+    title: Bouncer
+    subtitle: Epic weapon that jumps between enemies
+    icon: {fileID: 21300000, guid: b53958467d91a487b8b73b712472f327, type: 3}
+    coins: 0
+    item: {fileID: 11400000, guid: 16ac036759fdca64b8e733e5e95de45b, type: 2}
+    removesAds: 0
+    oneTime: 1
+    editorPrice: $3.99
+    ribbon: 
+  - productId: runnerpok.coin100
+    title: 100
+    subtitle: 
+    icon: {fileID: 21300000, guid: 6964e35076db64309becd9ba56d77eb3, type: 3}
+    coins: 100
+    item: {fileID: 0}
+    removesAds: 0
+    oneTime: 0
+    editorPrice: $0.99
+    ribbon: 
+  - productId: runnerpok.coin1000
+    title: 1,000
+    subtitle: 
+    icon: {fileID: 21300000, guid: a2782dfeb2e6b456ab133dc0c2bcce6c, type: 3}
+    coins: 1000
+    item: {fileID: 0}
+    removesAds: 0
+    oneTime: 0
+    editorPrice: $1.99
+    ribbon: POPULAR
+  - productId: runnerpok.coin5000
+    title: 5,000
+    subtitle: 
+    icon: {fileID: 21300000, guid: cd75d3bb313904befb9b3ecdd73ed536, type: 3}
+    coins: 5000
+    item: {fileID: 0}
+    removesAds: 0
+    oneTime: 0
+    editorPrice: $2.99
+    ribbon: 
+  levelBonus: 50
+  levelBonusPerLevel: 10

@@ -18,6 +18,11 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
     public delegate void OnPurchaseCompleted(bool success);
     private event OnPurchaseCompleted m_OnPurchaseCompleted;
     public bool isIAPInitialized = false;
+    /// <summary>
+    /// Set by the game: (product id, transaction id) => true once the content is saved.
+    /// Runs for every confirmed purchase, including ones that finish after a restart.
+    /// </summary>
+    public static Func<string, string, bool> GrantPurchase;
     public string ErrorMessage = "";
     private int retry = 0;
 
@@ -29,7 +34,7 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
         ConfigurationBuilder builder = ConfigurationBuilder.Instance(StandardPurchasingModule.Instance());
 
 #if UNITY_IOS
-        builder.AddProduct(m_Settings.iOS.NoAdsProductID, ProductType.NonConsumable);
+        if (!string.IsNullOrEmpty(m_Settings.iOS.NoAdsProductID)) builder.AddProduct(m_Settings.iOS.NoAdsProductID, ProductType.NonConsumable);
         foreach (var item in m_Settings.iOS.ckProducts)
         {
             Debug.Log("CK IAP--> Initializing product: " + item.ID + "(" + item.ProductType.ToString() + ")");
@@ -37,7 +42,7 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
         }
 
 #else
-        builder.AddProduct(m_Settings.Android.NoAdsProductID, ProductType.NonConsumable);
+        if (!string.IsNullOrEmpty(m_Settings.Android.NoAdsProductID)) builder.AddProduct(m_Settings.Android.NoAdsProductID, ProductType.NonConsumable);
         foreach (var item in m_Settings.Android.ckProducts)
         {
             Debug.Log("CK IAP--> Initializing product: " + item.ID + "(" + item.ProductType.ToString() + ")");
@@ -94,8 +99,14 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
         string message;
         if (success)
         {
-            PlayerPrefs.SetInt(CkConstants.PremiumUserPref, 1);
-            CandyKit.DisableAds();
+            // "Success" only means the store answered. Unlock what it says is owned, nothing else.
+            foreach (var product in controller.products.all)
+            {
+                if (product.definition.type == ProductType.NonConsumable && product.hasReceipt)
+                {
+                    GrantPurchase?.Invoke(product.definition.id, product.transactionID);
+                }
+            }
             // m_OnPurchaseCompleted?.Invoke(true);
             message = "CK-> Restored purchase successfully";
 
@@ -138,6 +149,15 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
 
     public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs e)
     {
+        // Google can report a purchase that is still waiting for payment: deliver nothing yet.
+        if (Application.platform == RuntimePlatform.Android && m_GooglePlayStoreExtensions != null
+            && m_GooglePlayStoreExtensions.IsPurchasedProductDeferred(e.purchasedProduct))
+        {
+            m_OnPurchaseCompleted?.Invoke(false);
+            m_OnPurchaseCompleted = null;
+            return PurchaseProcessingResult.Pending;
+        }
+
         bool validPurchase = true; // Presume valid for platforms with no R.V.
         Debug.Log("CK IAP--> starting ProcessPurchase:");
         // Unity IAP's validation logic is only included on these platforms.
@@ -171,8 +191,20 @@ public class CkIAPManager : MonoBehaviour, IDetailedStoreListener
         Debug.LogWarning("CK IAP--> Receipt validation is not enabled or GooglePlayTangle/AppleTangle classes are missing.");
 #endif
 #endif
+        if (!validPurchase)
+        {
+            m_OnPurchaseCompleted?.Invoke(false);
+            m_OnPurchaseCompleted = null;
+        }
         if (validPurchase)
         {
+            // Content first. If it could not be saved, the store keeps the purchase and delivers it again.
+            if (GrantPurchase == null || !GrantPurchase(e.purchasedProduct.definition.id, e.purchasedProduct.transactionID))
+            {
+                m_OnPurchaseCompleted?.Invoke(false);
+                m_OnPurchaseCompleted = null;
+                return PurchaseProcessingResult.Pending;
+            }
             Debug.Log("CK IAP--> ProcessPurchase");
             Debug.Log("CK IAP--> ProcessPurchase item: " + e.purchasedProduct.definition.id);
 

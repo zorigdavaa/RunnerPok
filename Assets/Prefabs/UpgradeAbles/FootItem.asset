@@ -14,27 +14,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 4856505954130395814, guid: 7a7132819672d4664a30b106343ffe16, type: 3}
   itemName: FootItem
-  Icon: {fileID: 21300000, guid: d3083cac46ef5450dbedba3e9101cc73, type: 3}
+  displayName: Trail Boots
+  rarity: 0
+  ownedFromStart: 0
+  Price: 200
+  UpgradeCost: 45
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: aed8b20ecb7d54af5a1a34e8b81c0141, type: 3}
   Where: 5
-  Desc: Foot Item
+  Desc: Good soles, good grip, a few more hearts.
   Info: 'damage={damage}
 
     speed={speed}
 
 '
   Element: 0
-  BaseDamage: 5
+  BaseDamage: 0
   BaseSpeed: 1
   BaseRange: 2
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 0000000000000000000000000000000000000000000000000000000000000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   AddHealth:
+  - 10
+  - 14
+  - 18
+  - 22
+  - 26
+  - 30
+  - 34
+  - 38
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0

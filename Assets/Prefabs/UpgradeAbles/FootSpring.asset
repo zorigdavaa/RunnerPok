@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95c0284e4e62aff42afaaec225317cb1, type: 3}
+  m_Name: FootSpring
+  m_EditorClassIdentifier: 
+  pf: {fileID: 0}
+  itemName: FootSpring
+  displayName: Spring Boots
+  rarity: 1
+  ownedFromStart: 0
+  Price: 1200
+  UpgradeCost: 100
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: 22b7a768d3c1b4b08ac834d9ef7dda87, type: 3}
+  Where: 5
+  Desc: Bouncy heels that keep power-ups running longer.
+  Info: 
+  Element: 0
+  BaseDamage: 0
+  BaseSpeed: 1
+  BaseRange: 1
+  AddDamage: 0000000000000000000000000000000000000000000000000000000000000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
+  AddArmor:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddHealth:
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 45
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 45
+  - 50
+  WearDatas: []

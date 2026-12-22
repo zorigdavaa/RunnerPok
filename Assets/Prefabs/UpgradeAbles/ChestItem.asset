@@ -14,28 +14,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 4856505954130395814, guid: b8cee5eb7c4cf4ed0bfc21fcee1c00dc, type: 3}
   itemName: ChestItem
-  Icon: {fileID: 21300000, guid: 5afa9facb958b4beb881bf11a1959ee4, type: 3}
+  displayName: Runner Vest
+  rarity: 0
+  ownedFromStart: 0
+  Price: 250
+  UpgradeCost: 50
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: b0c6ef221538e4eb2b53b26f043c03db, type: 3}
   Where: 4
-  Desc: ChestItem
+  Desc: Light padding for the first few falls.
   Info: 'damage={damage}
 
     speed={speed}
 
 '
   Element: 0
-  BaseDamage: 5
+  BaseDamage: 0
   BaseSpeed: 1
   BaseRange: 2
-  AddDamage: 00000000020000000400000006000000080000000a000000
-  AddSpeed: 000000000000000000000000000000000000000000000000
+  AddDamage: 0000000000000000000000000000000000000000000000000000000000000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1.5
+  - 2
+  - 2.5
+  - 3
+  - 3.5
+  - 4
+  - 4.5
   AddHealth:
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 45
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
   - 0
   - 0
   - 0

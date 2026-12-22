@@ -14,9 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pf: {fileID: 7901734791091592274, guid: 59e4573c3522a3c49b19cd45a6cb4798, type: 3}
   itemName: OffHandBall
-  Icon: {fileID: 21300000, guid: 915274f25b15747348553594594cff9a, type: 3}
+  displayName: Thunder Ball
+  rarity: 1
+  ownedFromStart: 0
+  Price: 800
+  UpgradeCost: 90
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: 852a4eb250f07480e8f16ad265fb7be2, type: 3}
   Where: 3
-  Desc: It is triggered every 3 seconds. it has additional damage compared to shuriken
+  Desc: In a fight, lift your finger to throw it.
   Info: 'damage={damage}
 
     speed={speed}
@@ -26,15 +32,39 @@ MonoBehaviour:
   BaseDamage: 20
   BaseSpeed: 1
   BaseRange: 2
-  AddDamage: 020000000400000006000000080000000a000000
-  AddSpeed: 0000000000000000000000000000000000000000
+  AddDamage: 00000000020000000400000006000000080000000b0000000e00000012000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
   AddArmor:
   - 0
   - 0
   - 0
   - 0
   - 0
+  - 0
+  - 0
+  - 0
   AddHealth:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0

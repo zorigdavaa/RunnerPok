@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95c0284e4e62aff42afaaec225317cb1, type: 3}
+  m_Name: CharmHeart
+  m_EditorClassIdentifier: 
+  pf: {fileID: 0}
+  itemName: CharmHeart
+  displayName: Heart Locket
+  rarity: 1
+  ownedFromStart: 0
+  Price: 900
+  UpgradeCost: 90
+  UpgradeGrowth: 1.45
+  Icon: {fileID: 21300000, guid: 6102312bd88c94b238738ab230990e8d, type: 3}
+  Where: 6
+  Desc: Someone is waiting at the finish line.
+  Info: 
+  Element: 0
+  BaseDamage: 0
+  BaseSpeed: 1
+  BaseRange: 1
+  AddDamage: 0000000000000000000000000000000000000000000000000000000000000000
+  AddSpeed: 0000000000000000000000000000000000000000000000000000000000000000
+  AddArmor:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddHealth:
+  - 25
+  - 33
+  - 41
+  - 49
+  - 57
+  - 65
+  - 73
+  - 81
+  AddCoin:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  AddPowerTime:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  WearDatas: []

@@ -18,7 +18,7 @@ public class PlayerPowerUps : MonoBehaviour
     PowerUpRing ring;
     TrailRenderer[] trails;
     readonly List<Transform> pulledCoins = new List<Transform>();
-    float remaining;
+    float remaining, fullTime;
 
     public PowerUpData Active { get; private set; }
 
@@ -63,7 +63,7 @@ public class PlayerPowerUps : MonoBehaviour
 
         End();
         Active = data;
-        remaining = data.duration;
+        remaining = fullTime = data.duration * (1f + PlayerProfile.Bonus(StatKind.PowerTime) / 100f);
         ShowRing(data);
         if (data.kind == PowerUpKind.SmashDash)
         {
@@ -83,7 +83,7 @@ public class PlayerPowerUps : MonoBehaviour
             End();
             return;
         }
-        ring.SetRemaining(remaining / Active.duration);
+        ring.SetRemaining(remaining / fullTime);
         if (Active.kind == PowerUpKind.CoinMagnet)
         {
             PullCoins(Active.amount);
