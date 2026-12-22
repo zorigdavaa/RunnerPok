@@ -24,7 +24,6 @@ public class Jumper : MonoBehaviour, ICollisionAction
     [SerializeField] Animation anim;
     public Transform pointer;
     public bool Test;
-    [SerializeField] float jumpAng;
     public void Start()
     {
         if (NextJumper)
@@ -89,9 +88,7 @@ public class Jumper : MonoBehaviour, ICollisionAction
             // player.Movement.StopSlide();
             anim.Play();
             CalcForce(character.transform.position);
-            // player.Movement.SetGravity(false);
-            character.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
-            character.GetComponent<Rigidbody>().linearVelocity = JumperForce;
+            player.Movement.Launch(JumperForce, NextJumpTarget.x);
         }
 
         // print(character.GetComponent<Rigidbody>().velocity);
@@ -101,40 +98,61 @@ public class Jumper : MonoBehaviour, ICollisionAction
 
     private void CalcForce(Vector3 From)
     {
-        // if (!NextJumper.gameObject.GetComponent<Jumper>())
-        // {
-        //     NextJumpTarget += Vector3.forward * 2;
-        // }
         // The pad may have been moved since Start, so read the target again.
         if (nextJumper)
         {
             NextJumpTarget = nextJumper.position;
         }
         NextJumpTarget.x = transform.position.x;
-        // float ydiff = NextJumper.position.y - transform.position.y;
-        // jumpAng = Mathf.Lerp(40, 60, Mathf.InverseLerp(0, 20, ydiff));
-        jumpAng = PhysicsHelper.CalculateLaunchAngle(From, NextJumpTarget);
-        jumpAng = Mathf.Clamp(jumpAng, 30, 75);
-        if (jumpAng > 31)
-        {
-            jumpAng += 10;
-        }
-        Vector3 toTarget = NextJumpTarget - From;
-        float flatDistance = new Vector2(toTarget.x, toTarget.z).magnitude;
-        // Too steep for this angle: the ballistic formula has no solution and would throw,
-        // leaving the player to drop. Arc over the target instead.
-        if (flatDistance * Mathf.Tan(jumpAng * Mathf.Deg2Rad) <= toTarget.y + 0.5f)
-        {
-            JumperForce = ArcOver(toTarget, 3f);
-            return;
-        }
-        JumperForce = PhysicsHelper.CalcBallisticVelocityVectorNew(From, NextJumpTarget, jumpAng);
-        // JumperForce = PhysicsHelper.CalcBallisticVelocityVector(From, NextJumpTarget, jumpAng);
+        AimAtNextTile();
+        JumperForce = ArcOver(NextJumpTarget - From);
     }
 
-    private static Vector3 ArcOver(Vector3 toTarget, float clearance)
+    /// <summary>
+    /// The last pad of a jump section throws the player onto the tile that really follows:
+    /// its first pad when that is another jump section, otherwise solid road well past the edge.
+    /// </summary>
+    private void AimAtNextTile()
+    {
+        Tile tile = GetComponentInParent<Tile>();
+        if (!tile || !tile.Nexttile || NextJumpTarget.z < tile.end.position.z - 1) return;
+
+        Tile next = tile.Nexttile;
+        Vector3 start = next.start.position;
+        foreach (Jumper pad in next.GetComponentsInChildren<Jumper>())
+        {
+            if (Mathf.Abs(pad.transform.position.z - start.z) < 3)
+            {
+                // A little into the pad: coming down short of it hits the front edge of the road.
+                NextJumpTarget = pad.transform.position + Vector3.forward;
+                return;
+            }
+        }
+        // Stay in this pad's lane where there is road, else take the nearest lane that has some.
+        const float past = 6;
+        float lane = Mathf.Clamp(transform.position.x, start.x - 6, start.x + 6);
+        float best = start.x;
+        for (float x = start.x - 6; x <= start.x + 6; x++)
+        {
+            if (Mathf.Abs(x - lane) < Mathf.Abs(best - lane) && HasRoad(new Vector3(x, start.y, start.z + past)))
+            {
+                best = x;
+            }
+        }
+        if (HasRoad(new Vector3(lane, start.y, start.z + past))) best = lane;
+        NextJumpTarget = new Vector3(best, start.y, start.z + past);
+    }
+
+    private static bool HasRoad(Vector3 point)
+    {
+        return Physics.Raycast(point + Vector3.up * 2, Vector3.down, 4, LayerMask.GetMask("Road"));
+    }
+
+    // Always come down onto the target. A flat, fast throw can sail straight past a high pad.
+    private static Vector3 ArcOver(Vector3 toTarget)
     {
         float g = Physics.gravity.magnitude;
+        float clearance = Mathf.Max(3, Mathf.Abs(toTarget.z) * 0.16f);
         float apex = Mathf.Max(toTarget.y, 0) + clearance;
         float time = Mathf.Sqrt(2 * apex / g) + Mathf.Sqrt(2 * (apex - toTarget.y) / g);
         return new Vector3(toTarget.x / time, Mathf.Sqrt(2 * g * apex), toTarget.z / time);

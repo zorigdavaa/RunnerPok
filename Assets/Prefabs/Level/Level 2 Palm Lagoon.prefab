@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3559774885882152908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4974586688586914608}
+  - component: {fileID: 1882074814876462906}
+  m_Layer: 0
+  m_Name: Level 2 Palm Lagoon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4974586688586914608
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3559774885882152908}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1882074814876462906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3559774885882152908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb18150c93af1584c9fa5f2bfe56d53b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SecIDX: 0
+  Sections: []
+  SectionDatas:
+  - {fileID: 11400000, guid: 7a176ed61f4d087439179f05a53b69bf, type: 2}
+  - {fileID: 11400000, guid: 605c721e1f4ed43c1bf6a7cea48fce9a, type: 2}
+  - {fileID: 11400000, guid: fbc86dcd7f5724aa0847df3cb5e94b1a, type: 2}
+  - {fileID: 11400000, guid: 35dc92503393e448c8104bd269cbbbd2, type: 2}
+  - {fileID: 11400000, guid: 7a176ed61f4d087439179f05a53b69bf, type: 2}
+  - {fileID: 11400000, guid: 52a644183522b4b1f9cb18f21c92aec1, type: 2}
+  - {fileID: 11400000, guid: e4df99a2d32e44418a184d085e4224af, type: 2}
+  - {fileID: 11400000, guid: 074a9a91cccd44f5aaf46007f18936e5, type: 2}
+  player: {fileID: 0}
+  nextSpawnPosition: {x: 0, y: 0, z: 0}
+  PlayerBeingTile: {fileID: 0}
+  speedUpPF: {fileID: 1846571084168223024, guid: 0736c67bd4164044fbe8f25c7711ef16, type: 3}
+  BaseTilePf: {fileID: 5819066695919233969, guid: 0e7bc24e620875149adf2e7f54d10c58, type: 3}
+  HealthMultiplier: 1
+  DamageMultiplier: 1
+  LevelCoin: 10
+  SectionsParent: {fileID: 0}
+  Theme: {fileID: 11400000, guid: e356209cbcc7d42ad96befe3ea61ef50, type: 2}
+  lastSpawnedTile: {fileID: 0}
+  SpawnedTiles: []
+  BeforSectionTiles: []

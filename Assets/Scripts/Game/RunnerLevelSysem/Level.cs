@@ -91,6 +91,7 @@ public class Level : MonoBehaviour
 
     public void Update()
     {
+        TrackPlayerTile();
         // if (isNearEndofLand && CurSectionHasTile)
         if (CurSection == null && BaseTilePf != null)
         {
@@ -106,6 +107,24 @@ public class Level : MonoBehaviour
             CurSection.UpdateSection();
         }
 
+    }
+
+    /// <summary>
+    /// The trigger at a tile's start is thin and low, so a high jump or a slow frame can miss it.
+    /// Respawning and ending a section both need the real tile, so work it out from the position too.
+    /// </summary>
+    private void TrackPlayerTile()
+    {
+        float z = player.transform.position.z;
+        for (int i = SpawnedTiles.Count - 1; i >= 0; i--)
+        {
+            Tile tile = SpawnedTiles[i];
+            if (z >= tile.start.position.z && z < tile.end.position.z)
+            {
+                PlayerBeingTile = tile;
+                return;
+            }
+        }
     }
 
     private void NextSection(object caller, EventArgs args)
@@ -332,11 +351,13 @@ public class Level : MonoBehaviour
 
     internal void NextNearPlayer()
     {
+        TrackPlayerTile();
         int indexOfPLayerTile = SpawnedTiles.IndexOf(PlayerBeingTile);
         if (PlayerBeingTile.end.position.z < Z.Player.transform.position.z + 40)
         {
             indexOfPLayerTile++;
         }
+        indexOfPLayerTile = Mathf.Clamp(indexOfPLayerTile, 0, SpawnedTiles.Count - 1);
 
         nextSpawnPosition = SpawnedTiles[indexOfPLayerTile].end.position;
         List<Tile> removeTiles = new List<Tile>();

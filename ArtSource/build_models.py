@@ -232,24 +232,24 @@ def planter():
     for i in range(9): m.ball(["pink","cream","gold"][i%3],.11,(rnd.uniform(-.36,.36),-1.1+i*.27,1.12+rnd.uniform(-.06,.2)),sub=1)
     return m.finish()
 planter()
-def banner():
-    m=M("BannerPost"); m.box("stone_dark",(.8,.8,.35),(0,0,.17),bevel=.06); m.cyl("wood",.13,.1,5.6,at=(0,0,2.9),n=8); m.ball("gold",.2,(0,0,5.8),sub=2,smooth=True)
+def banner(name="BannerPost",a="teal",b="gold"):
+    m=M(name); m.box("stone_dark",(.8,.8,.35),(0,0,.17),bevel=.06); m.cyl("wood",.13,.1,5.6,at=(0,0,2.9),n=8); m.ball("gold",.2,(0,0,5.8),sub=2,smooth=True)
     m.cyl("wood_dark",.07,.07,1.7,at=(.72,0,5.2),rot=(0,D(90),0),n=6)
-    m.poly("teal",[(.1,5.15),(1.5,5.15),(1.5,2.9),(.8,3.35),(.1,2.9)],.07); m.poly("gold",[(.1,4.75),(1.5,4.75),(1.5,4.5),(.1,4.5)],.09)
+    m.poly(a,[(.1,5.15),(1.5,5.15),(1.5,2.9),(.8,3.35),(.1,2.9)],.07); m.poly(b,[(.1,4.75),(1.5,4.75),(1.5,4.5),(.1,4.5)],.09)
     m.poly("cream",[(.8,4.3),(1.08,3.95),(.8,3.6),(.52,3.95)],.1)
     return m.finish()
 banner()
-def arch(name="RuinArch",a="teal"):
+def arch(name="RuinArch",a="teal",leaf="leaf",top="gold"):
     m=M(name)
     for s in(-1,1):
         m.box("stone_dark",(3.2,3.0,9.4),(s*11.2,0,-4.1),bevel=.14); 
         for i in range(5): m.box("stone_mid" if i%2 else "stone_light",(2.2,2.1,2.0),(s*11.2,0,1.5+i*2.0),bevel=.13,jit=.05)
         m.box("stone_light",(2.9,2.7,.6),(s*11.2,0,11.6),bevel=.1); m.box(a,(2.3,2.2,.7),(s*11.2,0,9.0),bevel=.06)
-        for k in range(3): m.ball("leaf",.75,(s*(10.4+k*.7),-1.1,11.9-k*.5),(1,.6,.8),sub=2,jit=.4)
+        for k in range(3): m.ball(leaf,.75,(s*(10.4+k*.7),-1.1,11.9-k*.5),(1,.6,.8),sub=2,jit=.4)
     for i in range(11):
         t=D(8+i*16.4); x,z=math.cos(t)*10.9,11.9+math.sin(t)*2.9
         m.box("stone_light" if i%2 else "stone_mid",(3.0,1.9,1.5),(x,0,z),rot=(0,math.atan2(math.cos(t)*2.9,-math.sin(t)*10.9)*-1,0),bevel=.1)
-    m.box("gold",(1.8,2.3,2.1),(0,0,14.9),bevel=.14,taper=1.15); m.poly(a,[(0,.62),(.5,0),(0,-.62),(-.5,0)],2.5,at=(0,0,14.95))
+    m.box(top,(1.8,2.3,2.1),(0,0,14.9),bevel=.14,taper=1.15); m.poly(a,[(0,.62),(.5,0),(0,-.62),(-.5,0)],2.5,at=(0,0,14.95))
     return m.finish()
 arch()
 def finish_gate():
@@ -366,6 +366,109 @@ power_heart()
 def debris():
     m=M("DebrisChunk"); m.box("wood",(.5,.22,.26),bevel=.03,jit=.05); m.finish()
 debris()
+
+# ---------- levels 1-3: hazards
+def topple_column(): # origin = hinge at the foot, stands up; falls toward +X in game
+    m=M("ToppleColumn"); m.box("stone_mid",(1.5,1.5,.5),(0,0,.25),bevel=.08)
+    for i in range(5):
+        z=.5+i*2.15; m.cyl("stone_light" if i%2 else "cream",.62,.6,2.1,at=(0,0,z+1.05),n=12)
+        m.cyl("pink" if i in(1,3) else "stone_mid",.68,.68,.2,at=(0,0,z+2.12),n=12)
+    m.box("stone_mid",(1.6,1.6,.45),(0,0,11.7),bevel=.1); m.box("gold",(1.25,1.25,.3),(0,0,12.05),bevel=.06)
+    for a,z in((.4,2.2),(2.5,4.4),(4.4,7.0),(1.2,9.2)): m.ball("leaf",.38,(math.cos(a)*.55,math.sin(a)*.55,z),(1,1,1.5),sub=1,jit=.3)
+    return m.finish()
+topple_column()
+def topple_plinth():
+    m=M("ToppleBase"); m.box("stone_dark",(2.3,2.3,.4),(0,0,.0),bevel=.1); 
+    for i in range(5): a=i*1.3; m.ball("rock",.32,(math.cos(a)*1.25,math.sin(a)*1.25,.12),(1,1,.7),sub=1,jit=.3)
+    return m.finish()
+topple_plinth()
+def stomp_frame():
+    m=M("StomperFrame")
+    for s in(-1,1):
+        m.box("stone_dark",(1.6,2.8,.7),(s*8.8,0,.35),bevel=.1); m.box("stone_mid",(1.0,1.7,8.4),(s*8.8,0,4.6),bevel=.12,taper=.88)
+        m.box("orange",(1.14,1.75,.5),(s*8.8,0,3.0),bevel=.05); m.box("orange",(1.1,1.7,.5),(s*8.8,0,6.2),bevel=.05)
+        for k in range(3): m.ball("leaf",.55,(s*(8.6+k*.3),-.7,9.9-k*.35),(1.1,.7,.7),sub=2,jit=.4)
+    m.box("stone_light",(19.4,2.3,1.1),(0,0,9.2),bevel=.14); m.box("wood",(18.2,2.5,.35),(0,0,8.5),bevel=.06)
+    for x in(-5.8,0,5.8):
+        m.box("wood_dark",(1.5,1.7,.6),(x,0,8.2),bevel=.06); m.poly("gold",[(0,.42),(.42,0),(0,-.42),(-.42,0)],2.5,at=(x,0,9.2))
+    return m.finish()
+stomp_frame()
+def stomp_block(): # origin = underside; a stone face looking at the runner (-Y)
+    m=M("StomperBlock"); m.box("stone_mid",(4.0,2.4,3.0),(0,0,1.75),bevel=.2); m.box("stone_dark",(4.3,2.7,.5),(0,0,.25),bevel=.1); m.box("stone_light",(3.6,2.2,.5),(0,0,3.35),bevel=.12)
+    for x in(-1,1):
+        m.box("stone_dark",(1.05,.3,.75),(x*.95,-1.2,2.15),bevel=.08); m.box("glow",(.55,.3,.34),(x*.95,-1.3,2.1),bevel=.05)
+        m.box("orange",(1.3,.42,.3),(x*.98,-1.25,2.72),rot=(0,D(x*-14),0),bevel=.05); m.box("orange",(.35,2.5,.5),(x*2.0,0,1.8),bevel=.05)
+    m.box("stone_light",(.6,.5,.9),(0,-1.3,1.6),bevel=.12); m.box("stone_dark",(2.5,.3,.55),(0,-1.2,.82),bevel=.06)
+    for i in range(5): m.poly("cream",[(-.2,.24),(.2,.24),(0,-.2)],.2,at=(-1+i*.5,-1.32,.86))
+    m.cyl("steel_dark",.32,.32,6.0,at=(0,0,6.4),n=10); m.cyl("gold",.55,.55,.35,at=(0,0,3.75),n=12)
+    return m.finish()
+stomp_block()
+def stomp_plate():
+    m=M("StomperPlate"); m.box("stone_dark",(4.7,3.1,.10),(0,0,.0),bevel=.03); m.box("orange",(4.3,2.7,.12),(0,0,.01),bevel=.02); m.box("stone_mid",(3.8,2.2,.14),(0,0,.015),bevel=.02)
+    for x,y in((-1,-.5),(1,.5),(-1,.5),(1,-.5)): m.box("stone_dark",(.9,.18,.16),(x,y,.01),rot=(0,0,D(35*x*y*4)),bevel=0)
+    return m.finish()
+stomp_plate()
+def fire_vent():
+    m=M("FireVent"); m.cyl("stone_dark",1.75,1.6,.24,at=(0,0,.06),n=10); m.cyl("steel_dark",1.3,1.25,.2,at=(0,0,.14),n=10); m.cyl("coral_light",1.05,1.05,.06,at=(0,0,.25),n=10)
+    for i in range(3): m.box("black",(2.2,.16,.08),(0,-.5+i*.5,.29),bevel=0)
+    for i in range(5): a=i*2*math.pi/5; m.box("gold",(.34,.34,.3),(math.cos(a)*1.55,math.sin(a)*1.55,.17),rot=(0,0,a),bevel=.05)
+    return m.finish()
+fire_vent()
+def flame(): # origin on the vent; 3.6 high
+    m=M("Flame")
+    def tongue(c,r,h,at,tw):
+        prof=[(.55,0),(.95,.16),(1.0,.3),(.72,.52),(.42,.74),(.16,.9),(.01,1)]; n=9; rings=[]
+        for q,z in prof: rings.append([m.bm.verts.new((at[0]+math.cos(2*math.pi*i/n+z*tw)*r*q+math.sin(z*5+tw)*.14*r*3*z,at[1]+math.sin(2*math.pi*i/n+z*tw)*r*q,at[2]+z*h)) for i in range(n)])
+        fs=[m.bm.faces.new((a[i],a[(i+1)%n],b[(i+1)%n],b[i])) for a,b in zip(rings,rings[1:]) for i in range(n)]+[m.bm.faces.new(rings[0][::-1])]
+        m._tag(fs,c)
+    tongue("coral",1.05,3.6,(0,.1,0),1.4)
+    for x,y,h in((-.75,.0,2.3),(.78,.1,2.6),(.1,.6,2.4)): tongue("orange",.6,h,(x,y,0),-1.3+x)
+    for x,y,h in((-.3,-.6,2.1),(.4,-.55,1.6),(0,-.75,1.2)): tongue("gold" if x else "glow",.5,h,(x,y,0),1.1)
+    return m.finish()
+flame()
+
+# ---------- levels 1-3: scenery
+def windmill():
+    m=M("IslandWindmill"); rockbase(m,8,7,seed=41); m.cyl("cream",2.1,1.45,6.2,at=(0,.4,10.2),n=10); m.cyl("coral",2.05,.1,2.2,at=(0,.4,14.4),n=10); m.cyl("stone_mid",2.3,2.2,.6,at=(0,.4,7.5),n=10)
+    m.box("wood_dark",(.9,.3,1.7),(0,-1.55,8.2),bevel=.05); m.box("glow",(.6,.25,.6),(0,-1.35,11.2),bevel=.04); tree(m,(-4,1.2,7.2),4.6,"pink",6); tree(m,(3.9,2.0,7.2),3.8,"pink",9)
+    for i in range(8): a=i*.8; m.ball(["pink","cream","gold"][i%3],.22,(math.cos(a)*4.2,math.sin(a)*4.2-.4,7.55),sub=1)
+    m.finish()
+    m=M("WindmillSails"); m.cyl("gold",.4,.4,.7,rot=(D(90),0,0),n=8) # origin = hub, spins about Y here
+    for i in range(4):
+        a=D(45+90*i); c,s2=math.cos(a),math.sin(a); m.box("wood",(.2,.2,4.4),(s2*2.2,0,c*2.2),rot=(0,a,0),bevel=0); m.box("white",(1.1,.1,3.1),(s2*2.7+c*.55,0,c*2.7-s2*.55),rot=(0,a,0),bevel=.02); m.box("coral",(1.1,.12,.35),(s2*4.0+c*.55,0,c*4.0-s2*.55),rot=(0,a,0),bevel=.02)
+    m.finish()
+windmill()
+def temple():
+    m=M("IslandTemple"); rockbase(m,10,4.5,seed=51)
+    for i in range(4): w=9-i*2.0; m.box("stone_light" if i%2 else "stone_mid",(w,w,1.6),(0,0,5.4+i*1.6),bevel=.16); m.box("moss",(w*.5,.3,.5),(w*.2-i*.6,-w/2,6.1+i*1.6),bevel=.1)
+    m.box("stone_dark",(2.0,5.4,.5),(0,-3.6,7.4),rot=(D(41),0,0),bevel=.06); m.box("stone_mid",(2.8,2.8,1.9),(0,0,12.3),bevel=.12); m.box("orange",(3.5,3.5,.5),(0,0,13.4),bevel=.1); m.box("glow",(1.0,.3,1.1),(0,-1.4,12.2),bevel=.05)
+    palm(m,(5.6,-2.4,4.6),7,seed=5); palm(m,(-5.8,1.4,4.6),8,seed=8); m.ball("leaf",1.1,(-5,-3.6,5),sub=2,jit=.4); m.finish()
+temple()
+def crystal(m,c,at,h,r,rot): 
+    x=mt(at,rot)
+    m.cyl(c,r,r*.85,h*.7,at=x@Vector((0,0,h*.35)),rot=rot,n=6); m.cyl(c,r*.85,0,h*.3,at=x@Vector((0,0,h*.85)),rot=rot,n=6)
+def crystals():
+    m=M("IslandCrystal"); rockbase(m,8,6.5,"rock_dark","leaf_dark",seed=61); pine(m,(4.2,1.8,6.7),6,("navy","leaf_dark")); m.ball("rock",1.3,(-3.4,2.0,6.8),(1,1,.7),sub=1,jit=.4); m.finish()
+    m=M("CrystalCluster")
+    for c,at,h,r,rot in(("sky",(0,0,0),7.5,1.0,(D(4),D(-5),0)),("purple",(1.6,.3,0),5,.8,(0,D(20),0)),("purple",(-1.7,.1,0),4.4,.75,(0,D(-24),0)),("teal",(.3,-1.5,0),3.4,.6,(D(24),D(6),0)),("sky",(-.4,1.6,0),4.0,.7,(D(-22),0,0))): crystal(m,c,at,h,r,rot)
+    m.finish()
+    m=M("CrystalLampPost"); m.box("stone_dark",(.95,.95,.4),(0,0,.2),bevel=.07); m.box("stone_mid",(.55,.55,1.9),(0,0,1.25),bevel=.07,taper=.8); m.box("purple",(.9,.9,.2),(0,0,2.28),bevel=.05)
+    for i in range(4): a=D(45+90*i); m.box("gold",(.1,.1,.7),(math.cos(a)*.42,math.sin(a)*.42,2.65),bevel=0)
+    m.finish()
+    m=M("CrystalLampGem"); crystal(m,"sky",(0,0,2.35),1.5,.34,(0,0,0)); crystal(m,"purple",(.24,0,2.35),.8,.2,(0,D(22),0)); crystal(m,"purple",(-.24,0,2.35),.8,.2,(0,D(-22),0)); m.finish()
+crystals()
+def tiki():
+    m=M("TikiTorch"); m.box("stone_dark",(.8,.8,.3),(0,0,.15),bevel=.06); m.cyl("wood",.3,.36,2.3,at=(0,0,1.4),n=8)
+    m.box("wood_dark",(.5,.14,.2),(0,-.34,1.9),bevel=.02); m.box("orange",(.7,.72,.16),(0,0,2.45),bevel=.03); m.box("cream",(.3,.12,.12),(0,-.34,1.45),bevel=0); m.cyl("wood_dark",.36,.56,.5,at=(0,0,2.8),n=8)
+    m.cyl("glow",.36,.0,1.0,at=(0,0,3.45),n=7); m.ball("glow",.36,(0,0,3.1),sub=1); return m.finish()
+tiki()
+def planters():
+    m=M("PlanterBlossom"); m.box("stone_mid",(1.0,2.6,.55),(0,0,.28),bevel=.08); m.box("stone_light",(1.12,2.72,.16),(0,0,.56),bevel=.05); tree(m,(0,0,.5),2.7,"pink",12); m.finish()
+    m=M("PlanterTropic"); m.box("stone_mid",(1.0,2.6,.55),(0,0,.28),bevel=.08); m.box("orange",(1.12,2.72,.16),(0,0,.56),bevel=.05); palm(m,(0,.2,.5),3.2,.08,seed=4); m.ball("leaf",.45,(0,-.8,.8),sub=2,jit=.35); m.ball("coral",.16,(.1,-1.0,1.2),sub=1); m.ball("gold",.16,(-.15,-.6,1.25),sub=1); m.finish()
+    m=M("PlanterNight"); m.box("stone_dark",(1.0,2.6,.55),(0,0,.28),bevel=.08); m.box("purple",(1.12,2.72,.16),(0,0,.56),bevel=.05); pine(m,(0,0,.45),2.4,("navy","leaf_dark")); m.finish()
+planters()
+banner("BannerBlossom","pink","cream"); banner("BannerTropic","orange","cream"); banner("BannerNight","purple","gold")
+arch("ArchBlossom","coral","pink"); arch("ArchTropic","orange","leaf"); arch("ArchNight","purple","navy","sky")
 
 for o in BUILT:
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o

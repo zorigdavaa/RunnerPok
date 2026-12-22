@@ -16,6 +16,9 @@ public class LevelTheme : ScriptableObject
     public Vector3 sunAngles = new Vector3(48f, -38f, 0f);
     [Tooltip("Where the sun disc is drawn, so it can sit ahead of the runner while the light comes from the side.")]
     public Vector3 sunDiscDirection = new Vector3(0.35f, 0.42f, 0.84f);
+    [Tooltip("Closer to 1 is smaller.")]
+    [Range(0.98f, 0.9999f)] public float sunSize = 0.9995f;
+    [Range(0, 1)] public float stars = 0f;
     [Header("Ambient")]
     public Color ambientSky = new Color(0.20f, 0.25f, 0.34f);
     public Color ambientEquator = new Color(0.22f, 0.24f, 0.28f);
@@ -30,6 +33,8 @@ public class LevelTheme : ScriptableObject
     [Header("Road")]
     public Color roadTint = new Color(0.90f, 0.87f, 0.85f);
     public Material propMaterial;
+    [Tooltip("Palette cell of the coloured curb stones. 17 is teal.")]
+    public int curbAccent = 17;
     public GameObject lantern;
     public GameObject planter;
     public GameObject banner;
@@ -40,6 +45,8 @@ public class LevelTheme : ScriptableObject
     [Header("Scenery")]
     public List<GameObject> islands = new List<GameObject>();
     public GameObject cloud;
+    [Tooltip("Optional, follows the player: petals, fireflies and so on.")]
+    public GameObject air;
 
     public void Apply()
     {
@@ -51,6 +58,8 @@ public class LevelTheme : ScriptableObject
             sky.SetColor("_Horizon", horizon);
             sky.SetColor("_SunColor", sunColor);
             sky.SetVector("_SunDir", sunDiscDirection.normalized);
+            sky.SetFloat("_SunSize", sunSize);
+            sky.SetFloat("_Stars", stars);
             RenderSettings.skybox = sky;
         }
         RenderSettings.fog = true;

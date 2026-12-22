@@ -23,7 +23,6 @@ public static class TileDresser
         new Vector2(8.2f, -2.6f)
     };
     static readonly int[] ProfileColor = { 0, 0, 0, 2, 1, 2, 2, 2 };
-    const int AccentCell = 17; // teal
     static readonly Dictionary<string, Mesh> Cache = new Dictionary<string, Mesh>();
 
     public static void Dress(Tile tile, LevelTheme theme, bool allowArch)
@@ -41,7 +40,7 @@ public static class TileDresser
 
         GameObject curb = new GameObject("Curb");
         curb.transform.SetParent(root.transform, false);
-        curb.AddComponent<MeshFilter>().sharedMesh = GetCurbMesh(tile, path, length);
+        curb.AddComponent<MeshFilter>().sharedMesh = GetCurbMesh(tile, path, length, theme.curbAccent);
         curb.AddComponent<MeshRenderer>().sharedMaterial = theme.propMaterial;
 
         // Side pushers slide in from beyond the edge and would pass through props.
@@ -116,9 +115,9 @@ public static class TileDresser
         right = Vector3.Cross(Vector3.up, forward);
     }
 
-    static Mesh GetCurbMesh(Tile tile, SplineContainer path, float length)
+    static Mesh GetCurbMesh(Tile tile, SplineContainer path, float length, int accent)
     {
-        string key = tile.name;
+        string key = tile.name + accent;
         if (Cache.TryGetValue(key, out Mesh cached) && cached) return cached;
 
         int rings = Mathf.Max(1, Mathf.CeilToInt(length / Step)) + 1;
@@ -137,7 +136,7 @@ public static class TileDresser
             {
                 for (int k = 0; k < Profile.Length - 1; k++)
                 {
-                    int cell = k < 3 && i % 4 == 0 ? AccentCell : ProfileColor[k];
+                    int cell = k < 3 && i % 4 == 0 ? accent : ProfileColor[k];
                     int first = verts.Count;
                     AddPoint(i, k, 0.75f); AddPoint(i + 1, k, 0.75f); AddPoint(i, k + 1, 0.6f); AddPoint(i + 1, k + 1, 0.6f);
                     if (side > 0) tris.AddRange(new[] { first, first + 1, first + 2, first + 2, first + 1, first + 3 });

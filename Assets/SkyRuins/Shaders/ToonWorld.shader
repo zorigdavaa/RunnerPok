@@ -12,6 +12,7 @@ Shader "SkyRuins/Toon World"
         _RimPower ("Rim Power", Range(0.5,8)) = 4
         _RimStrength ("Rim Strength", Range(0,1)) = 0.25
         _Glow ("Self Glow", Range(0,1)) = 0
+        _LampGlow ("Lamp Glow (palette lamp cell only)", Range(0,1)) = 0
     }
     SubShader
     {
@@ -22,7 +23,7 @@ Shader "SkyRuins/Toon World"
         #pragma multi_compile_instancing
         #pragma target 3.0
         #include "ToonLighting.cginc"
-        sampler2D _MainTex; fixed4 _Color, _RimColor; half _RimPower, _RimStrength, _Glow;
+        sampler2D _MainTex; fixed4 _Color, _RimColor; half _RimPower, _RimStrength, _Glow, _LampGlow;
         struct Input { float2 uv_MainTex; float3 viewDir; };
         void surf (Input IN, inout SurfaceOutput o)
         {
@@ -30,6 +31,9 @@ Shader "SkyRuins/Toon World"
             o.Albedo = c.rgb;
             half rim = pow(1 - saturate(dot(normalize(IN.viewDir), o.Normal)), _RimPower);
             o.Emission = _RimColor.rgb * c.rgb * rim * _RimStrength + c.rgb * _Glow;
+            // The palette is 8 x 4 cells; lamps and windows use column 4 of the third row.
+            half lamp = step(0.5, IN.uv_MainTex.x) * step(IN.uv_MainTex.x, 0.625) * step(0.25, IN.uv_MainTex.y) * step(IN.uv_MainTex.y, 0.5);
+            o.Emission += c.rgb * lamp * _LampGlow;
             o.Alpha = 1;
         }
         ENDCG

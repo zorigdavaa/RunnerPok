@@ -17,6 +17,7 @@ public class SceneryStreamer : MonoBehaviour
 
     LevelTheme theme;
     Level level;
+    Transform air;
     int nextIsland;
     int nextCloud;
     readonly List<Item> live = new List<Item>();
@@ -27,6 +28,7 @@ public class SceneryStreamer : MonoBehaviour
         level = owner;
         theme = levelTheme;
         float z = Z.Player ? Z.Player.transform.position.z : 0;
+        if (theme.air) air = Instantiate(theme.air, transform).transform;
         nextIsland = Mathf.FloorToInt(z / Spacing);
         nextCloud = Mathf.FloorToInt(z / CloudSpacing);
     }
@@ -35,6 +37,7 @@ public class SceneryStreamer : MonoBehaviour
     {
         if (!theme || !level || !Z.Player) return;
         float playerZ = Z.Player.transform.position.z;
+        if (air) air.position = Z.Player.transform.position + new Vector3(0, 6, 22);
         // Only go as far as the road is known, because tiles can shift it sideways.
         float limit = Mathf.Min(playerZ + ViewDistance, Mathf.Max(level.nextSpawnPosition.z, playerZ + 60f));
 

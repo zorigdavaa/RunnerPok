@@ -162,7 +162,7 @@ public class PlayerMovement : MovementForgeRun
         //     return;
         // }
 
-        if (isGrounded)
+        if (isGrounded && !JustLaunched)
         {
             Vector3 vel = rb.linearVelocity;
             Vector3 flatForward = (transform.forward - Vector3.up * 0.5f).normalized;
@@ -299,12 +299,12 @@ public class PlayerMovement : MovementForgeRun
 
     private bool CanSlide()
     {
-        return Player.GetState() == PlayerState.Obs && isGrounded && movementState != slideState;
+        return Player.GetState() == PlayerState.Obs && isGrounded && movementState != slideState && !JustLaunched;
     }
 
     private bool CanJump()
     {
-        return Player.GetState() == PlayerState.Obs && isGrounded && !JustJumped;
+        return Player.GetState() == PlayerState.Obs && isGrounded && !JustJumped && !JustLaunched;
     }
 
     public void ResetTargetX()
@@ -353,6 +353,18 @@ public class PlayerMovement : MovementForgeRun
 
         SetMovementState(jumpingState);
         shouldDoMovement = ShouldDoMovement.None;
+    }
+    float launchTime = -1;
+    /// <summary>Just thrown by a jump pad: running, jumping and sliding must not replace that speed.</summary>
+    public bool JustLaunched => Time.time - launchTime < 0.2f;
+    /// <param name="landingX">Where a finger already held down should steer to; dragging still moves it.</param>
+    public void Launch(Vector3 velocity, float landingX)
+    {
+        targetX = landingX;
+        launchTime = Time.time;
+        shouldDoMovement = ShouldDoMovement.None;
+        SetMovementState(runningState);
+        rb.linearVelocity = velocity;
     }
     public bool JustJumped => lastJumpFrame + 4 >= Time.frameCount;
     [SerializeField] AnimationCurve jumpCurve;

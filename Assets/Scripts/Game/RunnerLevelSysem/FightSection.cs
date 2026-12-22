@@ -97,9 +97,12 @@ public class FightSection : LevelSection
                 yield return new WaitForSeconds(Wave.Beforedelay);
             }
             // Debug.Log(EnemyWaveIdx + " new Wave");
+            // One lane each, in random order. Enemies placed inside each other get thrown off the road.
+            List<int> lanes = Enumerable.Range(0, InsEnems.Count).OrderBy(x => Random.value).ToList();
+            float laneWidth = Mathf.Min(3f, 11f / Mathf.Max(1, InsEnems.Count - 1));
             for (int i = 0; i < InsEnems.Count; i++)
             {
-                Vector3 RandomPosXZ = new Vector3(Random.Range(-4, 4), 0, 0);
+                Vector3 RandomPosXZ = new Vector3((lanes[i] - (InsEnems.Count - 1) * 0.5f) * laneWidth, 0, 0);
                 Enemy insEnemy = GameObject.Instantiate(InsEnems[i], playerParent.position + Vector3.forward * 25 + RandomPosXZ, Quaternion.Euler(0, 180, 0), playerParent);
                 insEnemy.Ondeath += OnEnemyDeath;
                 RemEnemyCount++;

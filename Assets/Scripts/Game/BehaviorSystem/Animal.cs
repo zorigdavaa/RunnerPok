@@ -54,6 +54,23 @@ public class Animal : Enemy
         }
     }
 
+    const float ArenaHalfWidth = 6.5f;
+    /// <summary>
+    /// Enemies are free physics bodies, so a shove from another one could push them off the road.
+    /// They then fall forever, still alive, and the fight never ends. Keep them on the fighting ground.
+    /// </summary>
+    private void FixedUpdate()
+    {
+        if (!IsAlive || rb.isKinematic || transform.parent != Z.Player.Movement.playerParent) return;
+        Vector3 pos = transform.localPosition;
+        Vector3 kept = new Vector3(Mathf.Clamp(pos.x, -ArenaHalfWidth, ArenaHalfWidth), Mathf.Max(pos.y, 0), Mathf.Clamp(pos.z, 2, 28));
+        if (kept != pos)
+        {
+            transform.localPosition = kept;
+            rb.linearVelocity = Vector3.zero;
+        }
+    }
+
     float attackTimer = 3;
     public Vector2 attackCoolDownRange = new Vector2(3, 5);
     private void Update()

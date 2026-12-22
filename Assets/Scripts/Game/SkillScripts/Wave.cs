@@ -26,6 +26,14 @@ public class Wave : BaseSkill
         Z.Player.OnStateChanged += OnstateChange;
     }
 
+    private void OnDestroy()
+    {
+        if (Z.Player)
+        {
+            Z.Player.OnStateChanged -= OnstateChange;
+        }
+    }
+
     private void OnstateChange(object sender, PlayerState e)
     {
         if (e == PlayerState.Fight)
