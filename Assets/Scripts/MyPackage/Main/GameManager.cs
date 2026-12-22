@@ -180,7 +180,6 @@ namespace ZPackage
         private void StartGame()
         {
             SaveManager.Load();
-            ZKit.NotifyLevelZero();
             State = GameState.Starting;
             OnGameStart?.Invoke(this, EventArgs.Empty);
         }
@@ -191,7 +190,6 @@ namespace ZPackage
         }
         public void PlayGame()
         {
-            ZKit.NotifyLevelStarted(Level);
             OnGamePlay?.Invoke(this, EventArgs.Empty);
             State = GameState.Playing;
         }
@@ -208,7 +206,6 @@ namespace ZPackage
                 LevelCompleted?.Invoke(sender, eventArgs);
                 State = GameState.LevelCompleted;
                 NextLevel();
-                ZKit.NotifyLevelCompleted(eventArgs.level); // Level already points at the next one
                 ZKit.ShowInterstitial("level_complete");
             }
         }
@@ -216,7 +213,6 @@ namespace ZPackage
         {
             GameOverEvent?.Invoke(sender, e);
             State = GameState.GameOver;
-            ZKit.NotifyLevelFailed(Level);
         }
         public void Setting(object sender, EventArgs e)
         {

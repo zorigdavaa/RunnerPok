@@ -44,6 +44,7 @@ public static class StoreService
     public static void Buy(ShopOffer offer, Action<bool> done)
     {
         if (IsOwned(offer)) { done(false); return; }
+        Analytics.Design("iap", "tapped", offer.productId);
         // In the editor ZKit treats it as a completed purchase and calls Grant itself.
         ZKit.BuyProduct(offer.productId, success => done(success));
     }
@@ -73,6 +74,7 @@ public static class StoreService
             PlayerPrefs.Save();
             ZKit.DisableAds();
         }
+        Analytics.Design("iap", "granted", productId);
         Granted?.Invoke(offer);
         return true;
     }

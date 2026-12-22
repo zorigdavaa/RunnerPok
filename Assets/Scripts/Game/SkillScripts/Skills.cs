@@ -57,6 +57,7 @@ public class Skills : GenericSingleton<Skills>
 
     internal void PlayerChosen(ChooseSkill chooseSkill)
     {
+        Analytics.Design("skill", "picked", chooseSkill.skill.name);
         StatMax health = Z.Player.Stats.Health;
         health.AddValue(health.GetMax() * RestShare);
         Z.Player.healthBar.FillHealthBar(health.GetPercent());

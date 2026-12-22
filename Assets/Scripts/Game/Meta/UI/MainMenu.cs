@@ -70,7 +70,11 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    public void Play() => GameManager.Instance.PlayGame();
+    public void Play()
+    {
+        Analytics.Design("run", "play");
+        GameManager.Instance.PlayGame();
+    }
 
     void Refresh()
     {

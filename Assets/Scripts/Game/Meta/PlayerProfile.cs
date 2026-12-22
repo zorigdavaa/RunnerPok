@@ -124,6 +124,7 @@ public static class PlayerProfile
     {
         if (Owns(item) || !Spend(item.Price)) return false;
         GiveItem(item);
+        Analytics.DesignValue(item.Price, "shop", "item_buy", item.name);
         return true;
     }
 
@@ -159,6 +160,7 @@ public static class PlayerProfile
         if (!CanUpgrade(item) || !Spend(item.UpgradeCostAt(LevelOf(item)))) return false;
         Data.items.Find(x => x.id == item.name).level++;
         Commit();
+        Analytics.DesignValue(LevelOf(item), "shop", "item_upgrade", item.name);
         return true;
     }
 
@@ -173,6 +175,7 @@ public static class PlayerProfile
         if (entry == null) Data.upgrades.Add(entry = new Entry { id = upgrade.id });
         entry.level++;
         Commit();
+        Analytics.DesignValue(entry.level, "shop", "stat_upgrade", upgrade.id);
         return true;
     }
 

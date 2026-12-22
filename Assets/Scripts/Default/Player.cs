@@ -315,11 +315,23 @@ public class Player : Character, IItemEquipper
     public override void Die()
     {
         if (PlayerCombat.For(this).TryRevive()) return;
+        SendDeath();
         rb.isKinematic = true;
         GameManager.Instance.GameOver(this, EventArgs.Empty);
         Movement.SetSpeed(0);
         Movement.SetMovementState(Movement.deadState);
         // animationController.Die();
+    }
+
+    /// <summary>Where in the level the run ended, so the dashboard shows which part is too hard.</summary>
+    private void SendDeath()
+    {
+        if (GameManager.Instance.State == GameState.GameOver) return;
+        Level level = Z.LS.LastInstLvl;
+        if (!level || level.SecIDX >= level.Sections.Count) return;
+        // SectionType is None for plain running and for bosses, so use the class: Run, Obs, Fight, Boss, Collect...
+        string part = level.Sections[level.SecIDX].GetType().Name.Replace("LevelSection", "Run").Replace("Section", "");
+        Analytics.DesignValue(level.SecIDX + 1, "run", "died", part);
     }
 
     private void OnGamePlay(object sender, EventArgs e)

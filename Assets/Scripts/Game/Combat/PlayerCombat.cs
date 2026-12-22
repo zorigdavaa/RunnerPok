@@ -93,6 +93,7 @@ public class PlayerCombat : MonoBehaviour
     {
         if (Revives <= 0) return false;
         Revives--;
+        Analytics.Design("run", "revived");
         player.Stats.Health.SetValue(player.Stats.Health.GetMax() * ReviveHealth);
         safeUntil = Time.time + 2f;
         Effect(reviveEffect, transform.position + Vector3.up);
