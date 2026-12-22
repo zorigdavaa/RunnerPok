@@ -29,11 +29,14 @@ public class Level : MonoBehaviour
     public float DamageMultiplier = 1;
     public int LevelCoin = 10;
     public GameObject SectionsParent;
+    [Tooltip("Look of this level. Empty uses the LevelSpawner's default theme.")]
+    public LevelTheme Theme;
     public void Start()
     {
         nextSpawnPosition = transform.position;
         SpawnedTiles = new List<Tile>();
         player = Z.Player;
+        ApplyTheme();
         // StartNewSection();
         CreateSectionParent();
 
@@ -53,6 +56,14 @@ public class Level : MonoBehaviour
             DamageMultiplier = 1 + 0.05f * GameManager.Instance.Level;
         }
         CoinManager.Instance.RandomInsCoin(this);
+    }
+
+    private void ApplyTheme()
+    {
+        if (!Theme) Theme = Z.LS.DefaultTheme;
+        if (!Theme) return;
+        Theme.Apply();
+        new GameObject("Scenery").AddComponent<SceneryStreamer>().Init(this, Theme);
     }
 
     private void CreateSectionParent()
@@ -120,8 +131,14 @@ public class Level : MonoBehaviour
     private void LevelComplete()
     {
         Debug.Log("Waiting for End to LevelComplete");
-        float ztoTest = lastSpawnedTile.end.transform.position.z - 2;
-        FunctionTimer.WaitUntilAndCall(this, () => Z.Player.transform.position.z > ztoTest, () => { Z.GM.LevelComplete(this, 0); });
+        Vector3 finish = lastSpawnedTile.end.position + Vector3.back * 2f;
+        TileDresser.PlaceFinishGate(finish, Theme, transform);
+        float ztoTest = finish.z;
+        FunctionTimer.WaitUntilAndCall(this, () => Z.Player.transform.position.z > ztoTest, () =>
+        {
+            TileDresser.PlayFinishEffect(finish, Theme, transform);
+            Z.GM.LevelComplete(this, 0);
+        });
     }
 
     public void StartNewSection()
@@ -160,7 +177,7 @@ public class Level : MonoBehaviour
         Vector3 pos = player.transform.position + Vector3.forward * 10;
         pos.x = 0;
         SpeedUp sp = Instantiate(speedUpPF, pos, Quaternion.identity, transform);
-        Destroy(sp, 10);
+        Destroy(sp.gameObject, 10);
     }
 
     public Tile lastSpawnedTile;
@@ -184,6 +201,7 @@ public class Level : MonoBehaviour
         SpawnedTiles.Add(tile);
         // nextSpawnPosition += spawnDistance;
         nextSpawnPosition = tile.end.position;
+        TileDresser.Dress(tile, Theme, !(CurSection is FightSection));
         if (SpawnedTiles.Count > 8)
         {
             Destroy(SpawnedTiles[0].gameObject);
@@ -334,6 +352,8 @@ public class Level : MonoBehaviour
             SpawnedTiles.Remove(item);
             Destroy(item.gameObject);
         }
+        // The tiles ahead are gone, so later code must not measure from one of them.
+        lastSpawnedTile = SpawnedTiles[SpawnedTiles.Count - 1];
     }
 
 

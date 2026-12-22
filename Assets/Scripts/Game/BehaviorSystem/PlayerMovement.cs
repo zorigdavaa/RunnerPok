@@ -98,6 +98,7 @@ public class PlayerMovement : MovementForgeRun
     public void PlayerControl()
     {
         movementState?.FixedUpdateState(this);
+        PushOffObstacle();
         // Move the player forward
         // transform.Translate(Vector3.forward * Speed * Time.deltaTime);
 
@@ -130,6 +131,25 @@ public class PlayerMovement : MovementForgeRun
                 transform.localPosition = Vector3.Lerp(transform.localPosition, TargetLocalPos, 5 * Time.fixedDeltaTime);
                 // befFrameMous = cam.ScreenToViewportPoint(Input.mousePosition);
             }
+        }
+    }
+    float restingTime;
+    /// <summary>
+    /// Obstacles are not on the Road layer, so standing on top of one gives no forward push and no jump.
+    /// After a short rest there, start the player running again so they step off the front.
+    /// </summary>
+    private void PushOffObstacle()
+    {
+        Vector3 vel = rb.linearVelocity;
+        bool resting = !ParentedMove && !isGrounded && !rb.isKinematic
+            && ControlType == ZControlType.TwoSide
+            && Mathf.Abs(vel.y) < 0.05f && Mathf.Abs(vel.z) < 0.05f;
+        restingTime = resting ? restingTime + Time.fixedDeltaTime : 0;
+        if (restingTime > 0.15f)
+        {
+            vel.z = Speed;
+            rb.linearVelocity = vel;
+            restingTime = 0;
         }
     }
     public void Forward()

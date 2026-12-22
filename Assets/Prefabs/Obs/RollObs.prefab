@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4577531896083729448}
   - component: {fileID: 63507514792568666}
   - component: {fileID: 541810599720253074}
+  - component: {fileID: 6058376512652198927}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -40,7 +41,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 236000211029483342}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -3986246270423011427, guid: 59bcc190e126d4cbc90feeeeb6cc3e11, type: 3}
 --- !u!23 &541810599720253074
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -64,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -86,6 +87,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6058376512652198927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 236000211029483342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b34edfcc0de34d2bb0cc2ce35022e1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 1.5000005
 --- !u!1 &1630961956801862601
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,6 +198,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 20
+  feathersVFX: {fileID: 0}
 --- !u!1 &2156008215045183929
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +307,8 @@ MonoBehaviour:
   RotSpeed: {x: 0, y: 0, z: 0}
   min: {x: -5, y: 0, z: 0}
   max: {x: 5, y: 0, z: 0}
+  LocalMin: {x: 0, y: 0, z: 0}
+  LocalMax: {x: 0, y: 0, z: 0}
 --- !u!114 &1282199831986857965
 MonoBehaviour:
   m_ObjectHideFlags: 0

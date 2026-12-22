@@ -43,6 +43,5 @@ public class JumpingState : BaseMovementState
         {
             manager.SetMovementState(null);
         }
-        Debug.Log("Jumping");
     }
 }

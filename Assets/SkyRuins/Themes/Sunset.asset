@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 763f60d9d1972444ca7138d93e3ea54a, type: 3}
+  m_Name: Sunset
+  m_EditorClassIdentifier: 
+  skyMaterial: {fileID: 2100000, guid: 728e20224eb544de2b926fd0b34b8dee, type: 2}
+  skyTop: {r: 0.2901961, g: 0.30980393, b: 0.6392157, a: 1}
+  skyMiddle: {r: 0.9098039, g: 0.5019608, b: 0.6039216, a: 1}
+  horizon: {r: 1, g: 0.76862746, b: 0.5411765, a: 1}
+  sunColor: {r: 1, g: 0.8666667, b: 0.7058824, a: 1}
+  sunIntensity: 0.86
+  sunAngles: {x: 34, y: -52, z: 0}
+  sunDiscDirection: {x: 0.12, y: 0.16, z: 0.98}
+  ambientSky: {r: 0.2901961, g: 0.26666668, b: 0.40784314, a: 1}
+  ambientEquator: {r: 0.30588236, g: 0.23529412, b: 0.3137255, a: 1}
+  ambientGround: {r: 0.22745098, g: 0.16470589, b: 0.1882353, a: 1}
+  fogStart: 70
+  fogEnd: 230
+  seaMaterial: {fileID: 2100000, guid: 2f36d96a6df8b4fbbb1c6ccae564d3fd, type: 2}
+  seaNear: {r: 0.24313726, g: 0.5254902, b: 0.6509804, a: 1}
+  seaFar: {r: 0.6039216, g: 0.43529412, b: 0.627451, a: 1}
+  roadTint: {r: 0.8509804, g: 0.79607844, b: 0.8392157, a: 1}
+  propMaterial: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+  lantern: {fileID: 4476292515324017440, guid: 6488dc2ae058148368a522d8fb539d82, type: 3}
+  planter: {fileID: 6611140977236163423, guid: e385ed2d1c2104beea9056cd7b8086e1, type: 3}
+  banner: {fileID: 728416640053092795, guid: b35a583f3125b41e99aa63a988efb9cb, type: 3}
+  pier: {fileID: 4526342065327200896, guid: a3ff6654b4ade463d9c81cbfd37d5a32, type: 3}
+  arch: {fileID: 1152291462245991134, guid: f496d51406fb84e569d9d7b1d30906bd, type: 3}
+  finishGate: {fileID: 6757957711212676080, guid: 5d593e07c39684dd4b300216b8290928, type: 3}
+  finishEffect: {fileID: 129898, guid: 36bdc02b23d9ca94d93bd715c0cca5c0, type: 3}
+  islands:
+  - {fileID: 5530350103130285283, guid: a8f6cbe8eea0e4c7ab678dc782ab4f12, type: 3}
+  - {fileID: 4408296181849726599, guid: 685a08310db6148bf96e93d12ffc54d6, type: 3}
+  - {fileID: 7104780587329396456, guid: a6f9831b2c3774320af2a15563a0081d, type: 3}
+  - {fileID: 934138006417988394, guid: 5656084c1bd634fb19d064b5a9c3f3d7, type: 3}
+  - {fileID: 3524101780750901761, guid: 612f6a0ca817f4fc9889dc428e15a127, type: 3}
+  - {fileID: 1304088175968057832, guid: 41f2b43fdc37041c794ac9fb5b57da0a, type: 3}
+  cloud: {fileID: 1396336031390630205, guid: 428ff95ba74124cd182f25ea0168a555, type: 3}

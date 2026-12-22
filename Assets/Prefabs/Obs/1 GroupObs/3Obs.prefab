@@ -211,6 +211,7 @@ MonoBehaviour:
   - {fileID: 132658390048335213}
   - {fileID: 6378719620525743898}
   - {fileID: 8964697917788500527}
+  isBlockedList: 
 --- !u!1 &5184271723673784930
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,6 +433,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -506,6 +519,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -580,6 +605,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -654,6 +691,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -728,6 +777,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -802,6 +863,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -876,6 +949,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -950,6 +1035,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1024,6 +1121,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1098,6 +1207,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -1172,6 +1293,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1246,6 +1379,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -1528,6 +1673,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1602,6 +1759,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1676,6 +1845,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1750,6 +1931,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -1928,6 +2121,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -2002,6 +2207,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -2180,6 +2397,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -2358,6 +2587,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -2536,6 +2777,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -2610,6 +2863,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -2788,6 +3053,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -2862,6 +3139,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -2936,6 +3225,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -3010,6 +3311,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -3084,6 +3397,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -3158,6 +3483,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -3232,6 +3569,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -3306,6 +3655,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -3380,6 +3741,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -3454,6 +3827,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -3528,6 +3913,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -3706,6 +4103,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -3780,6 +4189,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -3854,6 +4275,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -3928,6 +4361,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -4002,6 +4447,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -4076,6 +4533,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -4150,6 +4619,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -4224,6 +4705,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -4298,6 +4791,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -4476,6 +4981,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -4550,6 +5067,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (4)
@@ -4832,6 +5361,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (3)
@@ -4906,6 +5447,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
@@ -5084,6 +5637,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (2)
@@ -5158,6 +5723,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2190c822ba5f14a21b948c62eccaa914, type: 2}
+    - target: {fileID: -5754084199372789682, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -58384953597638000, guid: 2d35435bf322b4cc7b1e9456a6c277e6, type: 3}
     - target: {fileID: 919132149155446097, guid: aae65816f6480d342be288a7681a6c8a, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)

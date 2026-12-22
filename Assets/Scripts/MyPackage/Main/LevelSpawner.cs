@@ -15,6 +15,7 @@ namespace ZPackage
     {
         public List<Level> Levels;
         public Level LastInstLvl;
+        public LevelTheme DefaultTheme;
         Vector3 pos = Vector3.zero;
         public List<Tile> AllTiles;
         public bool IsLevelReady = false;

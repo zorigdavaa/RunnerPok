@@ -46,7 +46,10 @@ public class Jumper : MonoBehaviour, ICollisionAction
 
     private void Direction()
     {
-        if (JumperForce.z > 0)
+        // JumperForce is only worked out at launch, so point the arrow at the real target.
+        // Some pads are turned round on purpose and throw the player back.
+        float forward = nextJumper ? NextJumpTarget.z - transform.position.z : JumperForce.z;
+        if (forward > 0)
         {
             pointer.LookAt(pointer.position + Vector3.forward);
         }
@@ -102,6 +105,11 @@ public class Jumper : MonoBehaviour, ICollisionAction
         // {
         //     NextJumpTarget += Vector3.forward * 2;
         // }
+        // The pad may have been moved since Start, so read the target again.
+        if (nextJumper)
+        {
+            NextJumpTarget = nextJumper.position;
+        }
         NextJumpTarget.x = transform.position.x;
         // float ydiff = NextJumper.position.y - transform.position.y;
         // jumpAng = Mathf.Lerp(40, 60, Mathf.InverseLerp(0, 20, ydiff));
@@ -111,7 +119,24 @@ public class Jumper : MonoBehaviour, ICollisionAction
         {
             jumpAng += 10;
         }
+        Vector3 toTarget = NextJumpTarget - From;
+        float flatDistance = new Vector2(toTarget.x, toTarget.z).magnitude;
+        // Too steep for this angle: the ballistic formula has no solution and would throw,
+        // leaving the player to drop. Arc over the target instead.
+        if (flatDistance * Mathf.Tan(jumpAng * Mathf.Deg2Rad) <= toTarget.y + 0.5f)
+        {
+            JumperForce = ArcOver(toTarget, 3f);
+            return;
+        }
         JumperForce = PhysicsHelper.CalcBallisticVelocityVectorNew(From, NextJumpTarget, jumpAng);
         // JumperForce = PhysicsHelper.CalcBallisticVelocityVector(From, NextJumpTarget, jumpAng);
+    }
+
+    private static Vector3 ArcOver(Vector3 toTarget, float clearance)
+    {
+        float g = Physics.gravity.magnitude;
+        float apex = Mathf.Max(toTarget.y, 0) + clearance;
+        float time = Mathf.Sqrt(2 * apex / g) + Mathf.Sqrt(2 * (apex - toTarget.y) / g);
+        return new Vector3(toTarget.x / time, Mathf.Sqrt(2 * g * apex), toTarget.z / time);
     }
 }

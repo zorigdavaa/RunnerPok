@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Splines;
 using UnityUtilities;
@@ -178,8 +177,6 @@ public class SplIns : MonoBehaviour
         averageDistance = clampedMax / RandomCount;
         for (int i = 0; i < count; i++)
         {
-            Debug.Log($"Spawning {count} objects along spline.");
-
             if (currentDistance > clampedMax)
             {
                 break;
@@ -192,6 +189,10 @@ public class SplIns : MonoBehaviour
             Quaternion rotation = Quaternion.LookRotation(tangent, up);
             currentDistance += averageDistance;
             GameObject pf = chancePF.Prefab;
+            if (pf == null)
+            {
+                continue; // missing prefab reference: leave a gap instead of throwing
+            }
             GameObject Ins_obj = Instantiate(pf, Vector3.zero, Quaternion.identity, transform);
             Ins_obj.gameObject.SetActive(true);
 

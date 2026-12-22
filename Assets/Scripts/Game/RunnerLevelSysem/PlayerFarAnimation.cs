@@ -23,12 +23,10 @@ public class PlayerFarAnimation : MonoBehaviour
     {
         if (transform.position.z - PlayerNearDistance > player.transform.position.z)
         {
-            Debug.Log("Far");
             FarAction?.Invoke();
         }
         else
         {
-            Debug.Log("Near");
             if (!Detected)
             {
                 WhenNear?.Invoke();

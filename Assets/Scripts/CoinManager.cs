@@ -22,6 +22,6 @@ public class CoinManager : GenericSingleton<CoinManager>
     }
     public void RandomInsCoin(Level level)
     {
-        throw new NotImplementedException();
+        // Not designed yet. Levels call this on start, so it must not throw.
     }
 }

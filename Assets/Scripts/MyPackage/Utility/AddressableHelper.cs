@@ -1,5 +1,5 @@
-using UnityEditor;
 #if UNITY_EDITOR
+using UnityEditor;
 using UnityEditor.AddressableAssets;
 #endif
 using UnityEngine;
