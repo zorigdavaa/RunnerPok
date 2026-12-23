@@ -57,6 +57,7 @@ public class PlayerCombat : MonoBehaviour
         {
             hit.damage *= 2f;
             Effect(critEffect, at);
+            PlayerFeel.NextHitIsCrit();
         }
         enemy.TakeDamage(hit);
 
@@ -97,6 +98,7 @@ public class PlayerCombat : MonoBehaviour
         player.Stats.Health.SetValue(player.Stats.Health.GetMax() * ReviveHealth);
         safeUntil = Time.time + 2f;
         Effect(reviveEffect, transform.position + Vector3.up);
+        PlayerFeel.Revived();
         return true;
     }
 

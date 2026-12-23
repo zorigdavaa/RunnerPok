@@ -14,6 +14,12 @@ public class EnemyStatus : MonoBehaviour
     float burnPerSecond, burnFor, tick, chillFor;
     Color shown = Color.white;
 
+    const float FlashSeconds = 0.07f, PunchSeconds = 0.16f, PunchSize = 0.16f;
+    static readonly Color Flashing = new Color(2.6f, 2.6f, 2.6f); // the tint multiplies, so over 1 it burns out to white
+    float flashFor, punchFor;
+    Transform figure;
+    Vector3 figureSize;
+
     public static EnemyStatus For(Enemy enemy)
     {
         var status = enemy.GetComponent<EnemyStatus>();
@@ -37,15 +43,37 @@ public class EnemyStatus : MonoBehaviour
 
     public void Chill(float seconds) => chillFor = Mathf.Max(chillFor, seconds);
 
+    /// <summary>A white blink and a short swell, so every hit is seen to land.</summary>
+    public void Struck()
+    {
+        flashFor = FlashSeconds;
+        if (punchFor <= 0 && enemy is Animal animal)
+        {
+            figure = animal.animationController.transform;
+            figureSize = figure.localScale;
+        }
+        punchFor = PunchSeconds;
+    }
+
+    void LateUpdate()
+    {
+        if (punchFor <= 0 || !figure) return;
+        punchFor -= Time.deltaTime;
+        float t = Mathf.Clamp01(punchFor / PunchSeconds);
+        figure.localScale = figureSize * (1f + PunchSize * Mathf.Sin(t * Mathf.PI));
+    }
+
     void Update()
     {
         if (!enemy.IsAlive)
         {
             Show(Color.white);
+            if (punchFor > 0 && figure) figure.localScale = figureSize;
             enabled = false;
             return;
         }
         chillFor -= Time.deltaTime;
+        flashFor -= Time.deltaTime;
         Refresh();
         if (burnFor <= 0) return;
         burnFor -= Time.deltaTime;
@@ -53,13 +81,15 @@ public class EnemyStatus : MonoBehaviour
         if (tick < TickSeconds) return;
         tick -= TickSeconds;
         PlayerCombat.Effect(effect, transform.position + Vector3.up);
+        PlayerFeel.Quiet = true;
         enemy.TakeDamage(-burnPerSecond * TickSeconds);
+        PlayerFeel.Quiet = false;
     }
 
     public void Refresh()
     {
         bool angry = enemy is Animal animal && animal.Angry;
-        Show(chillFor > 0 ? Ice : burnFor > 0 ? Fire : angry ? Rage : Color.white);
+        Show(flashFor > 0 ? Flashing : chillFor > 0 ? Ice : burnFor > 0 ? Fire : angry ? Rage : Color.white);
     }
 
     void Show(Color color)

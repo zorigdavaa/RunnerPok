@@ -32,6 +32,17 @@ namespace ZPackage
         public Sound tick;
         public Sound rewarded;
 
+        [Header("Music, next to 'background', which plays during a run")]
+        public Sound menuMusic;
+        public Sound fightMusic;
+        [Range(0, 1)] public float musicVolume = 0.5f;
+
+        [Header("Run and fight")]
+        public Sound go;
+        public Sound jump, slide, land, launch, hurt, splash;
+        public Sound hit, crit, enemyDown, bossDown;
+        public Sound win;
+
         public delegate void OnMuteStatusChanged(bool isMuted);
 
         public static event OnMuteStatusChanged MuteStatusChanged;
@@ -48,6 +59,15 @@ namespace ZPackage
         }
 
         private AudioSource audioSource;
+        // Two decks, so one track can fade out while the next fades in.
+        private readonly AudioSource[] decks = new AudioSource[2];
+        private int deck;
+        private float ducked = 1f, duckUntil;
+        private const float FadeSeconds = 0.6f;
+        // Every voice has its own pitch, which PlayOneShot on one source cannot do.
+        private readonly AudioSource[] voices = new AudioSource[10];
+        private int nextVoice;
+        private readonly Dictionary<Sound, float> lastPlayed = new Dictionary<Sound, float>();
         private PlayingState musicState = PlayingState.Stopped;
         private const string MUTE_PREF_KEY = "MutePreference";
         private const int MUTED = 1;
@@ -70,16 +90,60 @@ namespace ZPackage
 
                 // Get audio source component
                 audioSource = GetComponent<AudioSource>();
+                for (int i = 0; i < decks.Length; i++)
+                {
+                    decks[i] = AddSource();
+                    decks[i].loop = true;
+                    decks[i].volume = 0;
+                    decks[i].ignoreListenerVolume = true; // sound off leaves the music on
+                    decks[i].priority = 0;
+                }
+                for (int i = 0; i < voices.Length; i++) voices[i] = AddSource();
+            }
+
+            AudioSource AddSource()
+            {
+                AudioSource source = gameObject.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                return source;
             }
         }
 
         void Start()
         {
-            // PlayMusic(background);
+            if (Instance != this) return;
             // Set mute based on the valued stored in PlayerPrefs
             SetMute(IsMuted());
-
         }
+
+        void Update()
+        {
+            ducked = Mathf.MoveTowards(ducked, Time.unscaledTime < duckUntil ? 0.25f : 1f, Time.unscaledDeltaTime * 3f);
+            float loud = musicState == PlayingState.Playing ? musicVolume * ducked : 0f;
+            for (int i = 0; i < decks.Length; i++)
+            {
+                float target = i == deck ? loud : 0f;
+                decks[i].volume = Mathf.MoveTowards(decks[i].volume, target, musicVolume / FadeSeconds * Time.unscaledDeltaTime);
+                if (i != deck && decks[i].isPlaying && decks[i].volume <= 0f) decks[i].Stop();
+            }
+        }
+
+        /// <summary>Plays one effect. The same effect is not started twice within a few hundredths of a second.</summary>
+        public void Play(Sound sound, float volume = 1f, float pitch = 1f, float gap = 0.04f)
+        {
+            if (sound == null || !sound.clip || IsMuted()) return;
+            if (lastPlayed.TryGetValue(sound, out float last) && Time.unscaledTime - last < gap) return;
+            lastPlayed[sound] = Time.unscaledTime;
+            AudioSource voice = voices[nextVoice];
+            nextVoice = (nextVoice + 1) % voices.Length;
+            voice.clip = sound.clip;
+            voice.volume = volume;
+            voice.pitch = pitch;
+            voice.Play();
+        }
+
+        /// <summary>Lowers the music for a moment, so a big sound stands out.</summary>
+        public void Duck(float seconds) => duckUntil = Time.unscaledTime + seconds;
 
         /// <summary>
         /// Plays the given sound with option to progressively scale down volume of multiple copies of same sound playing at
@@ -131,15 +195,18 @@ namespace ZPackage
         /// <param name="loop">If set to <c>true</c> loop.</param>
         public void PlayMusic(Sound music, bool loop = true)
         {
-            if (IsMusicOff())
+            if (music == null || !music.clip) return;
+            // Also remembered while music is off, so turning it on starts the right track.
+            if (decks[deck].clip != music.clip || !decks[deck].isPlaying && musicState != PlayingState.Paused)
             {
-                return;
+                deck = 1 - deck;
+                decks[deck].clip = music.clip;
+                decks[deck].volume = 0;
+                decks[deck].Play();
             }
-
-            audioSource.clip = music.clip;
-            audioSource.loop = loop;
-            audioSource.Play();
+            decks[deck].loop = loop;
             musicState = PlayingState.Playing;
+            if (IsMusicOff()) PauseMusic();
         }
 
         /// <summary>
@@ -149,7 +216,7 @@ namespace ZPackage
         {
             if (musicState == PlayingState.Playing)
             {
-                audioSource.Pause();
+                decks[deck].Pause();
                 musicState = PlayingState.Paused;
             }
         }
@@ -161,7 +228,7 @@ namespace ZPackage
         {
             if (musicState == PlayingState.Paused)
             {
-                audioSource.UnPause();
+                decks[deck].UnPause();
                 musicState = PlayingState.Playing;
             }
         }
@@ -171,7 +238,7 @@ namespace ZPackage
         /// </summary>
         public void StopMusic()
         {
-            audioSource.Stop();
+            foreach (AudioSource source in decks) source.Stop();
             musicState = PlayingState.Stopped;
         }
 
@@ -243,6 +310,7 @@ namespace ZPackage
         void SetMute(bool isMuted)
         {
             audioSource.mute = isMuted;
+            AudioListener.volume = isMuted ? 0 : 1; // also reaches the sounds built into the effect prefabs
         }
     }
 }

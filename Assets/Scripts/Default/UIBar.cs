@@ -25,9 +25,17 @@ public class UIBar : MonoBehaviour
         BarRight.color = backGroundColor;
         Fill.color = fillColor;
     }
+    const float FillPerSecond = 2.5f;
+    float target = -1;
     public void FillHealthBar(float value)
     {
-        Fill.fillAmount = value;
+        target = value;
+        if (!isActiveAndEnabled) Fill.fillAmount = value;
+    }
+
+    void Update()
+    {
+        if (target >= 0 && Fill.fillAmount != target) Fill.fillAmount = Mathf.MoveTowards(Fill.fillAmount, target, FillPerSecond * Time.unscaledDeltaTime);
     }
 
     internal void OnTop()

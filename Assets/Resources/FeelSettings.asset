@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad7f70d74879640ad82db334b1337e13, type: 3}
+  m_Name: FeelSettings
+  m_EditorClassIdentifier: 
+  hurtShake: 0.35
+  killShake: 0.12
+  bossShake: 0.7
+  smashShake: 0.22
+  landShake: 0.08
+  stopSpeed: 0.05
+  hurtStop: 0.06
+  killStop: 0.035
+  bossSlowSpeed: 0.25
+  bossSlowSeconds: 0.7
+  squash: 0.22
+  speedView: 9
+  lowHealth: 0.3
+  hurtColor: {r: 1, g: 0.16, b: 0.2, a: 1}
+  coinChain: 0.7
+  dust: {fileID: 165672, guid: 146d2ff25be0f824fa285b16b2915ff3, type: 3}
+  splash: {fileID: 1457583702255472, guid: 8c572930e4b9a004cb428d7412a6eea9, type: 3}
+  enemyDown: {fileID: 147324, guid: c51e34914bd18ff4880b11005334182e, type: 3}
+  bossDown: {fileID: 143964, guid: 09d9de58ef3bf5444ac94afa0e6013cb, type: 3}

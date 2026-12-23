@@ -218,6 +218,7 @@ public class PlayerPowerUps : MonoBehaviour
             target.SetActive(false);
             SpawnEffect(Active.smashEffect, at);
             Play(Active.smashSound);
+            PlayerFeel.Smashed();
         }
     }
 

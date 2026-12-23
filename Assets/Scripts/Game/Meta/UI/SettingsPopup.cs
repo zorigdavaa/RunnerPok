@@ -39,7 +39,7 @@ public class SettingsPopup : MonoBehaviour
         resumeButton.gameObject.SetActive(running);
         homeButton.gameObject.SetActive(running);
         panel.sizeDelta = new Vector2(panel.sizeDelta.x, (running ? 870 : 530) + (cheats.activeSelf ? 130 : 0));
-        timeBefore = Time.timeScale;
+        timeBefore = PlayerFeel.SlowingTime ? 1 : Time.timeScale; // not the short slow-down of a hit
         Time.timeScale = 0;
         Refresh();
         window.SetActive(true);

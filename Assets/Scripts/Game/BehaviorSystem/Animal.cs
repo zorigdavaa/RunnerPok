@@ -231,14 +231,18 @@ public class Animal : Enemy
     public override void TakeDamage(DamageData data)
     {
         if (!IsAlive) return; // it can only die once
+        float before = Stats.Health.GetValue();
         base.TakeDamage(data);
+        PlayerFeel.EnemyHit(this, before - Stats.Health.GetValue());
         CheckAngry();
     }
 
     public override void TakeDamage(float amount)
     {
         if (!IsAlive) return; // it can only die once
+        float before = Stats.Health.GetValue();
         base.TakeDamage(amount);
+        PlayerFeel.EnemyHit(this, before - Stats.Health.GetValue());
         CheckAngry();
     }
 
@@ -260,6 +264,7 @@ public class Animal : Enemy
         animator.speed = 1;
         base.Die();
         Died?.Invoke(this);
+        PlayerFeel.EnemyDown(this);
         transform.SetParent(null);
         StartCoroutine(FallDown());
         animationController.Die();

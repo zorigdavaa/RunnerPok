@@ -62,8 +62,9 @@ public abstract class BaseCollectAble : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (shouldRot && other.gameObject.CompareTag("Player")) // not again while it flies to the counter
         {
+            PlayerFeel.PickedUp(transform.position);
             // GameManager.Instance.Coin++;
             // Destroy(gameObject);
             GotoPosAndAdd();

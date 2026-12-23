@@ -32,7 +32,7 @@ public class ResultScreen : MonoBehaviour
         if (won)
         {
             PlayerProfile.AddCoins(bonus);
-            MenuSound.Reward();
+            MenuSound.Win();
         }
         levelLabel.text = "LEVEL " + level;
         if (bonusLabel) bonusLabel.text = "+" + bonus;
@@ -43,6 +43,7 @@ public class ResultScreen : MonoBehaviour
     {
         // The last coins are still flying to the counter when this opens, so keep counting.
         int earned = Mathf.Max(0, PlayerProfile.Coins - coinsAtStart);
+        if (shown < earned) MenuSound.Count(shown / earned);
         shown = Mathf.MoveTowards(shown, earned, Mathf.Max(30, earned) * 1.4f * Time.unscaledDeltaTime);
         collectedLabel.text = "+" + Mathf.Max(0, earned - bonus);
         totalLabel.text = "+" + Mathf.RoundToInt(shown);

@@ -103,6 +103,7 @@ public class Player : Character, IItemEquipper
 
         animationController.OnAttackEvent += AttackProjectile;
         ChangeState(PlayerState.Wait);
+        gameObject.AddComponent<PlayerFeel>();
     }
     Action UpdateAction = null;
     private void Update()
@@ -163,6 +164,7 @@ public class Player : Character, IItemEquipper
         }
         IEnumerator LocalCoroutine()
         {
+            PlayerFeel.Splash(transform.position);
             Movement.StopMoving(); // sink here instead of flying on over the next tiles
             yield return new WaitForSeconds(1);
             transform.position = Z.LS.LastInstLvl.PlayerBeingTile.start.position + Vector3.up * 3;
@@ -172,11 +174,25 @@ public class Player : Character, IItemEquipper
         }
     }
 
+    public override void TakeDamage(float amount)
+    {
+        float before = Stats.Health.GetPercent();
+        base.TakeDamage(amount);
+        PlayerFeel.Hurt(before - Stats.Health.GetPercent());
+    }
+    public override void TakeDamage(DamageData data)
+    {
+        float before = Stats.Health.GetPercent();
+        base.TakeDamage(data);
+        PlayerFeel.Hurt(before - Stats.Health.GetPercent());
+    }
+
     const float FallHealthLoss = 0.15f;
     /// <summary>Falling into the ocean costs a flat share of max health; shields and dashes don't block it.</summary>
     private void FallPenalty()
     {
         if (!IsAlive) return;
+        PlayerFeel.Hurt(FallHealthLoss);
         Stats.Health.AddValue(-Stats.Health.GetMax() * FallHealthLoss);
         if (Stats.Health.GetValue() <= 0)
         {

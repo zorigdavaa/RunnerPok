@@ -1444,37 +1444,80 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxSimultaneousSounds: 7
   background:
-    clip: {fileID: 8300000, guid: c44697a6478b59946b1d2a182288ce4c, type: 3}
+    clip: {fileID: 8300000, guid: 69318d45904294a83bd633a5d9dafe9c, type: 3}
     simultaneousPlayCount: 0
   button:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 4b87c93db260b444fbf7285a3fb0ae99, type: 3}
     simultaneousPlayCount: 0
   score:
-    clip: {fileID: 8300000, guid: 45ad9cd02bbf28047a55771e314bc30d, type: 3}
+    clip: {fileID: 8300000, guid: fd158245502714897b9ada2287eb8aa1, type: 3}
     simultaneousPlayCount: 0
   collision:
-    clip: {fileID: 8300000, guid: 1caef73bc851d464cb508b1d16a51a02, type: 3}
+    clip: {fileID: 8300000, guid: 9daf1900729bc4270b74418b5c8da13e, type: 3}
     simultaneousPlayCount: 0
   Swing:
-    clip: {fileID: 8300000, guid: 46ff08d5d4bbcc947b2e71297ba816ea, type: 3}
+    clip: {fileID: 8300000, guid: 66f1d245e9f534b628c908ec7d6eef9f, type: 3}
     simultaneousPlayCount: 0
   charge:
-    clip: {fileID: 8300000, guid: 50d68c74b4950444e805fd31191c29b2, type: 3}
+    clip: {fileID: 8300000, guid: f0589ce6689174037b8227c5606487bb, type: 3}
     simultaneousPlayCount: 0
   coin:
-    clip: {fileID: 8300000, guid: bb6dc87c0aa995f44be69ae8c6d120e6, type: 3}
+    clip: {fileID: 8300000, guid: fd158245502714897b9ada2287eb8aa1, type: 3}
     simultaneousPlayCount: 0
   unlock:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: df9daba00d0214b8bab956ac109aac6f, type: 3}
     simultaneousPlayCount: 0
   gameOver:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 96e58ca975657482585c8113990827a6, type: 3}
     simultaneousPlayCount: 0
   tick:
-    clip: {fileID: 8300000, guid: 15cd4b5efe12e354d8f0773bcef33dd2, type: 3}
+    clip: {fileID: 8300000, guid: 4b87c93db260b444fbf7285a3fb0ae99, type: 3}
     simultaneousPlayCount: 0
   rewarded:
-    clip: {fileID: 8300000, guid: a361a8cd18c23f945a1b22f49f2b3b43, type: 3}
+    clip: {fileID: 8300000, guid: df9daba00d0214b8bab956ac109aac6f, type: 3}
+    simultaneousPlayCount: 0
+  menuMusic:
+    clip: {fileID: 8300000, guid: 0aa630028be72453eb96f78802b23230, type: 3}
+    simultaneousPlayCount: 0
+  fightMusic:
+    clip: {fileID: 8300000, guid: 6c532fc1dff244b2e96d28903671aaac, type: 3}
+    simultaneousPlayCount: 0
+  musicVolume: 0.5
+  go:
+    clip: {fileID: 8300000, guid: f0589ce6689174037b8227c5606487bb, type: 3}
+    simultaneousPlayCount: 0
+  jump:
+    clip: {fileID: 8300000, guid: 3b50127c11a2b4f179a95c3a2dc11f06, type: 3}
+    simultaneousPlayCount: 0
+  slide:
+    clip: {fileID: 8300000, guid: 5c785790948804e00a3bd9a94bc39d3e, type: 3}
+    simultaneousPlayCount: 0
+  land:
+    clip: {fileID: 8300000, guid: 104905b547d0044d3a43726c63f43193, type: 3}
+    simultaneousPlayCount: 0
+  launch:
+    clip: {fileID: 8300000, guid: 2aee8ba38768e47ddad799f6e0eeffac, type: 3}
+    simultaneousPlayCount: 0
+  hurt:
+    clip: {fileID: 8300000, guid: 9daf1900729bc4270b74418b5c8da13e, type: 3}
+    simultaneousPlayCount: 0
+  splash:
+    clip: {fileID: 8300000, guid: d8092c2bdf18a4b4895bcda96c7ee003, type: 3}
+    simultaneousPlayCount: 0
+  hit:
+    clip: {fileID: 8300000, guid: a19f5c5c5b4e94423918c59af0885679, type: 3}
+    simultaneousPlayCount: 0
+  crit:
+    clip: {fileID: 8300000, guid: 5d554f7b2cde7400e9aac462f5cf2d37, type: 3}
+    simultaneousPlayCount: 0
+  enemyDown:
+    clip: {fileID: 8300000, guid: af2de0d37e2e44910bfb174fff22c734, type: 3}
+    simultaneousPlayCount: 0
+  bossDown:
+    clip: {fileID: 8300000, guid: aecb82e4d6d1448d7a44b15ca451eea2, type: 3}
+    simultaneousPlayCount: 0
+  win:
+    clip: {fileID: 8300000, guid: 49cbb8c8e41644909aa922878ab3e0ff, type: 3}
     simultaneousPlayCount: 0
 --- !u!4 &87034608
 Transform:
