@@ -60,6 +60,26 @@ namespace ZPackage
             }
         }
 
+        /// <summary>Replaces the level that is waiting in the menu, before the run has started.</summary>
+        public void Swap(Func<Transform, Level> build)
+        {
+            IsLevelReady = false;
+            StartCoroutine(LocalCoroutine());
+            IEnumerator LocalCoroutine()
+            {
+                Level old = LastInstLvl;
+                Vector3 at = old && old.PlayerBeingTile ? old.PlayerBeingTile.start.position : pos;
+                LastInstLvl = build(transform);
+                LastInstLvl.transform.position = at;
+                foreach (var scenery in FindObjectsByType<SceneryStreamer>(FindObjectsSortMode.None)) Destroy(scenery.gameObject);
+                // the new road needs a moment to appear before the old one goes
+                yield return null;
+                yield return null;
+                if (old) Destroy(old.gameObject);
+                IsLevelReady = true;
+            }
+        }
+
         private Level SpawnLevel(Level level)
         {
             // if (LastInstLvl)

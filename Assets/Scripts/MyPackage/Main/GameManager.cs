@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using ZPackage;
@@ -206,6 +206,7 @@ namespace ZPackage
                 LevelCompleted?.Invoke(sender, eventArgs);
                 State = GameState.LevelCompleted;
                 NextLevel();
+                Daily.Add(MissionKind.WinLevels);
                 ZKit.ShowInterstitial("level_complete");
             }
         }

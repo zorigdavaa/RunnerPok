@@ -21,23 +21,30 @@ public class Skills : GenericSingleton<Skills>
 
     static bool CanOffer(SkillSO skill)
     {
+        if (HordeMode.Active) return Z.Player.SkillCount(skill) < skill.maxLevel; // has its own list, open from the start
         return GameManager.Instance.Level >= skill.fromLevel && Z.Player.SkillCount(skill) < skill.maxLevel;
     }
 
-    public void Show3Skills()
+    /// <summary>Returns false, and shows nothing, when there is nothing left to learn.</summary>
+    public bool Show3Skills()
     {
-        List<SkillSO> open = AllSkills.FindAll(CanOffer);
+        List<SkillSO> open = (HordeMode.Active ? HordeSettings.Instance.otherSkills : AllSkills).FindAll(CanOffer);
+        // the horde always offers something that hits a wide area
+        List<SkillSO> wide = HordeMode.Active ? HordeSettings.Instance.areaSkills.FindAll(CanOffer) : null;
+        if (open.Count == 0 && (wide == null || wide.Count == 0)) return false;
         ShowingSkills = new List<SkillSO>();
         foreach (ChooseSkill card in ChooseSkills)
         {
-            card.gameObject.SetActive(open.Count > 0);
-            if (open.Count == 0) continue;
-            SkillSO picked = Pick(open);
-            open.Remove(picked);
+            List<SkillSO> from = wide != null && wide.Count > 0 && (ShowingSkills.Count == 0 || open.Count == 0) ? wide : open;
+            card.gameObject.SetActive(from.Count > 0);
+            if (from.Count == 0) continue;
+            SkillSO picked = Pick(from);
+            from.Remove(picked);
             ShowingSkills.Add(picked);
             card.SetSkill(picked);
         }
         gameObject.SetActive(true);
+        return true;
     }
 
     static SkillSO Pick(List<SkillSO> from)

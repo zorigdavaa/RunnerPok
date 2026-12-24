@@ -1,0 +1,248 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd1f2b6c25fa4fdab443c8d469fa94b, type: 3}
+  m_Name: HordeSettings
+  m_EditorClassIdentifier: 
+  book: {fileID: 11400000, guid: 34438a3ac38e044c185c39933c9f0989, type: 2}
+  kit: {fileID: 11400000, guid: 952f7dd164e3848639082d1af6aefd29, type: 2}
+  coin: {fileID: 5076642301061011366, guid: 787b15b9028cc6745a08b25a6b26da90, type: 3}
+  kinds:
+  - name: Bat
+    source: {fileID: 8161862714446864042, guid: e34300d56777ff74c82894cdefa313e4, type: 3}
+    move:
+    - {fileID: -1634308953807438101, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -1869923313833432074, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 2358790852419307745, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 8612256224438162780, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -5466484037893249926, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 7165802115913339149, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -6476071446648732043, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -984602289101393560, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 745334311900329277, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -8106598829979435526, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    attack:
+    - {fileID: 6884712380846202972, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -7922562879804460190, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -7730451553215020475, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -1395372436757519336, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -8790920221032102026, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 8849493490722119786, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    material: {fileID: 2100000, guid: 94d5d665d0a8c574597f451ca909d580, type: 2}
+    moveSeconds: 0.40000004
+    size: 0.95
+    health: 6
+    speed: 4.6
+    radius: 0.65
+    weight: 0.8
+    fromWave: 1
+    share: 5
+    xp: 1
+    coins: 1
+    coinChance: 0.18
+    attackKind: 0
+    damage: 6
+    attackRadius: 1.4
+    warning: 0.85
+    elite: 0
+  - name: Spider
+    source: {fileID: 8161862714446864042, guid: b38fad85ffd557348b0e35ef28d7aa91, type: 3}
+    move:
+    - {fileID: -7205831017063669668, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -9184265200909940328, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 8779819336510695477, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -6002059373252292091, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 7582500767836781031, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -4589614965300020656, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -5099483309481828797, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 7736727045830243654, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -4856579264349940615, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 7869691148951672745, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    attack:
+    - {fileID: -4686815589341600352, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 5258924297642136412, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -1266806057584302991, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 5459193689109387423, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 5029931038324150663, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -3661782463936300877, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    material: {fileID: 2100000, guid: 94d5d665d0a8c574597f451ca909d580, type: 2}
+    moveSeconds: 1
+    size: 0.95
+    health: 10
+    speed: 5.4
+    radius: 0.75
+    weight: 1
+    fromWave: 1
+    share: 3
+    xp: 1
+    coins: 1
+    coinChance: 0.22
+    attackKind: 0
+    damage: 7
+    attackRadius: 1.5
+    warning: 0.85
+    elite: 0
+  - name: Plant
+    source: {fileID: 8161862714446864042, guid: 0da1edc07e6f44540b5a83be05bf6f8e, type: 3}
+    move:
+    - {fileID: 3410260487787130319, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 3393910883194261285, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 5617205189236169867, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 5225827902272502322, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 6009868720714666562, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -1544957417970282950, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 3388566308353972266, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -2028044015358351400, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 6354498408988493465, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 8643873008392787666, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    attack:
+    - {fileID: 7995215014997716699, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -3061917765695782086, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -8035709199748765355, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 4669267698487114642, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 166023580196851946, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -6775889916932768817, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    material: {fileID: 2100000, guid: 94d5d665d0a8c574597f451ca909d580, type: 2}
+    moveSeconds: 1
+    size: 0.9
+    health: 20
+    speed: 3.2
+    radius: 0.85
+    weight: 1.6
+    fromWave: 2
+    share: 2.2
+    xp: 2
+    coins: 1
+    coinChance: 0.35
+    attackKind: 0
+    damage: 9
+    attackRadius: 1.7
+    warning: 1
+    elite: 0
+  - name: Shooter Bat
+    source: {fileID: 8033587087743032895, guid: 4707ec0635c80a84aa68381589a24b2b, type: 3}
+    move:
+    - {fileID: 4696281683650117459, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 6192022222542131444, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 4935799961806432663, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 1888867742414989204, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 646039168170446855, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -6830434683915405768, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 7680335082156398616, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -7044585909843737546, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -4418206656652684179, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 4992940260193496466, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    attack:
+    - {fileID: 425405809517872312, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -7562053847499677169, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -5759385935312721578, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -2979926963919761898, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -4272510963980180499, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -5107626082364948816, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    material: {fileID: 2100000, guid: 94d5d665d0a8c574597f451ca909d580, type: 2}
+    moveSeconds: 0.40000004
+    size: 1.05
+    health: 9
+    speed: 4.2
+    radius: 0.65
+    weight: 0.8
+    fromWave: 3
+    share: 1
+    xp: 2
+    coins: 1
+    coinChance: 0.35
+    attackKind: 1
+    damage: 6
+    attackRadius: 1.4
+    warning: 0.7
+    elite: 0
+  - name: Brute
+    source: {fileID: 8161862714446864042, guid: dd4bb3c81c58ed34bba6d56ee05bc431, type: 3}
+    move:
+    - {fileID: 6537813086922331064, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -1711626166919078888, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 439134875494770202, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 6206821050127045030, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 1764398947283671982, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 4204519431254931876, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -3230246376548455936, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -3839830407050558939, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -2052217486941903506, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 1626172955022601363, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    attack:
+    - {fileID: -3684658164069241638, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -16952563773731614, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 2631317377091706103, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 6330078935556172066, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: 8884248266699445365, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    - {fileID: -8660926732855989419, guid: 79b27c565657d451e93e11b0333477d1, type: 2}
+    material: {fileID: 2100000, guid: 94d5d665d0a8c574597f451ca909d580, type: 2}
+    moveSeconds: 0.6666667
+    size: 1.35
+    health: 95
+    speed: 2.8
+    radius: 1.5
+    weight: 5
+    fromWave: 2
+    share: 0.28
+    xp: 8
+    coins: 6
+    coinChance: 1
+    attackKind: 2
+    damage: 15
+    attackRadius: 3
+    warning: 1.2
+    elite: 1
+  firstSkill: {fileID: 11400000, guid: ebfd52cfb5e914ddbba1c435f96b941f, type: 2}
+  areaSkills:
+  - {fileID: 11400000, guid: ebfd52cfb5e914ddbba1c435f96b941f, type: 2}
+  - {fileID: 11400000, guid: 6415cd2444e6f4458bc1de0ccadf5a28, type: 2}
+  - {fileID: 11400000, guid: ec8514f749c1945cd9b09519f578ec20, type: 2}
+  - {fileID: 11400000, guid: 9d044d954baac4a298cd2749acf2e377, type: 2}
+  otherSkills:
+  - {fileID: 11400000, guid: b5ebf915a017cb4429e48a658e280a44, type: 2}
+  - {fileID: 11400000, guid: f601131073ef049e9be29bcce7043975, type: 2}
+  - {fileID: 11400000, guid: cc1003ae49bfa224b90bee70e70427cc, type: 2}
+  - {fileID: 11400000, guid: 26c60fee1b732634aac07592fbbc58a5, type: 2}
+  - {fileID: 11400000, guid: a8ddc47602cb7c241b7e0349cc68bf34, type: 2}
+  - {fileID: 11400000, guid: ded726a3389094e06975ef3213d32f3d, type: 2}
+  - {fileID: 11400000, guid: 7d03653e75219448ca0772b5830c50c8, type: 2}
+  - {fileID: 11400000, guid: 8e7f2836c60e840d7aa833e46db323d1, type: 2}
+  - {fileID: 11400000, guid: 725109c9708944ecc9d09bc28b8af611, type: 2}
+  - {fileID: 11400000, guid: 9052728aa57cb4f84bba74d141ebe468, type: 2}
+  - {fileID: 11400000, guid: 68bfa26e2f42443c7a1db4704ffc5877, type: 2}
+  - {fileID: 11400000, guid: 5a0979e2efe804e90ad10747b113c8a9, type: 2}
+  - {fileID: 11400000, guid: 6f6947052cdeb4505a3666ec652a5d49, type: 2}
+  - {fileID: 11400000, guid: 84c5484170e9e4b46a3d80e645ba0ad2, type: 2}
+  - {fileID: 11400000, guid: d75bf394ae45144d2bca55b8aaa25a74, type: 2}
+  waveSeconds: 22
+  crowdAtStart: 36
+  crowdPerWave: 9
+  crowdMost: 95
+  arriving: 12
+  arrivingPerWave: 2
+  healthGrowth: 1.38
+  damageGrowth: 1.13
+  bossEvery: 4
+  attackEvery: 1
+  attackEveryLeast: 0.2
+  attackQuicker: 0.1
+  xpAtStart: 25
+  xpPerLevel: 30
+  waveCoins: 5
+  bossCoins: 40
+  blastKills: 45
+  blastKillsGrowth: 1.12
+  blastEffect: {fileID: 130346, guid: 07bf9ced87963e24299c2c2a22bfeeb6, type: 3}
+  blastRing: {fileID: 184608, guid: 9edc33f62cf3ae849badc4cc12fe5f8a, type: 3}
+  pop: {fileID: 147324, guid: c51e34914bd18ff4880b11005334182e, type: 3}
+  elitePop: {fileID: 143964, guid: 09d9de58ef3bf5444ac94afa0e6013cb, type: 3}
+  levelUp: {fileID: 5986565895683014295, guid: 01da1ea694d5825418e940e2029741ed, type: 3}

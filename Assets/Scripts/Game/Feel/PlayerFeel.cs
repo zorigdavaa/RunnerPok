@@ -101,6 +101,22 @@ public class PlayerFeel : MonoBehaviour
     public static void EnemyHit(Animal enemy, float damage) { if (current && damage > 0 && !Quiet) current.OnEnemyHit(enemy, damage); }
     public static void EnemyDown(Animal enemy) { if (current) current.OnEnemyDown(enemy); }
     public static void Smashed() { if (current) { current.Shake(current.set.smashShake); current.Slow(current.set.stopSpeed, current.set.killStop); } }
+
+    // the horde: hundreds of hits a minute, so each one gets a small answer and none stops time
+    public static void CrowdHit(Vector3 at, float damage, bool big) { if (current && !Quiet) current.OnCrowdHit(at, damage, big); }
+    public static void CrowdDown(bool big, int combo) { if (current) current.OnCrowdDown(big, combo); }
+    public static void AreaHit(float shake) { if (current) { current.Shake(shake); current.sounds.Play(current.sounds.launch, 0.35f, Random.Range(0.6f, 0.75f), 0.12f); } }
+    public static void MegaBlast()
+    {
+        if (!current) return;
+        current.sounds.Duck(1.2f);
+        current.sounds.Play(current.sounds.bossDown, 1f, 0.85f);
+        current.Shake(current.set.bossShake * 1.2f, 0.9f);
+        current.Slow(current.set.bossSlowSpeed, 0.45f);
+        current.screen.Flash(Color.white, 0.8f);
+        Haptics.Play(150);
+    }
+
     public static void Revived()
     {
         if (!current) return;
@@ -170,6 +186,27 @@ public class PlayerFeel : MonoBehaviour
         else sounds.Play(sounds.hit, 0.5f, Random.Range(0.9f, 1.12f));
         numbers.Show(enemy.transform.position + Vector3.up * (enemy.isBoss ? 3.2f : 2f), damage, isCrit);
         if (enemy.IsAlive) EnemyStatus.For(enemy).Struck();
+    }
+
+    float nextCrowdNumber, nextCrowdShake;
+
+    void OnCrowdHit(Vector3 at, float damage, bool big)
+    {
+        bool isCrit = crit;
+        crit = false;
+        sounds.Play(isCrit ? sounds.crit : sounds.hit, 0.3f, Random.Range(0.9f, 1.15f), 0.07f);
+        if (!isCrit && !big && Time.time < nextCrowdNumber) return;
+        nextCrowdNumber = Time.time + 0.06f;
+        numbers.Show(at, damage, isCrit);
+    }
+
+    /// <summary>The longer the combo, the higher the pops climb.</summary>
+    void OnCrowdDown(bool big, int combo)
+    {
+        sounds.Play(sounds.enemyDown, big ? 0.8f : 0.4f, (big ? 0.7f : 0.95f + Mathf.Min(combo, 60) * 0.008f) * Random.Range(0.97f, 1.03f), 0.05f);
+        if (Time.time < nextCrowdShake) return;
+        nextCrowdShake = Time.time + (big ? 0.05f : 0.15f);
+        Shake(set.killShake * (big ? 2f : 0.5f));
     }
 
     void OnEnemyDown(Animal enemy)

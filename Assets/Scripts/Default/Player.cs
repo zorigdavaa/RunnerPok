@@ -342,7 +342,7 @@ public class Player : Character, IItemEquipper
     /// <summary>Where in the level the run ended, so the dashboard shows which part is too hard.</summary>
     private void SendDeath()
     {
-        if (GameManager.Instance.State == GameState.GameOver) return;
+        if (GameManager.Instance.State == GameState.GameOver || HordeMode.Active) return;
         Level level = Z.LS.LastInstLvl;
         if (!level || level.SecIDX >= level.Sections.Count) return;
         // SectionType is None for plain running and for bosses, so use the class: Run, Obs, Fight, Boss, Collect...

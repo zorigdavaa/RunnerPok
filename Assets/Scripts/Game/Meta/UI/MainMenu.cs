@@ -24,6 +24,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] List<Tab> tabs;
     [SerializeField] TextMeshProUGUI levelNumber;
     [SerializeField] TextMeshProUGUI levelName;
+    [SerializeField] TextMeshProUGUI hordeBest;
 
     /// <summary>Page to open when the scene loads next, for example from the lose screen.</summary>
     public static Page NextPage = Page.Home;
@@ -33,6 +34,7 @@ public class MainMenu : MonoBehaviour
 
     void Awake()
     {
+        HordeMode.BackInMenu();
         foreach (var tab in tabs)
         {
             var page = tab.page;
@@ -48,6 +50,17 @@ public class MainMenu : MonoBehaviour
         Show(NextPage);
         NextPage = Page.Home;
         Refresh();
+        if (HordeMode.StartAgain)
+        {
+            HordeMode.StartAgain = false;
+            StartCoroutine(BeginHorde());
+        }
+    }
+
+    System.Collections.IEnumerator BeginHorde()
+    {
+        yield return new WaitUntil(() => LevelSpawner.Instance.IsLevelReady && LevelSpawner.Instance.LastInstLvl.SpawnedTiles.Count > 0);
+        HordeMode.Begin();
     }
 
     void OnState(object sender, GameState state) => Refresh();
@@ -76,8 +89,11 @@ public class MainMenu : MonoBehaviour
         GameManager.Instance.PlayGame();
     }
 
+    public void PlayHorde() => HordeMode.Begin();
+
     void Refresh()
     {
+        if (hordeBest) hordeBest.text = HordeMode.BestKills > 0 ? "BEST " + HordeMode.BestKills.ToString("N0") + " KILLS" : "SURVIVE THE CROWD";
         int level = GameManager.Instance.Level;
         levelNumber.text = "LEVEL " + level;
         var levels = LevelSpawner.Instance.Levels;

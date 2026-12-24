@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5850177198188173696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3928556720400880218}
+  - component: {fileID: 441248102805208341}
+  m_Layer: 0
+  m_Name: Meteor Rain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3928556720400880218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5850177198188173696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &441248102805208341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5850177198188173696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2d783612df804f4281a846ccdcc4b0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UseAble: 0
+  SO: {fileID: 0}
+  kind: 1
+  every: 4.2
+  damage: 14
+  radius: 3.2
+  push: 14
+  count: 3
+  radiusPerLevel: 0.3
+  countPerLevel: 2
+  damagePerLevel: 0.35
+  everyPerLevel: 0.85
+  effect: {fileID: 130848, guid: d16221e794fe16e4e8994a7f8c770561, type: 3}
+  falling: {fileID: 4048401596719240540, guid: 7bb98c94688e74b1d8f45b06ecbdc028, type: 3}
+  effectScale: 0.45

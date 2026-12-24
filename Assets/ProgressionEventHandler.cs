@@ -31,6 +31,7 @@ public class ProgressionEventHandler : MonoBehaviour
 
     void OnGameStateChange(object sender, GameState state)
     {
+        if (HordeMode.Active) return;   // not a level: it sends its own events
         int level = gm.Level;   // read now: completing a level raises it right after this
         if (state is GameState.LevelCompleted or GameState.GameOver)
         {

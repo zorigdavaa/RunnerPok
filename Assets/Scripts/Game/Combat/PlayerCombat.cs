@@ -10,7 +10,7 @@ public class PlayerCombat : MonoBehaviour
     const float BlastShare = 0.8f;
     const float ReviveHealth = 0.4f;
 
-    static readonly Collider[] near = new Collider[32];
+    static readonly Collider[] near = new Collider[128];
     static PlayerCombat current;
 
     public int Pierce;
@@ -68,6 +68,7 @@ public class PlayerCombat : MonoBehaviour
             EnemyStatus.For(enemy).Chill(FreezeSeconds);
             Effect(freezeEffect, at);
         }
+        if (enemy is HordeMinion minion && enemy.IsAlive && Random.value < FreezeChance) minion.Freeze(FreezeSeconds);
         hits++;
         if (BlastEvery > 0 && hits % BlastEvery == 0) Blast(at, hit.damage * BlastShare, BlastRadius, blastEffect);
     }
@@ -89,11 +90,15 @@ public class PlayerCombat : MonoBehaviour
             if (near[i].TryGetComponent(out Enemy enemy) && enemy.IsAlive) enemy.TakeDamage(-damage);
     }
 
+    /// <summary>Got up again in this run.</summary>
+    public bool HasRevived { get; private set; }
+
     /// <summary>Second Wind: gets up again instead of dying.</summary>
     public bool TryRevive()
     {
         if (Revives <= 0) return false;
         Revives--;
+        HasRevived = true;
         Analytics.Design("run", "revived");
         player.Stats.Health.SetValue(player.Stats.Health.GetMax() * ReviveHealth);
         safeUntil = Time.time + 2f;

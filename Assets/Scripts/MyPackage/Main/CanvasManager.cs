@@ -10,6 +10,7 @@ public class CanvasManager : GenericSingleton<CanvasManager>
     public GameObject beforeStartMenu, afterLostMenu, afterWinMenu, Coin, Level, Hud, BoardMenu;
     [SerializeField] TMP_Text CoinText, ScoreText, ScoreMultipText, LevelText, ThrowCount;
     public GameObject plusOnePF;
+    [SerializeField] HordeHud hordeHud;
     private void OnEnable()
     {
         CoinText = Coin.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
@@ -73,7 +74,8 @@ public class CanvasManager : GenericSingleton<CanvasManager>
     }
     void ShowAfterLostMenu()
     {
-        afterLostMenu.SetActive(true);
+        if (HordeMode.Active && hordeHud) hordeHud.ShowResult();
+        else afterLostMenu.SetActive(true);
     }
 
     private void OnLevelCompleted(object sender, LevelCompletedEventArgs e)
