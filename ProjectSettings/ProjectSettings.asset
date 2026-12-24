@@ -142,7 +142,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.8.0
+  bundleVersion: 0.8.1
   preloadedAssets:
   - {fileID: -944628639613478452, guid: de51c33d17c2ad64f9efcd6764c2d9cd, type: 3}
   metroInputSource: 0
@@ -174,7 +174,7 @@ PlayerSettings:
     iPhone: 0
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
-  AndroidBundleVersionCode: 11
+  AndroidBundleVersionCode: 12
   AndroidMinSdkVersion: 26
   AndroidTargetSdkVersion: 36
   AndroidPreferredInstallLocation: 1
@@ -892,7 +892,7 @@ PlayerSettings:
   webGLCloseOnQuit: 0
   webWasm2023: 0
   scriptingDefineSymbols:
-    Android: UNITY_POST_PROCESSING_STACK_V2;APP_UI_EDITOR_ONLY;RECEIPT_VALIDATION;ANALYTICS_SDKS;LEVELPLAY_DEPENDENCIES_INSTALLED;gameanalytics_levelplay_enabled;ZKIT
+    Android: NEWTONSOFT;UNITY_POST_PROCESSING_STACK_V2;APP_UI_EDITOR_ONLY;RECEIPT_VALIDATION;ANALYTICS_SDKS;LEVELPLAY_DEPENDENCIES_INSTALLED;gameanalytics_levelplay_enabled;ZKIT
     EmbeddedLinux: UNITY_POST_PROCESSING_STACK_V2
     GameCoreScarlett: UNITY_POST_PROCESSING_STACK_V2
     GameCoreXboxOne: UNITY_POST_PROCESSING_STACK_V2
@@ -911,7 +911,7 @@ PlayerSettings:
     WebGL: UNITY_POST_PROCESSING_STACK_V2
     Windows Store Apps: 
     XboxOne: UNITY_POST_PROCESSING_STACK_V2
-    iPhone: gameanalytics_levelplay_enabled;ZKIT
+    iPhone: NEWTONSOFT;gameanalytics_levelplay_enabled;ZKIT
     tvOS: UNITY_POST_PROCESSING_STACK_V2
   additionalCompilerArguments: {}
   platformArchitecture: {}
