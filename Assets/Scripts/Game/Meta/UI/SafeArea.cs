@@ -22,7 +22,7 @@ public class SafeArea : MonoBehaviour
     // The bottom banner is 50 dp on phones and 90 dp on tablets, plus a little air.
     float Banner()
     {
-        if (!avoidBanner || !ZKit.IsInitialized() || ZKit.IsNoAds()) return 0;
+        if (!avoidBanner || !ZKit.m_ZkLevelPlay || ZKit.IsNoAds()) return 0;   // no LevelPlay = no ads in this build
         float density = Screen.dpi > 0 ? Screen.dpi / 160f : 2f;
         bool tablet = Mathf.Min(Screen.width, Screen.height) / density >= 600;
         return (tablet ? 96 : 56) * density;
