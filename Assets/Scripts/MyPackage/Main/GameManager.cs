@@ -139,6 +139,9 @@ namespace ZPackage
 
         private void Start()
         {
+            // Purchases only: ads, GameAnalytics and Facebook are off in ZKitSettings (TinySauce starts the last two).
+            // Main reloads for every run, so only the first time. Does nothing if Preload.unity already started ZKit.
+            if (!ZKit.IsInitialized()) ZKit.Initialize(null);
             StartGame();
             QualitySettings.vSyncCount = 0;  // VSync must be disabled
             Application.targetFrameRate = 60;
