@@ -34,94 +34,90 @@ public static class SwipeAndPinch
     }
 
 
-    // private static float highestY = float.MinValue;
+    // --- Up / down swipes while the finger may still be down (jump and roll) ---
+    const float SwipeInches = 0.2f;     // about 5 mm of finger travel, the same on every phone
+    const float SwipeWindow = 0.25f;    // the travel has to happen within this many seconds
+    const float RestTime = 0.1f;        // a finger this long at rest can swipe the same way again
+
+    struct Sample { public float time; public Vector2 pos; }
+    static readonly List<Sample> samples = new List<Sample>();
+    static SwipeDirection lastFired;
+    static SwipeDirection firedNow;
+    static int firedFrame = -1;
+
+    /// <summary>Swipe length in pixels. Some phones report a wrong dpi, so it stays within 4-8% of the screen height.</summary>
     static float GetThreshold()
     {
-#if UNITY_EDITOR
-        return 100f;
-#else
-        return 200f;
-#endif
-        // return dragThreshold;
+        return Mathf.Clamp(Screen.dpi * SwipeInches, Screen.height * 0.04f, Screen.height * 0.08f);
     }
-
-    public static List<Vector3> pointerPos = new List<Vector3>();
 
     /// <summary>Forgets the last touch, so its position can't make a new tap look like a swipe.</summary>
-    internal static void StartTouch()
+    internal static void StartTouch(Vector2 pos)
     {
-        pointerPos.Clear();
-        TrackPos();
+        samples.Clear();
+        lastFired = SwipeDirection.None;
+        AddSample(pos, Time.unscaledTime);
     }
 
-    internal static void TrackPos()
+    /// <summary>
+    /// Call every frame of a touch, also the one in which the finger lifts. Reports a swipe as soon as it is long enough,
+    /// once per swipe. Afterwards <see cref="UpDrag"/> and <see cref="DownDrag"/> answer for this frame.
+    /// </summary>
+    internal static SwipeDirection TrackTouch(Vector2 pos)
     {
-        if (pointerPos.Count > 10)
+        SwipeDirection swipe = Detect(pos, Time.unscaledTime);
+        if (swipe != SwipeDirection.None)
         {
-            pointerPos.RemoveAt(0);
+            firedNow = swipe;
+            firedFrame = Time.frameCount;
         }
-        pointerPos.Add(Pointer.current.position.ReadValue());
+        return swipe;
     }
-    static Vector3 GetAverage()
+
+    static void AddSample(Vector2 pos, float now)
     {
-        Vector3 sum = Vector3.zero;
-        foreach (var pos in pointerPos)
+        samples.RemoveAll(x => now - x.time > SwipeWindow);
+        samples.Add(new Sample { time = now, pos = pos });
+    }
+
+    static SwipeDirection Detect(Vector2 pos, float now)
+    {
+        AddSample(pos, now);
+        float threshold = GetThreshold();
+
+        Vector2 up = Vector2.zero, down = Vector2.zero;
+        bool rested = false;
+        float recentTravel = 0;
+        foreach (Sample sample in samples)
         {
-            sum += pos;
+            Vector2 travel = pos - sample.pos;
+            if (travel.y > up.y) up = travel;
+            if (travel.y < down.y) down = travel;
+            if (now - sample.time >= RestTime) rested = true;
+            else recentTravel = Mathf.Max(recentTravel, Mathf.Abs(travel.y));
         }
-        Vector3 average = sum / pointerPos.Count;
-        return average;
-        // Debug.Log("Average Position: " + average);
-    }
+        // One long swipe is one jump. The same direction counts again after a short rest, the opposite one right away.
+        if (rested && recentTravel < threshold * 0.25f) lastFired = SwipeDirection.None;
 
-    public static bool DownDrag()
-    {
-        var pointer = Pointer.current;
+        SwipeDirection swipe = SwipeDirection.None;
+        if (IsSwipe(up, threshold) && lastFired != SwipeDirection.Up) swipe = SwipeDirection.Up;
+        else if (IsSwipe(down, threshold) && lastFired != SwipeDirection.Down) swipe = SwipeDirection.Down;
 
-
-        if (pointer == null)
-            return false;
-        float pointerY = pointer.position.ReadValue().y;
-        float averageY = GetAverage().y;
-        if (averageY - pointerY > GetThreshold())
+        if (swipe != SwipeDirection.None)
         {
-            return true;
+            lastFired = swipe;
+            samples.Clear();
+            AddSample(pos, now);
         }
-        // if (highestY < pointerY)
-        // {
-        //     highestY = pointerY;
-        // }
-        // if (highestY - pointerY > dragThreshold)
-        // {
-        //     highestY = pointerY;
-        //     return true;
-        // }
-        return false;
-
+        return swipe;
     }
 
-    public static void ResetHighestY()
-    {
-        // highestY = Pointer.current.position.ReadValue().y;
-    }
+    /// <summary>Mostly vertical, so steering sideways with a sloping finger doesn't jump.</summary>
+    static bool IsSwipe(Vector2 travel, float threshold) =>
+        Mathf.Abs(travel.y) >= threshold && Mathf.Abs(travel.y) > Mathf.Abs(travel.x);
 
-    public static bool UpDrag()
-    {
-        var pointer = Pointer.current;
-
-
-        if (pointer == null)
-            return false;
-        float pointerY = pointer.position.ReadValue().y;
-        float averageY = GetAverage().y;
-        if (pointerY - averageY > GetThreshold())
-        {
-            return true;
-        }
-
-        return false;
-
-    }
+    public static bool UpDrag() => firedFrame == Time.frameCount && firedNow == SwipeDirection.Up;
+    public static bool DownDrag() => firedFrame == Time.frameCount && firedNow == SwipeDirection.Down;
 
     public static SwipeDirection GetSwipe()
     {

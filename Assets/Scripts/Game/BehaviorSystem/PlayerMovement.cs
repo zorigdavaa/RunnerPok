@@ -66,6 +66,8 @@ public class PlayerMovement : MovementForgeRun
     {
         SetMovementState(runningState);
         shouldDoMovement = ShouldDoMovement.None;
+        slamDown = false;
+        settling = false;
         launchTime = -1;
         if (rb.isKinematic) return;
         rb.linearVelocity = Vector3.zero;
@@ -85,17 +87,90 @@ public class PlayerMovement : MovementForgeRun
     public bool TouchOnUI { get; private set; }
     static readonly List<RaycastResult> underFinger = new List<RaycastResult>();
 
-    /// <summary>Runs every frame: a physics step can miss the frame in which a touch begins or ends.</summary>
+    const int NoFinger = -1, MouseFinger = 0; // touch ids start at 1
+    int fingerId = NoFinger;
+    Vector2 fingerPos;
+    readonly HashSet<int> seenFingers = new HashSet<int>(), uiFingers = new HashSet<int>(), downFingers = new HashSet<int>();
+
+    /// <summary>
+    /// Runs every frame: a physics step can miss the frame in which a touch begins or ends.
+    /// The newest finger that isn't on a button controls the player, so either thumb can steer or swipe.
+    /// </summary>
     private void TrackTouch()
     {
-        if (IsDown || (IsClick && !steering && !TouchOnUI))
+        int newest = NoFinger;
+        double newestStart = double.MinValue;
+        Vector2 newestPos = Vector2.zero;
+        downFingers.Clear();
+
+        void Finger(int id, double start, Vector2 pos)
         {
-            TouchOnUI = OnButton(Pointer.current.position.ReadValue());
-            steering = !TouchOnUI;
-            JustClicked = true;
-            SwipeAndPinch.StartTouch(); // a swipe is measured within one touch, not from where the last one was
+            downFingers.Add(id);
+            if (seenFingers.Add(id))
+            {
+                TouchOnUI = OnButton(pos);
+                if (TouchOnUI) uiFingers.Add(id);
+            }
+            if (uiFingers.Contains(id) || start < newestStart) return;
+            newest = id;
+            newestStart = start;
+            newestPos = pos;
         }
-        if (!IsClick) steering = false;
+
+        if (Touchscreen.current != null)
+        {
+            foreach (var touch in Touchscreen.current.touches)
+            {
+                int id = touch.touchId.ReadValue();
+                if (touch.isInProgress) Finger(id, touch.startTime.ReadValue(), touch.position.ReadValue());
+                else if (id == fingerId) fingerPos = touch.position.ReadValue(); // where it lifted
+            }
+        }
+        if (Pointer.current != null && !(Pointer.current is Touchscreen))
+        {
+            Vector2 pos = Pointer.current.position.ReadValue();
+            if (Pointer.current.press.isPressed) Finger(MouseFinger, 0, pos);
+            else if (fingerId == MouseFinger) fingerPos = pos;
+        }
+        seenFingers.IntersectWith(downFingers);
+        uiFingers.IntersectWith(downFingers);
+
+        if (newest != NoFinger && newest != fingerId)
+        {
+            fingerId = newest;
+            fingerPos = newestPos;
+            steering = true;
+            JustClicked = true;
+            SwipeAndPinch.StartTouch(fingerPos); // a swipe is measured within one touch, not from where the last one was
+        }
+        else if (fingerId != NoFinger)
+        {
+            if (newest == fingerId) fingerPos = newestPos;
+            // Also in the frame the finger lifts: a quick flick is often over by then.
+            OnSwipe(SwipeAndPinch.TrackTouch(fingerPos));
+            if (newest == NoFinger)
+            {
+                fingerId = NoFinger;
+                steering = false;
+            }
+        }
+    }
+
+    private void OnSwipe(SwipeAndPinch.SwipeDirection swipe)
+    {
+        if (ControlType != ZControlType.TwoSide) return;
+        if (swipe == SwipeAndPinch.SwipeDirection.Up)
+        {
+            shouldDoMovement = ShouldDoMovement.Jump;
+            shouldDoTime = Time.time;
+            slamDown = false;
+        }
+        else if (swipe == SwipeAndPinch.SwipeDirection.Down)
+        {
+            shouldDoMovement = ShouldDoMovement.Slide;
+            shouldDoTime = Time.time;
+            slamDown = true;
+        }
     }
 
     /// <summary>Only things that can be clicked count. Health bars and dimmed backgrounds don't.</summary>
@@ -111,6 +186,7 @@ public class PlayerMovement : MovementForgeRun
     {
         TrackTouch();
         isGrounded = IsGrounded() || OnObstacleTop;
+        if (isGrounded) groundedTime = Time.time;
         if (movementState == null)
         {
             SetMovementState(runningState);
@@ -154,7 +230,7 @@ public class PlayerMovement : MovementForgeRun
             if (steering)
             {
                 Vector3 TargetLocalPos = Vector3.zero;
-                Ray ray = cam.ScreenPointToRay(Pointer.current.position.ReadValue());
+                Ray ray = cam.ScreenPointToRay(fingerPos);
 
                 if (ControlRaycastPlane.Raycast(ray, out float enter))
                 {
@@ -167,11 +243,12 @@ public class PlayerMovement : MovementForgeRun
                     TargetLocalPos.z = Mathf.Clamp(TargetLocalPos.z, -1, 10);
                 }
                 float grip = Time.time < slowedUntil ? slowedTo : 1f;
-                transform.localPosition = Vector3.Lerp(transform.localPosition, TargetLocalPos, 5 * grip * Time.fixedDeltaTime);
+                transform.localPosition = Vector3.Lerp(transform.localPosition, TargetLocalPos, FightFollow * grip * Time.fixedDeltaTime);
                 // befFrameMous = cam.ScreenToViewportPoint(Input.mousePosition);
             }
         }
     }
+    const float FightFollow = 8f; // how quickly the player catches up with the finger in a fight
     float slowedUntil, slowedTo = 1f;
     /// <summary>Sticky ground in a fight: 0.3 means the player follows the finger at 30% speed.</summary>
     public void SlowDown(float to, float seconds)
@@ -255,74 +332,71 @@ public class PlayerMovement : MovementForgeRun
 
     Vector3 befFrameMous;
     float targetX;
+    const float DragWidth = 40f;        // metres moved by a drag across the whole screen
+    const float SteerFollow = 9f;       // how quickly the player catches up with the finger
+    const float MaxSteerSpeed = 25f;
+    bool settling;                      // the finger lifted, but the player hasn't reached its last position yet
+    float steerSpeed, steerFromX;
     bool JustClicked = false;
-    const float MaxSlamSpeed = 25f;
+    const float SlamSpeed = 25f;
+    bool slamDown;
     public ShouldDoMovement shouldDoMovement = ShouldDoMovement.None;
     float shouldDoTime = 0;
-    bool shouldDoTimeRecent => Time.time - shouldDoTime < 0.2f;
+    // A swipe made a little too early still counts when the player lands. A roll waits longer: it pulls the player down first.
+    const float JumpBuffer = 0.3f, SlideBuffer = 0.6f;
+    bool shouldDoTimeRecent => Time.time - shouldDoTime < (shouldDoMovement == ShouldDoMovement.Jump ? JumpBuffer : SlideBuffer);
+    // Jumping still works this long after running off an edge.
+    const float EdgeGrace = 0.12f;
+    float groundedTime = -1;
     private void ViewPortControl2()
     {
-        SwipeAndPinch.TrackPos();
         Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, Vector3.up); // Default forward rotation
-        if (steering)
+        if (steering && JustClicked)
         {
-            if (JustClicked)
+            ResetTargetX();
+            JustClicked = false;
+        }
+        if (steering || settling)
+        {
+            float x = transform.position.x;
+            // Pressed against a wall: don't store up distance that would have to be dragged back first.
+            if (Mathf.Abs(steerSpeed) > 1 && Mathf.Abs(x - steerFromX) < Mathf.Abs(steerSpeed) * Time.fixedDeltaTime * 0.1f)
             {
-                ResetTargetX();
-                JustClicked = false;
+                targetX = Mathf.Clamp(targetX, x - 0.5f, x + 0.5f);
             }
-            // Vector3 vel = rb.linearVelocity;
-            // vel.x = 0;
-            // rb.linearVelocity = vel;
-            rb.linearVelocity = rb.linearVelocity.ChangeX(0);
-            // Convert mouse position to viewport position
-            Vector3 viewPortPos = cam.ScreenToViewportPoint(Pointer.current.position.ReadValue());
-            float xDif = (viewPortPos.x - befFrameMous.x) * 40;
-            targetX += xDif;
-            Vector3 targetPos = new Vector3(targetX, transform.position.y, transform.position.z);
-            // targetPos.x = Mathf.Clamp(targetPos.x, minXLimit, maxXLimit);
-            befFrameMous = viewPortPos;
-            float targetDifX = targetPos.x - transform.position.x;
+            if (steering)
+            {
+                Vector3 viewPortPos = cam.ScreenToViewportPoint(fingerPos);
+                Vector2 moved = viewPortPos - befFrameMous;
+                befFrameMous = viewPortPos;
+                // A thumb swiping up or down never goes quite straight. Keep the player in line meanwhile.
+                bool vertical = Mathf.Abs(moved.y) * Screen.height > 2 * Mathf.Abs(moved.x) * Screen.width;
+                targetX += moved.x * DragWidth * (vertical ? 0.25f : 1f);
+            }
+            // After the finger lifts, finish the move and stop there instead of drifting on.
+            settling = true;
+            float targetDifX = targetX - x;
+            steerFromX = x;
+            steerSpeed = Mathf.Abs(targetDifX) > 0.05f ? Mathf.Clamp(targetDifX * SteerFollow, -MaxSteerSpeed, MaxSteerSpeed) : 0;
+            if (steerSpeed == 0 && !steering) settling = false;
+            if (!rb.isKinematic) rb.linearVelocity = rb.linearVelocity.ChangeX(steerSpeed);
 
             if (Mathf.Abs(targetDifX) > 0.2f)
             {
-                // transform.position = Vector3.Lerp(transform.position, targetPos, 0.125f);
-                // Vector3 lerped = Vector3.Lerp(transform.position, targetPos, 0.125f);
-                // rb.MovePosition(lerped);
-                float sideSpeed = targetDifX * 4;
-                // sideSpeed = Helpers.FixValue(sideSpeed);
-                // sideSpeed = Mathf.Clamp(sideSpeed, 1, 15);
-                rb.linearVelocity = rb.linearVelocity.ChangeX(sideSpeed);
-                // print(rb.linearVelocity.x + " and targetX " + (targetPos.x - transform.position.x));
-
-                float directionSign = Mathf.Sign(targetDifX);
-                Vector3 moveDirection = new Vector3(directionSign, 0f, 1f).normalized;
+                Vector3 moveDirection = new Vector3(Mathf.Sign(targetDifX), 0f, 1f).normalized;
                 targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up); // Rotate towards movement direction
             }
-            // else
-            // {
-            //     // Slow down horizontal movement when close to target
-            // transform.position = Vector3.Lerp(transform.position, targetPos, 0.125f);
-            // }
         }
-        // if (IsUp && GetUIObjectUnderPointer() == null)
-        if (steering && SwipeAndPinch.UpDrag())
+        if (slamDown)
         {
-            // Jump();
-            shouldDoMovement = ShouldDoMovement.Jump;
-            shouldDoTime = Time.time;
-        }
-        if (steering && SwipeAndPinch.DownDrag())
-        {
-            // The drag lasts many physics steps. Without a limit the push adds up until the player goes through the road.
-            if (!isGrounded && rb.linearVelocity.y > -MaxSlamSpeed)
+            // Swiped down in the air: drop fast, then roll on landing. Any faster and the player goes through the road.
+            if (!isGrounded && !rb.isKinematic && rb.linearVelocity.y > -SlamSpeed)
             {
-                // animController.SetRoll(true);
-                rb.AddForce(Vector3.down * 500);
+                rb.linearVelocity = rb.linearVelocity.ChangeY(-SlamSpeed);
             }
-            shouldDoMovement = ShouldDoMovement.Slide;
-            shouldDoTime = Time.time;
+            slamDown = false;
         }
+        LandOnRoad();
         if (shouldDoMovement != ShouldDoMovement.None && shouldDoTimeRecent)
         {
             if (shouldDoMovement == ShouldDoMovement.Jump && CanJump())
@@ -339,6 +413,19 @@ public class PlayerMovement : MovementForgeRun
         childModel.transform.rotation = Quaternion.Lerp(childModel.rotation, targetRotation, Time.deltaTime * rotSpeed);
     }
 
+    /// <summary>A fast drop covers half a metre per physics step. Stop it at the road instead of inside it.</summary>
+    private void LandOnRoad()
+    {
+        float fall = -rb.linearVelocity.y * Time.fixedDeltaTime;
+        if (rb.isKinematic || fall < 0.2f) return;
+        const float Above = 0.5f;
+        if (Physics.Raycast(rb.position + Vector3.up * Above, Vector3.down, out RaycastHit road, Above + fall, groundLayer))
+        {
+            float gap = Mathf.Max(road.distance - Above, 0);
+            rb.linearVelocity = rb.linearVelocity.ChangeY(-gap / Time.fixedDeltaTime);
+        }
+    }
+
     private bool CanSlide()
     {
         return Player.GetState() == PlayerState.Obs && isGrounded && movementState != slideState && !JustLaunched;
@@ -346,8 +433,10 @@ public class PlayerMovement : MovementForgeRun
 
     private bool CanJump()
     {
-        return Player.GetState() == PlayerState.Obs && (isGrounded || StuckOnObstacle) && !JustJumped && !JustLaunched;
+        return Player.GetState() == PlayerState.Obs && (isGrounded || JustLeftEdge || StuckOnObstacle) && !JustJumped && !JustLaunched;
     }
+
+    bool JustLeftEdge => movementState != jumpingState && Time.time - groundedTime < EdgeGrace;
 
     // Barriers and other obstacles are not on the Road layer, so the ground check can't see them.
     // Without these, a player standing on top of one, or pinned against its side in mid-air, can't jump away.
@@ -382,9 +471,10 @@ public class PlayerMovement : MovementForgeRun
 
     public void ResetTargetX()
     {
-        // befFrameMous = cam.ScreenToViewportPoint(Input.mousePosition);
-        befFrameMous = cam.ScreenToViewportPoint(Pointer.current.position.ReadValue());
-        targetX = transform.localPosition.x;
+        befFrameMous = cam.ScreenToViewportPoint(fingerPos);
+        targetX = transform.position.x;
+        settling = false;
+        steerSpeed = 0;
         JustClicked = true;
     }
 
@@ -434,6 +524,7 @@ public class PlayerMovement : MovementForgeRun
     public void Launch(Vector3 velocity, float landingX)
     {
         targetX = landingX;
+        settling = false;
         launchTime = Time.time;
         shouldDoMovement = ShouldDoMovement.None;
         SetMovementState(runningState);
