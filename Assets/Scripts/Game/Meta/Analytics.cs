@@ -11,7 +11,7 @@ using GameAnalyticsSDK;
 /// them: <c>Analytics.Design("skill", "picked", name)</c>. Each event is prefixed with the level ("L003"), so the
 /// dashboard can split by level. Sent only with the ZKIT define and once ZKit is initialized (Preload scene); pressing
 /// Play in Main just logs them when <see cref="logInEditor"/> is on. Level start / complete / fail are progression
-/// events, sent by ProgressionEventHandler through ZKit.
+/// events, sent by ProgressionEventHandler through TinySauce.
 /// GA rules: up to 5 parts split by ':', each 1-64 of [A-Za-z0-9 -_.()!?]; <see cref="Part"/> cleans a name to fit.
 /// </summary>
 public static class Analytics
