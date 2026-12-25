@@ -4,7 +4,6 @@ public class SlidingState : BaseMovementState
 {
     CapsuleCollider coliider;
     Vector3 center;
-    bool colliderAdjusted;
     float duration = 0.8f;
     float time = 0;
     float t = 0;
@@ -12,8 +11,11 @@ public class SlidingState : BaseMovementState
     {
         // manager.animController.ChangeAnimation("LandRoll");
         coliider = manager.GetComponent<CapsuleCollider>();
+        // Low from the first moment, so a late roll still fits under the obstacle.
         center = coliider.center;
-        colliderAdjusted = false;
+        coliider.height = 1f;
+        center.y = 0.5f;
+        coliider.center = center;
         time = 0;
         t = 0;
     }
@@ -36,14 +38,6 @@ public class SlidingState : BaseMovementState
     {
         time += Time.deltaTime;
         t = time / duration;
-        if (!colliderAdjusted && t >= 0.1f)
-        {
-            coliider.height = 1f;
-
-            center.y = 0.5f;
-            coliider.center = center;
-            colliderAdjusted = true;
-        }
         if (manager.isGrounded)
         {
             // Step 1: Get the character's forward direction

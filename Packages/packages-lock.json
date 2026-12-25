@@ -1,12 +1,5 @@
 {
   "dependencies": {
-    "com.gameanalytics.sdk": {
-      "version": "https://github.com/GameAnalytics/GA-SDK-UNITY.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "bb1b4db68c1422880df8dcfde7ab3736afa39fd0"
-    },
     "com.google.external-dependency-manager": {
       "version": "https://github.com/googlesamples/unity-jar-resolver.git?path=upm",
       "depth": 0,
@@ -180,7 +173,7 @@
     },
     "com.unity.nuget.newtonsoft-json": {
       "version": "3.2.2",
-      "depth": 3,
+      "depth": 0,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
@@ -426,14 +419,14 @@
       "url": "https://packages.unity.com"
     },
     "io.blackcandy.zkit": {
-      "version": "https://github.com/zorigdavaa/ZKit.git?path=/Assets/ZKit",
+      "version": "https://github.com/zorigdavaa/ZKit.git?path=/Assets/ZKit#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.purchasing": "5.4.4",
         "com.unity.ugui": "2.0.0"
       },
-      "hash": "938ca004c4db508d5633b7157727bf77b30f0c15"
+      "hash": "d3bb517c10ae37bbd08ed4f363f0d296ac0a397b"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
