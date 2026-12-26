@@ -6,19 +6,28 @@ using TMPro;
 
 public class FpsCounter : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI fpsDisplay;
-    [SerializeField] float showFPsTime = 1;
-    float lastShowTime = Mathf.Infinity;
-    float deltaTime;
-    // Update is called once per frame
-    void Update()
+    [SerializeField] private TextMeshProUGUI fpsDisplay;
+    [SerializeField] private float showFpsTime = 1f;
+
+    private float elapsedTime;
+    private int frameCount;
+
+    private void Update()
     {
-        lastShowTime += Time.deltaTime;
-        if (showFPsTime < lastShowTime)
+        elapsedTime += Time.unscaledDeltaTime;
+        frameCount++;
+
+        if (elapsedTime >= showFpsTime)
         {
-            lastShowTime = 0;
-            float fps = 1 / Time.unscaledDeltaTime;
-            fpsDisplay.text = fps.ToString("F0");
+            float fps = frameCount / elapsedTime;
+
+            fpsDisplay.text = $"{fps:F0} FPS";
+
+            elapsedTime = 0f;
+            frameCount = 0;
+            fpsDisplay.color = fps >= 50 ? Color.green :
+                   fps >= 30 ? Color.yellow :
+                   Color.red;
         }
     }
 }
