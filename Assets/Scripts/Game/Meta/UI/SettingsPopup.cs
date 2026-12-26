@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using ZPackage;
 
-/// <summary>Sound and music, pause while running, and cheats.</summary>
+/// <summary>Sound and music, and pause while running.</summary>
 public class SettingsPopup : MonoBehaviour
 {
     [SerializeField] GameObject window;
@@ -13,7 +13,6 @@ public class SettingsPopup : MonoBehaviour
     [SerializeField] Image soundImage, musicImage;
     [SerializeField] TextMeshProUGUI soundLabel, musicLabel;
     [SerializeField] GameObject cheats;
-    [SerializeField] Button cheatLevelDown, cheatLevelUp, cheatCoins;
     [SerializeField] Color on = Color.green, off = Color.grey;
     float timeBefore = 1;
 
@@ -24,10 +23,7 @@ public class SettingsPopup : MonoBehaviour
         resumeButton.onClick.AddListener(Close);
         closeButton.onClick.AddListener(Close);
         homeButton.onClick.AddListener(() => { Time.timeScale = 1; GameManager.Instance.RestartGame(); });
-        cheats.SetActive(true);
-        cheatLevelDown.onClick.AddListener(() => CheatMenu.ChangeLevel(-1));
-        cheatLevelUp.onClick.AddListener(() => CheatMenu.ChangeLevel(1));
-        cheatCoins.onClick.AddListener(() => PlayerProfile.AddCoins(1000));
+        cheats.SetActive(false);
         window.SetActive(false);
     }
 
@@ -38,7 +34,7 @@ public class SettingsPopup : MonoBehaviour
         title.text = running ? "PAUSED" : "SETTINGS";
         resumeButton.gameObject.SetActive(running);
         homeButton.gameObject.SetActive(running);
-        panel.sizeDelta = new Vector2(panel.sizeDelta.x, (running ? 870 : 530) + (cheats.activeSelf ? 130 : 0));
+        panel.sizeDelta = new Vector2(panel.sizeDelta.x, running ? 870 : 530);
         timeBefore = PlayerFeel.SlowingTime ? 1 : Time.timeScale; // not the short slow-down of a hit
         Time.timeScale = 0;
         Refresh();

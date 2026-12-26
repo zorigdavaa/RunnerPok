@@ -4,7 +4,7 @@ using ZPackage;
 
 /// <summary>
 /// Cheats for testing: + next level, - previous level, M adds coins, * completes the level.
-/// Creates itself, in the Editor and development builds only.
+/// Creates itself in every build.
 /// </summary>
 public class CheatMenu : MonoBehaviour
 {
@@ -14,6 +14,12 @@ public class CheatMenu : MonoBehaviour
     bool open;
     int cornerTapCount;
     float lastCornerTapTime;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Create()
+    {
+        DontDestroyOnLoad(new GameObject("Cheat Menu", typeof(CheatMenu)));
+    }
 
     void Update()
     {
@@ -82,15 +88,6 @@ public class CheatMenu : MonoBehaviour
     {
         float scale = Screen.height / 1000f;
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-        if (cornerTapCount > 0)
-        {
-            var progressStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = 20,
-                alignment = TextAnchor.MiddleRight
-            };
-            GUI.Label(new Rect(Screen.width / scale - 120, 12, 104, 32), $"{cornerTapCount}/{TapsToOpen}", progressStyle);
-        }
         if (!open) return;
 
         var boxStyle = new GUIStyle(GUI.skin.box)
