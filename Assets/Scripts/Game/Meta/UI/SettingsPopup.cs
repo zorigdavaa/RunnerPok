@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using ZPackage;
 
-/// <summary>Sound and music, and pause while running. Level and coin cheats show in development builds only.</summary>
+/// <summary>Sound and music, pause while running, and cheats.</summary>
 public class SettingsPopup : MonoBehaviour
 {
     [SerializeField] GameObject window;
@@ -24,7 +24,7 @@ public class SettingsPopup : MonoBehaviour
         resumeButton.onClick.AddListener(Close);
         closeButton.onClick.AddListener(Close);
         homeButton.onClick.AddListener(() => { Time.timeScale = 1; GameManager.Instance.RestartGame(); });
-        cheats.SetActive(Debug.isDebugBuild);
+        cheats.SetActive(true);
         cheatLevelDown.onClick.AddListener(() => CheatMenu.ChangeLevel(-1));
         cheatLevelUp.onClick.AddListener(() => CheatMenu.ChangeLevel(1));
         cheatCoins.onClick.AddListener(() => PlayerProfile.AddCoins(1000));

@@ -4,7 +4,7 @@ using ZPackage;
 
 /// <summary>
 /// Cheats for testing: + next level, - previous level, M adds coins, * completes the level.
-/// Creates itself, in the Editor and development builds only.
+/// Creates itself in every build.
 /// </summary>
 public class CheatMenu : MonoBehaviour
 {
@@ -18,7 +18,7 @@ public class CheatMenu : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create()
     {
-        if (Debug.isDebugBuild) DontDestroyOnLoad(new GameObject("Cheat Menu", typeof(CheatMenu)));
+        DontDestroyOnLoad(new GameObject("Cheat Menu", typeof(CheatMenu)));
     }
 
     void Update()
